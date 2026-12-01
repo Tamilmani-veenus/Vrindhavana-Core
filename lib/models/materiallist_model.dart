@@ -115,9 +115,9 @@ class Result {
 
   factory Result.fromJson(Map<String, dynamic> json) => Result(
     materialId: json["id"],
-    material: json["MaterialName"],
-    scaleId: json["ScaleID"],
-    scale: json["ScaleName"],
+    material: json["MaterialName"] ?? json["machineryName"],
+    scaleId: json["ScaleID"] ?? json["scaleID"],
+    scale: json["ScaleName"] ?? json["scaleName"],
     balqty:  json["BalQty"],
     stockQty:  json["StockQty"],
   );

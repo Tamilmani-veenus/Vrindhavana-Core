@@ -35,12 +35,18 @@ class AuthendicationProvider {
       return res;
 
 
-    }  catch (error) {
+    } catch (error, stackTrace) {
       print("Error == $error");
-      if(from!="session") {
+      print("STACK TRACE == $stackTrace");
+
+      if (from == "session") {
+        await Future.delayed(const Duration(seconds: 5));
+        BaseUtitiles.showToast(RequestConstant.NETWORKERROR);
+      } else {
         Navigator.pop(context);
+        BaseUtitiles.showToast(RequestConstant.NETWORKERROR);
       }
-      BaseUtitiles.showToast(RequestConstant.NETWORKERROR);
+
       return null;
     }
   }

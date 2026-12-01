@@ -1,4 +1,5 @@
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:vrindhavanacore/controller/repair_Consumption_controller.dart';
 import '../controller/consumption_controller.dart';
 import '../utilities/baseutitiles.dart';
 import '../utilities/requestconstant.dart';
@@ -16,6 +17,7 @@ class ExpenseTypeAlert extends StatefulWidget {
 class _ExpenseTypeAlertState extends State<ExpenseTypeAlert> {
 
   Consumption_Controller consumption_controller=Get.put(Consumption_Controller());
+  RepairConsumptionController repairConsumptionController = Get.put(RepairConsumptionController());
 
   // final list=["No-Usage","Usage","Scrap","Repair"];
 
@@ -75,6 +77,94 @@ class _ExpenseTypeAlertState extends State<ExpenseTypeAlert> {
                         );
                       }),
                 ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
+class RepairTypeAlert extends StatefulWidget {
+  const RepairTypeAlert({Key? key}) : super(key: key);
+
+  @override
+  State<RepairTypeAlert> createState() => _RepairTypeAlertState();
+}
+
+class _RepairTypeAlertState extends State<RepairTypeAlert> {
+
+  Consumption_Controller consumption_controller=Get.put(Consumption_Controller());
+  RepairConsumptionController repairConsumptionController = Get.put(RepairConsumptionController());
+
+  final list=["Service Request","Service Return"];
+
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      contentPadding: EdgeInsets.all(5.0),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(10.0)),
+      ),
+      content: SingleChildScrollView(
+        child: Container(
+          child: Column(
+            children: <Widget>[
+
+              Container(
+                height: BaseUtitiles.getheightofPercentage(context, 4),
+                color: Theme.of(context).primaryColor,
+                child: Center(child: Text("Repair Type",style: TextStyle(color: Colors.white),)),
+              ),
+
+              Container(
+                margin: const EdgeInsets.only(top: 20),
+                width: BaseUtitiles.getWidthtofPercentage(context, 80),
+                height: BaseUtitiles.getheightofPercentage(context,10),
+                child:
+                    ListView.builder(
+                        padding: EdgeInsets.zero,
+                        itemCount: list.length,
+                        itemBuilder: (BuildContext context, int index) {
+                          return InkWell(
+                            onTap: ()  async {
+                              consumption_controller.delete_Consum_itemlist_Table();
+                              consumption_controller.Consum_itemview_GetDbList.clear();
+
+                              Navigator.pop(context);
+
+                              setState(() {
+                                if(index==0){
+                                  repairConsumptionController.repairTypeController.text="Service Request";
+                                  repairConsumptionController.repairType = "Request";
+                                }
+                                else{
+                                  repairConsumptionController.repairTypeController.text="Service Return";
+                                  repairConsumptionController.repairType = "Return";
+                                }
+                              });
+                            },
+
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: <Widget>[
+                                Column(
+                                  mainAxisAlignment:
+                                  MainAxisAlignment.center,
+                                  children: <Widget>[
+                                    Container(
+                                        width: BaseUtitiles.getWidthtofPercentage(context, 60),
+                                        child: Text(list[index].toString(), textAlign: TextAlign.center,style: TextStyle(fontSize: RequestConstant.ALERT_Font_SIZE,fontWeight: FontWeight.bold),)),
+                                   Divider(color: Theme.of(context).primaryColorLight),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          );
+                        }),
               ),
             ],
           ),

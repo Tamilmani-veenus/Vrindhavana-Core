@@ -3,8 +3,10 @@ import '../apimanager/apimanager.dart';
 import '../models/accountname_model.dart';
 import '../models/accounttype_model.dart';
 import '../models/companydropdownlist_model.dart';
+import '../models/datepicker_model.dart';
 import '../models/dpr_headname_model.dart';
 import '../models/invoiceno_billdir_model.dart';
+import '../models/machinery_bill_det_list.dart';
 import '../models/materiallist_model.dart';
 import '../models/materialsubitem_dropdown_model.dart';
 import '../models/materialwise_materialdropdown_model.dart';
@@ -17,6 +19,7 @@ import '../models/sitedropdownresponse_model.dart';
 import '../models/staffname_responsemodel.dart';
 import '../models/subcont_entrylist_rights_model.dart';
 import '../models/subcontract_dropdown_model.dart';
+import '../models/supplierName_model.dart';
 import '../models/workorderno_dropdown_model.dart';
 import '../utilities/apiconstant.dart';
 import '../utilities/baseutitiles.dart';
@@ -109,10 +112,23 @@ class CommonProvider {
   static Future<WorkOrderNoResponse?> getWorkOrderNoList(int pId, int sId, int subId, {String? fromDate, String? toDate,String? type}) async {
     try{
       final value = await ApiManager.getAPICall(type=="BILL DIRECT"?
-      "${ApiConstant.GETWRKORDERNOLIST}?projectId=$pId&siteId=$sId&subcontractorId=$subId":
+      "${ApiConstant.GETWRKORDERNOLIST}?projectId=$pId&siteId=$sId&subcontractorId=$subId":type=="MachineryBill"?
+      "${ApiConstant.GETMACWRKORDERNOLIST}?projectId=$pId&siteId=$sId&subcontractorId=$subId":
       "${ApiConstant.GETBOQWRKORDERNOLIST}?projectId=$pId&siteId=$sId&subcontractorId=$subId&fromDate=$fromDate&toDate=$toDate");
-      print("AdvEntryList:" + value);
+      print("response:" + value);
       return workOrderNoResponseFromJson(value);
+    }
+    catch(e){
+      print("ERROR.....$e");
+      return null;
+    }
+  }
+
+  static Future<MacBillDetModel?> getMachineryBillDetList(int id) async {
+    try{
+      final value = await ApiManager.getAPICall("${ApiConstant.GET_MAC_BILL_DET_LIST}?WorkOrdermasid=$id");
+      print("List:" + value);
+      return macBillDetModelFromJson(value);
     }
     catch(e){
       print("ERROR.....$e");
@@ -124,7 +140,7 @@ class CommonProvider {
     try{
       final value = await ApiManager.getAPICall(
           "${ApiConstant.GETINVOICENOLIST}?fieldName=billNo&tableName=View_SubContractorWorkNMRBill&projectId=$pId&subContractorId=$subId");
-      print("AdvEntryList:" + value);
+      print("response:" + value);
       return invoiceNoResponseFromJson(value);
     }
     catch(e){
@@ -157,7 +173,7 @@ class CommonProvider {
 
       if (type == "Fromsite") {
         response = await ApiManager.getAPICall(
-          "${ApiConstant.SITEDROPDWONLISTAPI}?ProjectId=$projectId",
+          "${AppClient.isNeoHeights ? ApiConstant.NEOHEIGHTS_SITEDROPDOWNLISTAPI : ApiConstant.SITEDROPDWONLISTAPI}?ProjectId=$projectId",
         );
       } else if (type == "StoreTransfer") {
         response = await ApiManager.getAPICall(
@@ -184,6 +200,18 @@ class CommonProvider {
       await ApiManager.getAPICall(ApiConstant.GETCOMPANYDROPDOWNLIST);
       print("response...${response}");
       return companyDropdownListResponseFromJson(response);
+    } catch (error) {
+      print("Error == $error");
+      return null;
+    }
+  }
+
+  static Future<SupplierNameModel?> getSupplierName() async {
+    try {
+      final response =
+      await ApiManager.getAPICall(ApiConstant.GETSUPPLIERLIST);
+      print("response...${response}");
+      return supplierNameModelFromJson(response);
     } catch (error) {
       print("Error == $error");
       return null;
@@ -246,6 +274,19 @@ class CommonProvider {
           await ApiManager.getAPICall("${ApiConstant.GETMATERIALHEAD_REPORT}");
       print("response...$response");
       return materialWiseHeadResponseFromJson(response);
+    } catch (error, stackTrace) {
+      print("Error == $error");
+      print("StackTrace == $stackTrace");
+      return null;
+    }
+  }
+
+  static Future<DatePickerResponse?> getDateCount(menuId) async {
+    try {
+      final response =
+      await ApiManager.getAPICall("${ApiConstant.DATEPICKER_API}?MenuId=$menuId");
+      print("response...$response");
+      return datePickerResponseFromJson(response);
     } catch (error, stackTrace) {
       print("Error == $error");
       print("StackTrace == $stackTrace");
@@ -361,6 +402,9 @@ class CommonProvider {
       } else if (Url == "MRN PRE INDENT") {
         response = await ApiManager.getAPICall(
             "${ApiConstant.GETAUTONO_YEAR_WISE}?fieldName=ReqOrdNo&tableName=MaterialReqOrdMas&formName=SiteRequest");
+      } else if (Url == "MACHINERY INDENT") {
+        response = await ApiManager.getAPICall(
+            "${ApiConstant.GETAUTONO_YEAR_WISE}?fieldName=ReqOrdNo&tableName=MachineryReqOrdMas&formName=Machinery");
       } else if (Url == "CONSUMPTION") {
         response = await ApiManager.getAPICall(
             "${ApiConstant.GETAUTONO_YEAR_WISE}?fieldName=ExpenseNo&tableName=MaterialExpenseMas&formName=MaterialExpenses");
@@ -430,6 +474,26 @@ class CommonProvider {
       else if (Url == "WORK ORDER BOQ") {
         response = await ApiManager.getAPICall(
             "${ApiConstant.GETAUTONO_YEAR_WISE}?projectId=0&fieldName=WorkOrderNo&tableName=SubcontractWorkOrderMas&formName=SubcontractWorkOrderMas");
+      }
+      else if (Url == "MATERIAL RETURN") {
+        response = await ApiManager.getAPICall(
+            "${ApiConstant.GETAUTONO_YEAR_WISE}?fieldName=ReturnNo&tableName=MaterialReturnMas&formName=MaterialReturn");
+      }
+      else if (Url == "REPAIR CONSUMPTION") {
+        response = await ApiManager.getAPICall(
+            "${ApiConstant.GETAUTONO_YEAR_WISE}?projectId=0&fieldName=RepairNo&tableName=RepairMas&formName=Repair");
+      }
+      else if (Url == "REPAIR WORK ORDER") {
+        response = await ApiManager.getAPICall(
+            "${ApiConstant.GETAUTONO_YEAR_WISE}?projectId=0&fieldName=WorkOrderNo&tableName=RepairWorkOrderMas&formName=RepairWorkOrderMas");
+      }
+      else if (Url == "MACHINERY DPR") {
+        response = await ApiManager.getAPICall(
+            "${ApiConstant.GETAUTONO_YEAR_WISE}?projectId=0&fieldName=WorkNo&tableName=SubContractMachineryDailyWorkMas&formName=SubConMachineryDailyWorkDone");
+      }
+      else if (Url == "MACHINERY BILL") {
+        response = await ApiManager.getAPICall(
+            "${ApiConstant.GETAUTONO_YEAR_WISE}?projectId=0&fieldName=WorkNo&tableName=SubcontractorMachineryWorkQtyMas&formName=SubContractorMachineryBill");
       }
       final data = json.decode(response);
       return data;
@@ -549,12 +613,20 @@ class CommonProvider {
   }
 
   static Future<MateriallistResponse?> getmaterial(
-      bool requestType, projectId, siteId) async {
+      bool requestType, projectId, siteId, {type}) async {
+    String? response;
     try {
-      final response = await ApiManager.getAPICall(ApiConstant.GETMATERIALLIST +
-          "?asset=$requestType&projectId=$projectId&siteId=$siteId&SubId=0");
+      if(type=="machineryIndent"){
+        response = await ApiManager.getAPICall(
+            ApiConstant.GETMACHINERYMATERIALLIST);
+      }
+      else {
+        response = await ApiManager.getAPICall(
+            ApiConstant.GETMATERIALLIST +
+                "?asset=$requestType&projectId=$projectId&siteId=$siteId&SubId=0");
+      }
       print("response...${response}");
-      return materiallistResponseFromJson(response);
+      return materiallistResponseFromJson(response!);
     } catch (error) {
       print("Error == $error");
       return null;

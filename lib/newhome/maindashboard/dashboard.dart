@@ -6,12 +6,14 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:vrindhavanacore/newhome/maindashboard/hrDashboard.dart';
 import 'package:vrindhavanacore/newhome/maindashboard/labourDashboard.dart';
+import 'package:vrindhavanacore/newhome/maindashboard/siteuser_Dashboard.dart';
 import '../../constants/storage_constant.dart';
 import '../../constants/ui_constant/textfont_style.dart';
 import '../../controller/dashboard_controller.dart';
 import '../../controller/expensencecontroller.dart';
 import '../../controller/logincontroller.dart';
 import '../../controller/menu_controller.dart';
+import '../../controller/punch_in_controller.dart';
 import '../../controller/site_location_controller.dart';
 import '../../controller/projectcontroller.dart';
 import '../../home/account_settings/account_setting.dart';
@@ -28,6 +30,7 @@ import '../../utilities/baseutitiles.dart';
 import '../../utilities/requestconstant.dart';
 import '../menus/main_menuslist.dart';
 import 'admin_dashboard.dart';
+import 'dashboard_otheruser.dart';
 import 'material_dashboard.dart';
 
 class Dashboard_screen extends StatefulWidget {
@@ -50,10 +53,13 @@ class _Dashboard_screenState extends State<Dashboard_screen> {
   bool isAdmin = false;
   bool isMaterial = false;
   bool isHr = false;
+  bool isSite = false;
+  bool _showPunchPage = false;
   int _currentPage = 0;
   final _pageController = PageController();
   LoginController loginController = Get.put(LoginController());
   Menu_Controller menuController = Get.put(Menu_Controller());
+  PunchInController punchInController = Get.put(PunchInController());
 
   @override
   Widget build(BuildContext context) {
@@ -66,7 +72,10 @@ class _Dashboard_screenState extends State<Dashboard_screen> {
             onTap: (int index) {
               menuController.formMenuId.value = 0;
               _pageController.jumpToPage(index);
-              setState(() => _currentPage = index);
+              setState(() {
+                _currentPage = index;
+                _showPunchPage = false;
+              });
             },
             items: const <BottomBarItem>[
               BottomBarItem(
@@ -100,7 +109,7 @@ class _Dashboard_screenState extends State<Dashboard_screen> {
                   Row(
                     children: [
                       const SizedBox(width: 15),
-                      if (!Platform.isAndroid &&_currentPage == 0 && (isLabour || isMaterial || isHr))
+                      if (!Platform.isAndroid &&_currentPage == 0 && (isLabour || isMaterial || isHr || isSite))
                         Row(
                           children: [
                             IconButton(
@@ -145,10 +154,12 @@ class _Dashboard_screenState extends State<Dashboard_screen> {
                           offset: const Offset(70, 35),
                           onSelected: (value) {
                             setState(() {
+                              _showPunchPage = false;
                               isLabour = value == "Labour";
                               isAdmin = value == "Admin";
                               isMaterial = value == "Material";
                               isHr = value == "Hr";
+                              isSite = value == "Site";
                               _currentPage = 0;
                             });
                           },
@@ -222,10 +233,13 @@ class _Dashboard_screenState extends State<Dashboard_screen> {
                                 children: [
                                   SizedBox(
                                     width: 30,
-                                    child: FaIcon(
-                                      FontAwesomeIcons.users,
-                                      size: 20,
-                                      color: Theme.of(context).primaryColor,
+                                    height: 24,
+                                    child: Center(
+                                      child: FaIcon(
+                                        FontAwesomeIcons.userTie,
+                                        size: 18,
+                                        color: Theme.of(context).primaryColor,
+                                      ),
                                     ),
                                   ),
                                   const SizedBox(width: 8),
@@ -236,6 +250,30 @@ class _Dashboard_screenState extends State<Dashboard_screen> {
                                 ],
                               ),
                             ),
+
+                            // PopupMenuItem(
+                            //   value: "Site",
+                            //   child: Row(
+                            //     children: [
+                            //       SizedBox(
+                            //         width: 30,
+                            //         height: 24,
+                            //         child: Center(
+                            //           child: FaIcon(
+                            //             FontAwesomeIcons.helmetSafety,
+                            //             size: 18,
+                            //             color: Theme.of(context).primaryColor,
+                            //           ),
+                            //         ),
+                            //       ),
+                            //       const SizedBox(width: 8),
+                            //       const Text(
+                            //         "SiteUser Dashboard",
+                            //         style: TextStyle(fontSize: 14),
+                            //       ),
+                            //     ],
+                            //   ),
+                            // ),
                           ],
                         )
                       ),
@@ -279,8 +317,26 @@ class _Dashboard_screenState extends State<Dashboard_screen> {
                       children: [
                         Container(
                           alignment: Alignment.center,
-                          child: isLabour ? const HomeScreen() : isAdmin ? const AdminHomeScreen()
-                              : isMaterial ? const MaterialHomeScreen() :isHr ? const HrDashboard() :const AdminHomeScreen(),
+                          child: _showPunchPage
+                              ? HomeScreenOtherUser(
+                      Url: "Admin",
+                      onPunchCompleted: () {
+                        setState(() {
+                          _showPunchPage = false;
+                        });
+                        punchInController.getProjectPunchInSts();
+                      },
+                    )
+                              : isLabour ? const HomeScreen() : isAdmin ? AdminHomeScreen(onPunchTap: () {
+                            setState(() {
+                              _showPunchPage = true;
+                            });
+                          },)
+                              : isMaterial ? const MaterialHomeScreen() :isHr ? const HrDashboard() : isSite ? const SiteHomeScreen() : AdminHomeScreen(onPunchTap: () {
+                            setState(() {
+                              _showPunchPage = true;
+                            });
+                          },),
                         ),
                         Container(
                           alignment: Alignment.center,

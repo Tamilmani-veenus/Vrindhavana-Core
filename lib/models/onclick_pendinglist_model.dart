@@ -71,7 +71,7 @@ class OnClickListResult {
   String? SiteName;
   String? createdName;
   String? CreatedName;
-  String? verifyName;
+  dynamic verifyName;
   String? approveName;
   String? approvedName;
   String? preApprovedName;
@@ -115,6 +115,8 @@ class OnClickListResult {
   double? totNos;
   double? totAmt;
   String? Payfor;
+  String? PoBillTypename;
+  String? PoBillType;
   int? ProjectId;
   int? ProjectID;
   int? Projectid;
@@ -238,6 +240,9 @@ class OnClickListResult {
   String? LeaveType;
   String? LeaveTypeDesc;
   bool? isHalfDay;
+  String? HalfDaySession;
+  String? transNo;
+  String? transdate;
 
   OnClickListResult({
     this.id,
@@ -259,6 +264,8 @@ class OnClickListResult {
     this.ReqOrdNo,
     this.reviseNo,
     this.reviseDate,
+    this.PoBillTypename,
+    this.PoBillType,
     this.labourAttendanceNo,
     this.labourAttendanceDate,
     this.reqOrdDate,
@@ -441,7 +448,10 @@ class OnClickListResult {
     this.rentalWrkType,
     this.LeaveType,
     this.LeaveTypeDesc,
+    this.HalfDaySession,
     this.isHalfDay,
+    this.transNo,
+    this.transdate,
   });
 
   factory OnClickListResult.fromJson(Map<String, dynamic> json) => OnClickListResult(
@@ -451,11 +461,11 @@ class OnClickListResult {
     ReqOrdMasId: json["ReqOrdMasId"],
     PONo: json["PONO"],
     PoId: json["PoId"],
-    reqOrdNo: json["reqOrdNo"],
-    requisitionNo: json["requisitionNo"],
+      reqOrdNo: json["reqOrdNo"] ?? json["ReqOrdNo"],
+      requisitionNo: json["requisitionNo"],
     advanceReqVoucherDate: json["advanceReqVoucherDate"],
     advanceReqVoucherNo: json["advanceReqVoucherNo"],
-    workOrderNo: json["workOrderNo"],
+    workOrderNo: json["workOrderNo"] ?? json["OrderNo"],
     NMRLabourAttendanceNo: json["NMRLabourAttendanceNo"],
     requisitionTypeValue: json["requisitionTypeValue"],
     NMRLabourAttendanceDate1: json["NMRLabourAttendanceDate1"],
@@ -465,12 +475,14 @@ class OnClickListResult {
     reviseDate: json["reviseDate"],
     labourAttendanceNo: json["LabourAttendanceNo"],
     labourAttendanceDate: json["LabourAttendanceDate"],
-    reqOrdDate: json["reqOrdDate"],
-    ReqOrdDate: json["ReqOrdDate"],
-    reqdueDate: json["reqdueDate"],
-    ReqDueDate: json["ReqdueDate"],
+      reqOrdDate: json["reqOrdDate"] ?? json["ReqOrdDate"],
+      ReqOrdDate: json["ReqOrdDate"],
+      reqdueDate: json["reqdueDate"] ?? json["ReqdueDate"],
+      ReqDueDate: json["ReqdueDate"],
     requestType: json["requestType"],
     projectId: json["projectID"],
+      PoBillTypename: json["PoBillTypename"] ,
+    PoBillType: json["PoBillType"] ,
     ProjectID:json["ProjectID"] ?? json["projectid"],
     Projectid:json["Projectid"],
     siteId: json["siteID"],
@@ -480,12 +492,12 @@ class OnClickListResult {
     SiteName: json["SiteName"],
     createdName: json["createdName"],
     CreatedName: json["CreatedName"],
-    verifyName: json["verifyName"],
-    approveName: json["ApproveName"],
+      verifyName: json["verifyName"] ?? json["VerifyBy"],
+      approveName: json["ApproveName"],
     approvedName: json["approvedName"],
     preApprovedName: json["preApprovedName"],
-    projectName: json["projectName"],
-    ProjectName: json["ProjectName"],
+      projectName: json["projectName"] ?? json["ProjectName"],
+      ProjectName: json["ProjectName"],
     approvedname: json["ApprovedBy"],
     appId: json["AppId"],
     no: json["No"],
@@ -539,7 +551,7 @@ class OnClickListResult {
     frDate: json["fromDate"],
     toDate: json["ToDate"],
     tDate: json["toDate"],
-    billno: json["Billno"],
+    billno: json["Billno"] ?? json["billno"],
     billNo: json["billNo"],
     purchaseType: json["PurchaseType"],
     PurchaseType: json["purchaseType"],
@@ -610,7 +622,7 @@ class OnClickListResult {
     workNo: json["workNo"],
     workDate: json["workDate"],
     workId: json["workId"],
-    netPayAmount: json["netPayAmount"],
+    netPayAmount: json["netPayAmount"] ?? json["NetPayAmount"],
     entryNo: json["entryNo"],
     billStatus: json["billStatus"],
     billType: json["billType"],
@@ -645,7 +657,10 @@ class OnClickListResult {
     rentalWrkType: json["type"],
     LeaveType: json["LeaveType"],
     LeaveTypeDesc: json["LeaveTypeDesc"],
-    isHalfDay: json["IsHalfDay"]
+    isHalfDay: json["IsHalfDay"],
+    HalfDaySession: json["HalfDaySession"],
+    transNo: json["Transfer_No"],
+    transdate: json["Transdate"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -665,6 +680,8 @@ class OnClickListResult {
     "Labcount": Labcount,
     "reqOrdNo": reqOrdNo,
     "ReqOrdNo": ReqOrdNo,
+    "PoBillTypename": PoBillTypename,
+    "PoBillType": PoBillType,
     "ManPowerNo": manPowerNo,
     "reviseNo": reviseNo,
     "reviseDate": reviseDate,
@@ -849,5 +866,8 @@ class OnClickListResult {
     "LeaveType": LeaveType,
     "LeaveTypeDesc": LeaveTypeDesc,
     "IsHalfDay": isHalfDay,
+    "HalfDaySession": HalfDaySession,
+    "Transfer_No": transNo,
+    "Transdate": transdate,
   };
 }

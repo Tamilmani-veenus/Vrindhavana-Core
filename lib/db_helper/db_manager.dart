@@ -34,10 +34,25 @@ class DBManager {
     return await connection?.query(table, where: 'id=?', whereArgs: [itemId]);
   }
 
-  updateData(table, data) async {
+    updateData(table, data) async {
     var connection =  _database;
     return await connection
         ?.update(table, data, where: 'catId=? AND siteId=?', whereArgs: [data['catId'],data['siteId']]);
+  }
+
+  Future<int?> update(
+      String table,
+      Map<String, dynamic> values, {
+        String? where,
+        List<Object?>? whereArgs,
+      }) async {
+    final db = await database;
+    return await db?.update(
+      table,
+      values,
+      where: where,
+      whereArgs: whereArgs,
+    );
   }
 
   groupBySubcontTable()async{
@@ -223,6 +238,16 @@ class DBManager {
     return await connection?.update(table, data, where: 'materialid=?', whereArgs: [data['materialid']]);
   }
 
+  Future Update_MachineryDPRTable(String table, Map<String, dynamic> data) async {
+    var connection =  _database;
+    return await connection?.update(
+      table,
+      data,
+      where: 'localId = ?',
+      whereArgs: [data['localId']],
+    );
+  }
+
   Update_MaterialTransReqTable(table, data) async {
     var connection =  _database;
     return await connection?.update(table, data, where: 'materialId=?', whereArgs: [data['materialId']]);
@@ -243,5 +268,15 @@ class DBManager {
   Update_BillBoqTable(table, data) async {
     var connection =  _database;
     return await connection?.update(table, data, where: 'level3ItemId=?', whereArgs: [data['level3ItemId']]);
+  }
+
+  Update_GrnMaterial_Table(table, data) async {
+    var connection =  _database;
+    return await connection?.update(table, data, where: 'stockinId=?', whereArgs: [data['stockinId']]);
+  }
+
+  grnMaterial_deleteDataById(table, data) async {
+    var connection =  _database;
+    return await connection?.rawDelete('delete from $table where stockinId=? AND materialId=?',[data['stockinId'],data['materialId']]);
   }
 }

@@ -1494,7 +1494,7 @@ class _PendingListDet_PreApprovalState extends State<PendingListDet_PreApproval>
                       Text(
                         widget.heading,
                         style: TextStyle(
-                            fontSize: RequestConstant.Heading_Font_SIZE,
+                            fontSize: 14,
                             fontWeight: FontWeight.bold),
                       ),
                       TextButton(
@@ -2101,6 +2101,29 @@ class _PendingList_PoPopupState extends State<PendingList_PoPopup> {
                         Expanded(
                             flex: 4,
                             child: Text( pendingListController.onclickPendingListDet[index].BalQty.toString())),
+                      ],
+                    ),
+                    Divider(),
+                    Row(
+                      children: [
+                        Expanded(
+                          flex: 2,
+                          child: Text("Stk Qty" + ":  ",
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                        Expanded(
+                            flex: 4,
+                            child: Text( pendingListController.onclickPendingListDet[index].stockqty.toString())),
+                        Expanded(
+                          flex: 2,
+                          child: Text("",
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                        Expanded(
+                            flex: 4,
+                            child: Text("")),
                       ],
                     ),
                     if(AppClient.isAnusamm)
@@ -2892,7 +2915,7 @@ class _PendingPo_Approval_PopupState extends State<PendingPo_Approval_Popup> {
                       child: SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
                         child: SizedBox(
-                          width: AppClient.isAnusamm?960:875,
+                          width: AppClient.isAnusamm ? 1045 : 960,
                           child: Column(
                             children: [
                               /// HEADER
@@ -2903,6 +2926,7 @@ class _PendingPo_Approval_PopupState extends State<PendingPo_Approval_Popup> {
                                   children: [
 
                                     headerCell("Qty"),
+                                    headerCell("Stock\nQty"),
                                     if(AppClient.isAnusamm)headerCell("Data\nRate"),
                                     headerCell("PO\nRate"),
                                     headerCell("PO\nAmt"),
@@ -2941,6 +2965,9 @@ class _PendingPo_Approval_PopupState extends State<PendingPo_Approval_Popup> {
 
                                           dataCell(
                                             item.Poqty.toString(),
+                                          ),
+                                          dataCell(
+                                            item.StockQty.toString(),
                                           ),
                                           // dataCell("0.0"),
                                           if(AppClient.isAnusamm)
@@ -4174,6 +4201,171 @@ class _PendingList_SiteVerifyPopupState extends State<PendingList_SiteVerifyPopu
       );
   }
 
+}
+
+class MachineryMoreDetailsPopup extends StatefulWidget {
+  const MachineryMoreDetailsPopup({Key? key, required this.list,required this.ReqNo,required this.ProjectName, required this.heading}) : super(key: key);
+  final List list;
+  final String ReqNo;
+  final String ProjectName;
+  final String heading;
+
+  @override
+  State<MachineryMoreDetailsPopup> createState() => _MachineryMoreDetailsPopupState();
+}
+
+class _MachineryMoreDetailsPopupState extends State<MachineryMoreDetailsPopup> {
+
+  PendingListController pendingListController = Get.put(PendingListController());
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      top: false,
+      child: Scaffold(
+          backgroundColor: Setmybackground,
+          body: SingleChildScrollView(
+            child: Column(
+              children: [
+                SizedBox(height: 40),
+                Container(
+                  margin: EdgeInsets.only(left: 15, right: 15),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        widget.heading,
+                        style: TextStyle(
+                            fontSize: RequestConstant.Heading_Font_SIZE,
+                            fontWeight: FontWeight.bold),
+                      ),
+                      TextButton(
+                          onPressed: () {
+                            Navigator.pop(context);
+                          },
+                          child: Text(
+                            "Back",
+                            style: TextStyle(color: Colors.grey, fontSize: 18),
+                          ))
+                    ],
+                  ),
+                ),
+                Divider(),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      flex: 4,
+                      child: Container(
+                          margin: EdgeInsets.only(left: 15, bottom: 10),
+                          child: Text(widget.ProjectName,
+                            style: TextStyle(color: Theme.of(context).primaryColor, fontWeight: FontWeight.bold,
+                            ),)),
+                    ),
+                    Expanded(
+                      flex: 2,
+                      child: Container(
+                          margin: EdgeInsets.only( bottom: 10),
+                          child: Text(widget.ReqNo.toString(),
+                            style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold,
+                            ),)),
+                    ),
+                  ],
+                ),
+                Divider(),
+                ListDetails(context),
+              ],
+            ),
+          )),
+    );
+  }
+
+  Widget ListDetails(BuildContext context){
+    return Container(
+      height: BaseUtitiles.getheightofPercentage(context, 90),
+      child: ListView.builder(
+        physics: BouncingScrollPhysics(),
+        padding: EdgeInsets.only(bottom: BaseUtitiles.getheightofPercentage(context, 15)),
+        itemCount: pendingListController.onclickPendingListDet.length,
+        itemBuilder: (BuildContext context, int index) {
+          return Column(
+            children: [
+              Container(
+                margin: EdgeInsets.only(left: 3, right: 3),
+                child: Card(
+                  elevation: 5,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20.0),
+                  ),
+                  child: Container(
+                    margin: EdgeInsets.only(left: 10, right: 5, bottom: 5, top:5 ),
+                    child: Column(
+                      children: [
+                        widget.heading!="MACHINERY DPR" && widget.heading!="MACHINERY BILL"?Row(
+                          children: [
+                            Text("Material" + ":   ",
+                              style: TextStyle(fontWeight: FontWeight.bold, color: Theme.of(context).primaryColor),
+                            ),
+                            Expanded(
+                                flex: 2,
+                                child: Text(pendingListController.onclickPendingListDet[index].materialName.toString(),
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                )),
+                          ],
+                        ):
+                        Row(
+                          children: [
+                            Text("Item Desc" + ":   ",
+                              style: TextStyle(fontWeight: FontWeight.bold, color: Theme.of(context).primaryColor),
+                            ),
+                            Expanded(
+                                flex: 2,
+                                child: Text(pendingListController.onclickPendingListDet[index].itemDesc.toString(),
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                )),
+                          ],
+                        ),
+                        Divider(),
+                        Row(
+                          children: [
+                            const Text("Req Qty" + ":  ",
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                            Expanded(
+                                flex: 3,
+                                child: Text(widget.heading!="MACHINERY DPR" && widget.heading!="MACHINERY BILL"?pendingListController.onclickPendingListDet[index].reqQty.toString():pendingListController.onclickPendingListDet[index].qty.toString())),
+                            const Expanded(
+                                flex: 2,
+                                child: Text("Scale:",
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                )),
+                            Expanded(
+                                flex: 4,
+                                child: Text(pendingListController.onclickPendingListDet[index].scaleName.toString().trim())),
+                          ],
+                        ),
+
+                        Divider(),
+                        widget.heading!="MACHINERY BILL"?Row(
+                          children: [
+                            Text("Remarks" + ":  ",
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                            Expanded(
+                                flex: 2,
+                                child: Text(widget.heading!="MACHINERY DPR"?pendingListController.onclickPendingListDet[index].remarks.toString():pendingListController.onclickPendingListDet[index].workRemarks.toString())),
+                          ],
+                        ):SizedBox(),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },),
+    );
+  }
 }
 
 

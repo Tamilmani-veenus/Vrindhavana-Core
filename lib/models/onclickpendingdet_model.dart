@@ -63,12 +63,18 @@ class OnclickPendingDetResult {
   List<MMatPurOrdLink>? mMatPurOrdLink;
   List<MaterialTransferRequestDets>? materialTransferRequestDets;
   List<MMatRenWorkElement>?mMatRenWorkElement;
-
+  List<MachineryReqOrdDetLink>?machineryReqOrdDetLink;
+  List<SubContractMachineryDailyWorkdetLink>? subContractMachineryDailyWorkdetLink;
+  List<SubContractorMachineryWorkQtydetLink>? subContractorMachineryWorkQtydetLink;
   OnclickPendingDetResult({
     this.mMatReqMasLink,
     this.mMatPurOrdLink,
     this.materialTransferRequestDets,
     this.mMatRenWorkElement,
+    this.machineryReqOrdDetLink,
+    this.subContractMachineryDailyWorkdetLink,
+    this.subContractorMachineryWorkQtydetLink,
+
   });
 
 
@@ -97,6 +103,22 @@ class OnclickPendingDetResult {
           : List<MMatRenWorkElement>.from(
           json["mMatRenWork"]
               .map((x) => MMatRenWorkElement.fromJson(x))),
+      machineryReqOrdDetLink: json["machineryReqOrdDetLink"] == null
+          ? []
+          : List<MachineryReqOrdDetLink>.from(
+          json["machineryReqOrdDetLink"]
+              .map((x) => MachineryReqOrdDetLink.fromJson(x))),
+      subContractMachineryDailyWorkdetLink: json["subContractMachineryDailyWorkdetLink"] == null
+          ? []
+          : List<SubContractMachineryDailyWorkdetLink>.from(
+          json["subContractMachineryDailyWorkdetLink"]
+              .map((x) => SubContractMachineryDailyWorkdetLink.fromJson(x))),
+      subContractorMachineryWorkQtydetLink: json["subContractorMachineryWorkQtydetLink"] == null
+          ? []
+          : List<SubContractorMachineryWorkQtydetLink>.from(
+          json["subContractorMachineryWorkQtydetLink"]
+              .map((x) => SubContractorMachineryWorkQtydetLink.fromJson(x))),
+
     );
   }
 
@@ -104,7 +126,10 @@ class OnclickPendingDetResult {
     "mMatReqMasLink": List<dynamic>.from(mMatReqMasLink!.map((x) => x.toJson())),
     "mMatPurOrdLink": List<dynamic>.from(mMatPurOrdLink!.map((x) => x.toJson())),
     "materialTransferRequestDets": List<dynamic>.from(materialTransferRequestDets!.map((x) => x.toJson())),
-    "mMatRenWork": List<dynamic>.from(mMatRenWorkElement!.map((x) =>  x.toJson()))
+    "mMatRenWork": List<dynamic>.from(mMatRenWorkElement!.map((x) =>  x.toJson())),
+    "machineryReqOrdDetLink": List<dynamic>.from(machineryReqOrdDetLink!.map((x) =>  x.toJson())),
+    "subContractMachineryDailyWorkdetLink": List<dynamic>.from(subContractMachineryDailyWorkdetLink!.map((x) =>  x.toJson())),
+    "subContractorMachineryWorkQtydetLink": List<dynamic>.from(subContractorMachineryWorkQtydetLink!.map((x) =>  x.toJson())),
   };
 }
 
@@ -237,7 +262,7 @@ class MMatReqMasLink {
     ReqQty: json["req_qty"],
     qty: (json['qty'] as num?)?.toDouble(),
     Qty: json["Qty"],
-    stockqty: json["stkqty"],
+    stockqty: json["stkqty"] ?? json["StkQty"],
     tqty: json["tqty"],
     remarks: json["remarks"],
     reqDescription: json["reqDescription"],
@@ -380,6 +405,8 @@ class MMatPurOrdLink {
   String? unitName;
   String? scaleName;
   int? status;
+  double? StockQty;
+
 
   MMatPurOrdLink({
     this.id,
@@ -416,6 +443,8 @@ class MMatPurOrdLink {
     this.scaleName,
     this.status,
     this.dataRate,
+    this.StockQty,
+
   });
 
   factory MMatPurOrdLink.fromJson(Map<String, dynamic> json) => MMatPurOrdLink(
@@ -453,6 +482,8 @@ class MMatPurOrdLink {
     scaleName: json["ScaleName"],
     status: json["status"],
     dataRate: json["dataRate"],
+    StockQty: json["StockQty"],
+
   );
 
   Map<String, dynamic> toJson() => {
@@ -490,7 +521,7 @@ class MMatPurOrdLink {
     "ScaleName": scaleName,
     "status": status,
     "dataRate": dataRate,
-
+    "StockQty": StockQty,
   };
 }
 
@@ -662,3 +693,198 @@ class MMatRenWorkElement {
   };
 }
 
+class MachineryReqOrdDetLink {
+  int? id;
+  int? machineryReqOrdMasid;
+  int? materialId;
+  int? scaleId;
+  double? reqQty;
+  double? qty;
+  String? remarks;
+  String? reqDesc;
+  String? scaleName;
+  String? materialName;
+  int? stockQty;
+  double? balQty;
+
+  MachineryReqOrdDetLink({
+    this.id,
+    this.machineryReqOrdMasid,
+    this.materialId,
+    this.scaleId,
+    this.reqQty,
+    this.qty,
+    this.remarks,
+    this.reqDesc,
+    this.scaleName,
+    this.materialName,
+    this.stockQty,
+    this.balQty,
+  });
+
+  factory MachineryReqOrdDetLink.fromJson(Map<String, dynamic> json) => MachineryReqOrdDetLink(
+    id: json["id"],
+    machineryReqOrdMasid: json["machineryReqOrdMasid"],
+    materialId: json["machineryId"],
+    scaleId: json["scaleID"],
+    reqQty: json["reqQty"],
+    qty: json["qty"],
+    remarks: json["remarks"],
+    reqDesc: json["reqDesc"],
+    scaleName: json["scaleName"],
+    materialName: json["machineryName"],
+    stockQty: json["stockQty"],
+    balQty: json["balQty"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "machineryReqOrdMasid": machineryReqOrdMasid,
+    "machineryId": materialId,
+    "scaleID": scaleId,
+    "reqQty": reqQty,
+    "qty": qty,
+    "remarks": remarks,
+    "reqDesc": reqDesc,
+    "scaleName": scaleName,
+    "machineryName": materialName,
+    "stockQty": stockQty,
+    "balQty": balQty,
+  };
+}
+
+class SubContractMachineryDailyWorkdetLink {
+  int? id;
+  int? subContractDailyWorkMasId;
+  int? subcontractMachineryWorkOrderDetId;
+  String? itemDesc;
+  int? scaleId;
+  double? qty;
+  double? rate;
+  double? amount;
+  String? billStatus;
+  String? workRemarks;
+  double? startReading;
+  double? endReading;
+  double? totalReading;
+  String? scaleName;
+
+  SubContractMachineryDailyWorkdetLink({
+    this.id,
+    this.subContractDailyWorkMasId,
+    this.subcontractMachineryWorkOrderDetId,
+    this.itemDesc,
+    this.scaleId,
+    this.qty,
+    this.rate,
+    this.amount,
+    this.billStatus,
+    this.workRemarks,
+    this.startReading,
+    this.endReading,
+    this.totalReading,
+    this.scaleName,
+  });
+
+  factory SubContractMachineryDailyWorkdetLink.fromJson(Map<String, dynamic> json) => SubContractMachineryDailyWorkdetLink(
+    id: json["id"],
+    subContractDailyWorkMasId: json["subContractDailyWorkMasId"],
+    subcontractMachineryWorkOrderDetId: json["subcontractMachineryWorkOrderDetId"],
+    itemDesc: json["itemDesc"],
+    scaleId: json["scaleId"],
+    qty: json["qty"],
+    rate: json["rate"],
+    amount: json["amount"],
+    billStatus: json["billStatus"],
+    workRemarks: json["workRemarks"],
+    startReading: json["startReading"],
+    endReading: json["endReading"],
+    totalReading: json["totalReading"],
+    scaleName: json["scaleName"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "subContractDailyWorkMasId": subContractDailyWorkMasId,
+    "subcontractMachineryWorkOrderDetId": subcontractMachineryWorkOrderDetId,
+    "itemDesc": itemDesc,
+    "scaleId": scaleId,
+    "qty": qty,
+    "rate": rate,
+    "amount": amount,
+    "billStatus": billStatus,
+    "workRemarks": workRemarks,
+    "startReading": startReading,
+    "endReading": endReading,
+    "totalReading": totalReading,
+    "scaleName": scaleName,
+  };
+}
+
+class SubContractorMachineryWorkQtydetLink {
+  int? id;
+  int? subContractorWorkQtyMasId;
+  int? siteId;
+  String? workType;
+  int? dbrWorkDetId;
+  String? itemDesc;
+  String? scaleName;
+  int? unit;
+  double? qty;
+  double? rate;
+  double? amount;
+  double? startReading;
+  double? endReading;
+  double? totalReading;
+
+  SubContractorMachineryWorkQtydetLink({
+    this.id,
+    this.subContractorWorkQtyMasId,
+    this.siteId,
+    this.workType,
+    this.dbrWorkDetId,
+    this.itemDesc,
+    this.scaleName,
+    this.unit,
+    this.qty,
+    this.rate,
+    this.amount,
+    this.startReading,
+    this.endReading,
+    this.totalReading,
+  });
+
+  factory SubContractorMachineryWorkQtydetLink.fromJson(Map<String, dynamic> json) => SubContractorMachineryWorkQtydetLink(
+    id: json["id"],
+    subContractorWorkQtyMasId: json["subContractorWorkQtyMasId"],
+    siteId: json["siteId"],
+    workType: json["workType"],
+    dbrWorkDetId: json["dbrWorkDetId"],
+    itemDesc: json["itemDescription"],
+    scaleName: json["unitName"],
+    unit: json["unit"],
+    qty: json["qty"],
+    rate: json["rate"],
+    amount: json["amount"],
+    startReading: json["startReading"],
+    endReading: json["endReading"],
+    totalReading: json["totalReading"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "subContractorWorkQtyMasId": subContractorWorkQtyMasId,
+    "siteId": siteId,
+    "workType": workType,
+    "dbrWorkDetId": dbrWorkDetId,
+    "itemDescription": itemDesc,
+    "unitName": scaleName,
+    "unit": unit,
+    "qty": qty,
+    "rate": rate,
+    "amount": amount,
+    "startReading": startReading,
+    "endReading": endReading,
+    "totalReading": totalReading,
+  };
+}

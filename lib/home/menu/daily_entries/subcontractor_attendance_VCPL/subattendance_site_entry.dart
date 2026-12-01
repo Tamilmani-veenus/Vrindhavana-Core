@@ -1,17 +1,14 @@
-import 'dart:ffi';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:image_picker/image_picker.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:permission_handler/permission_handler.dart';
 import '../../../../app_theme/app_colors.dart';
 import '../../../../commonpopup/worktype_alert.dart';
 import '../../../../constants/ui_constant/icons_const.dart';
 import '../../../../controller/auto_yrwise_no_controller.dart';
 import '../../../../controller/bottomsheet_Controllers.dart';
+import '../../../../controller/comman_controller.dart';
 import '../../../../controller/companycontroller.dart';
 import '../../../../controller/dailyentries_controller.dart';
 import '../../../../controller/logincontroller.dart';
@@ -25,13 +22,13 @@ import '../../../../utilities/image_view.dart';
 import '../../../../utilities/requestconstant.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../../punch_in_out/Image_galleryScreen.dart';
 import '../../../punch_in_out/camera_screen.dart';
 
 class SubattendanceSiteEntry extends StatefulWidget {
   final String heading;
-  const SubattendanceSiteEntry({Key? key, required this.heading})
+  final int menuId;
+  const SubattendanceSiteEntry({Key? key, required this.heading,required this.menuId})
       : super(key: key);
 
   @override
@@ -51,6 +48,7 @@ class _SubAttendanceSiteEntryState extends State<SubattendanceSiteEntry> {
   BottomsheetControllers bottomsheetControllers =
       Get.put(BottomsheetControllers());
   LoginController loginController = Get.put(LoginController());
+  CommanController commanController = Get.put(CommanController());
 
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
 
@@ -114,6 +112,7 @@ class _SubAttendanceSiteEntryState extends State<SubattendanceSiteEntry> {
         });
         await dailyEntriesController.gettingImage();
       }
+      // await commanController.getDateCount(widget.menuId);
       if (!mounted) return;
 
       setState(() {});
@@ -222,13 +221,43 @@ class _SubAttendanceSiteEntryState extends State<SubattendanceSiteEntry> {
                           value: dailyEntriesController.AttendDateController.text,
                           controller: dailyEntriesController.AttendDateController,
                           initialDate: DateTime.now(),
-                          firstDate: loginController.user.value.userType == "S"
+                          firstDate: AppClient.isKc
+                              ? (loginController.user.value.userType == "S"
+                              ? DateTime.now().subtract(const Duration(days: 8))
+                              : DateTime(2000))
+                              : AppClient.isNicon
+                              ? (loginController.user.value.userType == "S"
+                              ? DateTime.now().subtract(const Duration(days: 1))
+                              : DateTime(2000))
+                              : loginController.user.value.userType == "S"
                               ? DateTime.now().subtract(const Duration(days: 2))
                               : DateTime(2000),
+
                           lastDate: DateTime.now(),
+
                           selectable: true,
+
+                          onChanged: (date) {
+                            setState(() {
+                              dailyEntriesController.AttendDateController.text =
+                                  CommonDateUtils.formatApiDate(date);
+                            });
+                          },
                         ),
                       ),
+                      // CommonDateFields(
+                      //   date1: CommonDateFieldConfig(
+                      //     title: "Date",
+                      //     value: dailyEntriesController.AttendDateController.text,
+                      //     controller: dailyEntriesController.AttendDateController,
+                      //     initialDate: DateTime.now(),
+                      //     firstDate: loginController.user.value.userType == "S"
+                      //         ? DateTime.now().subtract(Duration(days: AppClient.isNicon ? 1 : 2))
+                      //         : DateTime(2000),
+                      //     lastDate: DateTime.now(),
+                      //     selectable: true,
+                      //   ),
+                      // ),
                       Container(
                         margin:
                         const EdgeInsets.only(top: 2, left: 10, right: 10),
@@ -560,7 +589,7 @@ class _SubAttendanceSiteEntryState extends State<SubattendanceSiteEntry> {
                                           msg:
                                               "Image cannot be added for 'NO WORK'.");
                                     } else {
-                                      if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
+                                      if (!AppClient.isPrahkurti && !AppClient.isVrindhavana && !AppClient.isNicon) {
                                         Navigator.push(
                                           context,
                                           MaterialPageRoute(
