@@ -67,7 +67,7 @@ class DatabaseConnection {
     String inwardPendingItemlistTable = "CREATE TABLE inwardPendingItemlistTable (id INTEGER PRIMARY KEY UNIQUE,poDetId INTEGER,materialId INTEGER,materialName TEXT,unit TEXT,poQty REAL,balQty REAL,rate REAL,inwQty REAL,amdCheck INTEGER,addQty REAL,lessQty REAL,scaleId INTEGER)";
     await database.execute(inwardPendingItemlistTable);
 
-    String transferbetweenItemlistTable = "CREATE TABLE transferbetweenItemlistTable (id INTEGER PRIMARY KEY UNIQUE,materialId INTEGER,materialName TEXT,scale TEXT,stockQty REAL,Qty REAL,balQty REAL,reqDetId INTEGER,rate REAL,amount REAL,scaleId INTEGER,transReqDetId INTEGER,reqMasDetId INTEGER)";
+    String transferbetweenItemlistTable = "CREATE TABLE transferbetweenItemlistTable (id INTEGER PRIMARY KEY UNIQUE,materialId INTEGER,materialName TEXT,scale TEXT,stockQty REAL,Qty REAL,balQty REAL,reqDetId INTEGER,rate REAL,amount REAL,scaleId INTEGER,transReqDetId INTEGER,reqMasDetId INTEGER,approxDays REAL)";
     await database.execute(transferbetweenItemlistTable);
 
     String transferbetweenSiteWiseItemlistTable = "CREATE TABLE transferbetweenSiteWiseItemlistTable (id INTEGER PRIMARY KEY UNIQUE,materialId INTEGER,materialName TEXT,scale TEXT,stockQty REAL,Qty REAL,balQty REAL,reqDetId INTEGER,StSDetId INTEGER,rate REAL,amount REAL)";
@@ -121,6 +121,19 @@ class DatabaseConnection {
 
     String materialTransReqDetTable = "CREATE TABLE materialTransReqDet (id INTEGER PRIMARY KEY UNIQUE,reqDetId INTEGER,materialId INTEGER,materialName TEXT,scale TEXT,stockQty REAL,Qty REAL,trQty REAL,detRemarks TEXT)";
     await database.execute(materialTransReqDetTable);
+
+    String supplierBillAppDetTable = "CREATE TABLE supplierBillAppDetTable (id INTEGER PRIMARY KEY AUTOINCREMENT, detId INTEGER, materialInwarddetid INTEGER, purOrdMasId INTEGER, purOrdDetId INTEGER, workOrdDetId INTEGER, reqOrdDetId INTEGER, materialId INTEGER, materialName TEXT, scaleID INTEGER, scaleName TEXT, inwardQty REAL, billQty REAL, balInwQty REAL, balQty REAL, description TEXT, rate REAL, poRate REAL, disc_Per REAL, disc_Amt REAL, remarks TEXT, sgstPer REAL, sgstAmt REAL, cgstPer REAL, cgstAmt REAL, igstPer REAL, igstAmt REAL, vat_Type INTEGER, amount REAL, netAmount REAL, status INTEGER, approxDays REAL, expiryDate TEXT)";
+    await database.execute(supplierBillAppDetTable);
+
+    String grnMaterialTable = "CREATE TABLE grnMaterialTable (id INTEGER PRIMARY KEY UNIQUE,stockinId INTEGER,transNo TEXT,materialId INTEGER,materialName TEXT,qty REAL,stockQty REAL,scale TEXT,projectId INTEGER,siteId INTEGER,supplierId INTEGER,returnQty TEXT,reqDetId INTEGER)";
+    await database.execute(grnMaterialTable);
+
+    String machineryDPRDetLocalTable = "CREATE TABLE MachineryDPRDetLocal (localId INTEGER PRIMARY KEY AUTOINCREMENT,apiId INTEGER,projectId INTEGER,projectName TEXT,siteName TEXT,itemDescription TEXT,qty REAL,unit INTEGER,scaleName TEXT,rate REAL,amount REAL,workRemarks TEXT,machineryReqDetid INTEGER,subId INTEGER,startReading REAL,endReading REAL,totalReading REAL,enteredQty REAL,enteredAmount REAL,remarks TEXT,UNIQUE(apiId,subId))";
+    await database.execute(machineryDPRDetLocalTable);
+
+    String machineryBillDetTable = "CREATE TABLE MachineryBillDetLocal (localId INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, detId TEXT, itemDiscription TEXT, unit TEXT, rate REAL, qty REAL, amt REAL, startReading REAL, endReading REAL, totalReading REAL, remarks TEXT, unitId INTEGER, reqDetId INTEGER)";
+
+    await database.execute(machineryBillDetTable);
 
   }
 }

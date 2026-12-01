@@ -2,19 +2,22 @@ import 'dart:io';
 import 'package:package_info_plus/package_info_plus.dart';
 
 class ApiConfig {
-  // static const String LIVE_ENDPOINT_CORE = "http://192.168.0.250:8080/";  //local
-  static const String LIVE_ENDPOINT_CORE = "http://106.51.153.153:8080/";    //local
 
-  // static const String DEFAULT_BASE_URL_CORE = LIVE_ENDPOINT_CORE + "VeenusAPI/";
+  // static const String LIVE_ENDPOINT_CORE = "http://192.168.0.250:8080/";
+  static const String LIVE_ENDPOINT_CORE = "http://106.51.153.153:8080/";
+
   static const String DEFAULT_BASE_URL_CORE = LIVE_ENDPOINT_CORE + "VrindhavanaAPI/";
-  static late final String APIURL_CORE;
 
-  static late final String WebURL;
-  static String BASE_URL_CORE = APIURL_CORE;
-
+  static late String APIURL_CORE;
+  static late String WebURL;
+  static String BASE_URL_CORE = "";
 
   static Future<void> initializeUrl() async {
-    final isLive = await _isEndpointLive(Uri.parse(LIVE_ENDPOINT_CORE).host);
+
+    final isLive = await _isEndpointLive(
+      Uri.parse(LIVE_ENDPOINT_CORE).host,
+    );
+
     if (isLive) {
       APIURL_CORE = "${LIVE_ENDPOINT_CORE}VrindhavanaAPI/";
       WebURL = "${LIVE_ENDPOINT_CORE}Vrindhavana/";
@@ -22,11 +25,24 @@ class ApiConfig {
       APIURL_CORE = DEFAULT_BASE_URL_CORE;
       WebURL = "${LIVE_ENDPOINT_CORE}Vrindhavana/";
     }
+
+    BASE_URL_CORE = APIURL_CORE;
+
+    ApiConstant.BASE_URL_CORE = APIURL_CORE;
+    ApiConstant.Web_URL = WebURL;
+
+    print("API URL: $APIURL_CORE");
+    print("WEB URL: $WebURL");
   }
 
   static Future<bool> _isEndpointLive(String ip) async {
     try {
-      final socket = await Socket.connect(ip, 80, timeout: Duration(seconds: 5));
+      final socket = await Socket.connect(
+        ip,
+        Uri.parse(LIVE_ENDPOINT_CORE).port,
+        timeout: const Duration(seconds: 5),
+      );
+
       socket.destroy();
       return true;
     } catch (e) {
@@ -47,280 +63,337 @@ class AppClient {
   static bool get isVrindhavana => packageName == "com.veenus.vrindhavana";
   static bool get isRKCPL => packageName == "com.veenus.rkcpl";
   static bool get isPrahkurti => packageName == "com.veenus.prahkurti";
+  static bool get isNicon => packageName == "com.veenus.nicon";
+  static bool get isKc => packageName == "com.veenus.karthickcont";
+  static bool get isNeoHeights => packageName == "com.veenus.neoheightserp";
+
 }
 
-class ApiConstant{
+class ApiConstant {
 
-  static String BASE_URL_CORE = ApiConfig.BASE_URL_CORE;
-  static String Web_URL = ApiConfig.WebURL;
+  static String BASE_URL_CORE = "";
+  static String Web_URL = "";
+
+
 
   /// ---- Get API's ----
 
-  static String AUTHENTICATION = BASE_URL_CORE + "api/Login/LoginUser";
-  static String POSTREGISTRATIONSAVEAPI = BASE_URL_CORE + "api/Admin/UserCreation";
-  static String GETCOMPANYDROPDOWNLIST = BASE_URL_CORE + "api/GenericMaster/GetCompany";
-  static String GETSUPPLIEROSEXPENSESAPI = BASE_URL_CORE + "api/DailyEntriesReports/SupplierPaymentCheckingReport";
-  static String GETSUBCONTRACTOROSEXPENSESAPI = BASE_URL_CORE + "api/DailyEntriesReports/SubContractorConsolidatedReport";
-  static String GETPROJECTEXPENSESAPI = BASE_URL_CORE + "api/OtherReports/GetSiteExpensesDetailedReport";
-  static String DASHBOARD_API = BASE_URL_CORE + "api/DashBoard/GetMobileDashBoardView";
-  static String LABOURDASHBOARD_API = BASE_URL_CORE + "api/DashBoard/LabourDashBoard";
-  static String ADMINDASHBOARD_API = BASE_URL_CORE + "api/DashBoard/AdminDashBoard";
-  static String MATERIALDASHPROJWISE_API = BASE_URL_CORE + "api/DashBoard/DashBoardProjectWiseFilter";
-  static String MATERIALDASHMATHEAD_API = BASE_URL_CORE + "api/DashBoard/DashBoardMaterialHeadWise";
-  static String HRDASHBOARD_API = BASE_URL_CORE + "api/DashBoard/HRDashBoard";
-  static String HRDASHBOARDCARDS_API = BASE_URL_CORE + "api/DashBoard/HRDashBoardEmployeeName";
-  static String MATERIALDASHSUPWISE_API = BASE_URL_CORE + "api/DashBoard/DashBoardMaterialSupplierWise";
-  static String PUT_PLANNING_CALENDAR_API = BASE_URL_CORE + "api/DashBoard/UpdateMeetingScheduler";
-  static String HRDASHBOARD_PLANNINGCALEN_API = BASE_URL_CORE + "api/DashBoard/GetAllMeetingScheduler";
+  static String get AUTHENTICATION => BASE_URL_CORE + "api/Login/LoginUser";
+  static String get POSTREGISTRATIONSAVEAPI => BASE_URL_CORE + "api/Admin/UserCreation";
+  static String get GETCOMPANYDROPDOWNLIST => BASE_URL_CORE + "api/GenericMaster/GetCompany";
+  static String get GETSUPPLIEROSEXPENSESAPI => BASE_URL_CORE + "api/DailyEntriesReports/SupplierPaymentCheckingReport";
+  static String get GETSUBCONTRACTOROSEXPENSESAPI => BASE_URL_CORE + "api/DailyEntriesReports/SubContractorConsolidatedReport";
+  static String get GETPROJECTEXPENSESAPI => BASE_URL_CORE + "api/OtherReports/GetSiteExpensesDetailedReport";
+  static String get DASHBOARD_API => BASE_URL_CORE + "api/DashBoard/GetMobileDashBoardView";
+  static String get LABOURDASHBOARD_API => BASE_URL_CORE + "api/DashBoard/LabourDashBoard";
+  static String get ADMINDASHBOARD_API => BASE_URL_CORE + "api/DashBoard/AdminDashBoard";
+  static String get MATERIALDASHPROJWISE_API => BASE_URL_CORE + "api/DashBoard/DashBoardProjectWiseFilter";
+  static String get MATERIALDASHMATHEAD_API => BASE_URL_CORE + "api/DashBoard/DashBoardMaterialHeadWise";
+  static String get HRDASHBOARD_API => BASE_URL_CORE + "api/DashBoard/HRDashBoard";
+  static String get HRDASHBOARDCARDS_API => BASE_URL_CORE + "api/DashBoard/HRDashBoardEmployeeName";
+  static String get MATERIALDASHSUPWISE_API => BASE_URL_CORE + "api/DashBoard/DashBoardMaterialSupplierWise";
+  static String get PUT_PLANNING_CALENDAR_API => BASE_URL_CORE + "api/DashBoard/UpdateMeetingScheduler";
+  static String get HRDASHBOARD_PLANNINGCALEN_API => BASE_URL_CORE + "api/DashBoard/GetAllMeetingScheduler";
+
+  static String get DATEPICKER_API => BASE_URL_CORE + "api/GenericMaster/GetAllDatePickercount";
+
+  static String get PENDINGLISTAPI => BASE_URL_CORE + "api/Menu/GetMobilePendingList";
+  static String get REQNOLISTAPI => BASE_URL_CORE + "api/MaterialPurOrdMas/GetReqMasDataByPO";
+  static String get NMRLISTAPPROVEAPI => BASE_URL_CORE + "api/SubContractorNMRBill/VerifyOrApproveNMRBill";
+  static String get DIRECTLISTAPPROVEAPI => BASE_URL_CORE + "api/SubContractorWorkQty/VerifyOrApproveBillDirect";
+  static String get WOLISTAPPROVEAPI => BASE_URL_CORE + "api/SubcontractWorkOrderMas/VerifyOrApproveWOBill";
+  static String get REQNORENTALWORKLISTAPI => BASE_URL_CORE + "api/MaterialRentalWork/GetReqMasByWoId";
+
+  static String get GETMRNFINALAPROVALAPI => BASE_URL_CORE + "api/MaterialPreApprovalRequest/GetFinalApproveMasById";
+  static String get GETMRPREAPROVALAPI => BASE_URL_CORE + "api/MaterialPreApprovalRequest/GetTobeApprovalByIDS";
+  static String get GETPROJECTDROPDOWNLIST => BASE_URL_CORE + "api/GenericMaster/GetProjectBasedOnUserAllocation";
+  static String get GETPROJECTREPORTLIST => BASE_URL_CORE + "api/GenericMaster/GetCompanyWiseProject";
+  static String get GETSUPPLIERLIST => BASE_URL_CORE + "api/GenericMaster/GetSupplier";
+  static String get GET_CONSUMPTION_NO_LIST => BASE_URL_CORE + "api/RepairWorkOrder/LoadRepairConsumptionNo";
+
+  static String get GETFROMPROAGAINSTMRNLIST => BASE_URL_CORE + "api/MaterialTransfer/FromPrject";
+  static String get GETFROMSITELIST => BASE_URL_CORE + "api/StoreTransferPending/GetSiteDRP";
+  static String get GETREPORTPROJECTDROPDOWNLIST => BASE_URL_CORE + "api/GenericMaster/GetProjects";
+  static String get GETREPORTMATERIALDROPDOWNLIST => BASE_URL_CORE + "api/GenericMaster/GetMaterials";
+  static String get GETALLMATERIALDROPDOWNLIST => BASE_URL_CORE + "api/GenericMaster/GetAllMaterial";
+  static String get GETSUBCONTRACTLIST => BASE_URL_CORE + "api/GenericMaster/GetSubContractorByProject";
+  static String get GETMATERIAL_RETURNLIST => BASE_URL_CORE + "api/MaterialReturn/GetAllMaterialReturnMas";
+
+  static String get GETSUBCONTRACTLISTRPT => BASE_URL_CORE + "api/BOQReports/GetAllActiveSubContractorName";
+  static String get GETCOMPANYLISTRPT => BASE_URL_CORE + "api/GenericMaster/GetCompany";
+  static String get GETWRKORDERNOLIST => BASE_URL_CORE + "api/SubContractorWorkQty/GetWorkOrderNoDd";
+  static String get GETBOQWRKORDERNOLIST => BASE_URL_CORE + "api/SubContractorWorkQtyBOQ/GetWorkOrderNoDd";
+  static String get GETMACWRKORDERNOLIST => BASE_URL_CORE + "api/SubContractorMachineryBill/GetMachineryWorkOrderNoDd";
+  static String get GETINVOICENOLIST => BASE_URL_CORE + "api/SubContractorNMRBill/GetBillNo";
+  static String get SITEDROPDWONLISTAPI => BASE_URL_CORE + "api/GenericMaster/GetProjectWiseSiteList";
+
+  static String get NEOHEIGHTS_SITEDROPDOWNLISTAPI => BASE_URL_CORE + "api/GenericMaster/GetProjectWiseSiteList";
+
+  static String get GET_GRN_LIST => BASE_URL_CORE + "api/MaterialReturn/GetStocks";
+  static String get GET_MATRETURN_STOCKQTY => BASE_URL_CORE + "api/MaterialReturn/GetStockDet";
+  static String get GET_MATRETURN_UNIT => BASE_URL_CORE + "api/GenericMaster/GetScaleName";
+  static String get GET_GRN_MATERIALDETAILS_LIST => BASE_URL_CORE + "api/MaterialReturn/MaterialRetDropdown";
+  static String get GET_MATRETURN_EDIT_LIST => BASE_URL_CORE + "api/MaterialReturn/GetMaterialReturnMasById";
+  static String get GET_MAC_BILL_DET_LIST => BASE_URL_CORE + "api/SubContractorMachineryBill/LoadDprBasedWorkOrderId";
+
+  static String get TOSITEDROPDWONLISTAPI => BASE_URL_CORE + "api/GenericMaster/GetToSitesByFrSiteDd";
+  static String get GETMRNREPORTSLISTAPI => BASE_URL_CORE + "api/MaterialReqOrdMas/GetAllMRNReportViewListMas";
+  static String get GETINWARDREPORTSLISTAPI => BASE_URL_CORE + "api/MaterialInward/GetInwardRepViewListMas";
+  static String get GETREQTRACKERLISTAPI => BASE_URL_CORE + "api/AdminReports/MRNRequestTracker";
+  static String get GETDPRLISTAPI => BASE_URL_CORE + "api/DailyEntriesReports/GetDPRNewReportMasMob";
+  static String get GETONCLICK_PENDINGLISTAPI => BASE_URL_CORE + "api/CommonFile/GetPendingRecords";
+  static String get MRNONITEMSELCT => BASE_URL_CORE + "api/MaterialReqOrdMas/GetAllMRNReportViewListDet";
+  static String get INWARDONITEMSELCT => BASE_URL_CORE + "api/MaterialInward/GetInwardReportViewListDet";
+  static String get DPRONITEMSELCT => BASE_URL_CORE + "api/DailyEntriesReports/GetDPRNewReportDetMob";
+  static String get GETMATERIAL_SHOW_LIST => BASE_URL_CORE + "api/MaterialOpenStock/GetStockAtSiteViewListProjectWiseDetails";
+  static String get GETMATERIALHEAD_REPORT => BASE_URL_CORE + "api/GenericMaster/GetMaterialHeadItem";
+  static String get GETDPRNEWHEAD_LIST => BASE_URL_CORE + "api/SubContractorDailyWorkNew/GetHeadNameDd";
+  static String get GETBOQHEAD_LIST => BASE_URL_CORE + "api/BOQRevised/GetHeadItemBySite";
+  static String get GETMANPOWERHEAD_LIST => BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetMeasureHeadItems";
+  static String get GETMATERIALSUBHEAD_REPORT => BASE_URL_CORE + "api/GenericMaster/GetMaterialSubByHead";
+  static String get GETMATERIALBASEDSUBHEAD_REPORT => BASE_URL_CORE + "api/GenericMaster/GetMaterialSubItemWiseMaterial";
+  static String get GETSUBCONT_ENTRY_SHOW_CLICK => BASE_URL_CORE + "api/SubContractorDailyWorkNew/GetLabourData";
+  static String get GETSUBCONTATTEND_CLICK => BASE_URL_CORE + "api/SubContLabourAttendance/SubContLabcatBasedOnSubContDLR";
+  static String get GETMANPOWER_CATEGORY_CLICK => BASE_URL_CORE + "api/GenericMaster/GetActiveLabourCategoryDd";
+  static String get GETMANPOWER_EDIT_LEVEL3LIST => BASE_URL_CORE + "api/MaterialReqOrdMas/GetLevel3ItemIds";
+  static String get GETAUTONO_YEAR_WISE => BASE_URL_CORE + "api/GenericMaster/GetAutoNumber";
+  static String get GETSUBCONT_ATTEN_ENTRY_LIST => BASE_URL_CORE + "api/SubContLabourAttendance/GetAllSubContLabAtt";
+  static String get GETMENU_LIST_API => BASE_URL_CORE + "api/Menu/GetMobileMenu";
+  static String get GETREPORT_LIST_API => BASE_URL_CORE + "api/Menu/GetMobileMenuReport";
+  static String get GETCONTROLL_RIGHTS_ENTRYLIST => BASE_URL_CORE + "api/Admin/GetMenuRightsBasedonMenuIdUserID";
+  static String get EDIT_SUBCONT_ENTRYLIST_API => BASE_URL_CORE + "api/SubContLabourAttendance/GetSubContLabAttById";
+  static String get GETSUBCONT_NMR_ENTRY_LIST => BASE_URL_CORE + "api/SubContractorNMRBill/GetAllNMRBill";
+  static String get GETSUBCONT_NMR_ITEM_LIST => BASE_URL_CORE + "api/SubContractorNMRBill/GetSubContNMRPaymentGeneration";
+  static String get GETSUBCONT_NMR_CHECKSTATUS => BASE_URL_CORE + "api/SubContractorNMRBill/GetDetailsNmrBill";
+  static String get GETSUBCONT_NMR_COUNT_CHECKSTATUS => BASE_URL_CORE + "api/SubContractorNMRBill/GetNMRBillCount";
+  static String get EDIT_NMR_DEDUCTION => BASE_URL_CORE + "api/SubContractorNMRBill/GetNMRBillById";
+  static String get GET_DPR_ENTRY_LIST => BASE_URL_CORE + "api/SubContractorDailyWork/GetAllDailyWorkMas";
+  static String get GET_DPR_SUBCONTRACTOR_LIST => BASE_URL_CORE + "api/SubContractorDailyWork/GetSubcontractorNameDailyWrk";
+  static String get GET_MAC_DPR_SUBCONTRACTOR_LIST => BASE_URL_CORE + "api/SubConMachineryDailyWorkDone/GetSubcontractorNameDailyWrk";
+  static String get GET_DPR_ITEM_LIST => BASE_URL_CORE + "api/SubContractorDailyWork/GetDPRDetLoad";
+  static String get GET_DPR_EDIT_API => BASE_URL_CORE + "api/SubContractorDailyWork/GetDPRDetById";
+  static String get GET_DPRNEW_SUBCONTRACTOR_LIST => BASE_URL_CORE + "api/SubContractorDailyWorkNew/GetDPRNewSubcontractor";
+  static String get GET_DPRNEW_MATERIAL_API => BASE_URL_CORE + "api/SubContractorDailyWorkNew/GetMaterialNameDd";
+  static String get GET_DPRNEW_BOQDETAILSLIST => BASE_URL_CORE + "api/SubContractorDailyWorkNew/GetDetLoad";
+  static String get GET_DPRNEW_EDIT_API => BASE_URL_CORE + "api/SubContractorDailyWorkNew/GetDPRByIdNew";
+  static String get GET_DPRNEW_DET_EDIT_API => BASE_URL_CORE + "api/SubContractorDailyWorkNew/GetDPRDetByIdNew";
+  static String get GET_DIRECTBILL_ADVANCE_BALANCE => BASE_URL_CORE + "api/SubContractorNMRBill/GetSubContractorAdvanceAmount";
+  static String get GET_SUBCONT_ADD_LESS => BASE_URL_CORE + "api/SubContractorNMRBill/GetSubContractorAddLessSetUp";
+  static String get GET_WRKORDER_ADD_LESS => BASE_URL_CORE + "api/SubContractorWorkQty/GetWorkOrderAddLess";
+  static String get GET_MAC_BILL_ADD_LESS => BASE_URL_CORE + "api/SubContractorMachineryBill/GetMachineryWorkOrderAddLess";
+  static String get GET_DIRECTBILL_ENTRY_LIST => BASE_URL_CORE + "api/SubContractorWorkQty/GetAllSubContractorWorkQty";
+  static String get GET_BOQBILL_ENTRY_LIST => BASE_URL_CORE + "api/SubContractorWorkQtyBOQ/GetAllSubContractorWorkQty";
+  static String get GET_MANPOWER_ENTRY_LIST => BASE_URL_CORE + "api/ManPower/GetAllManPower";
+  static String get GET_MANPOWER_LEVEL3_LIST => BASE_URL_CORE + "api/ManPower/GetLevel3ItemManPower";
+  static String get GETMAC_INDENT_ENTRY_LIST => BASE_URL_CORE + "api/Machinery/GetAllMachineryMaterialMRN";
+  static String get GETMAC_DPR_ENTRY_LIST => BASE_URL_CORE + "api/SubConMachineryDailyWorkDone/GetAllMachineryDailyWorkMas";
+  static String get GETMAC_BILL_ENTRY_LIST => BASE_URL_CORE + "api/SubContractorMachineryBill/GetAllSubContractorMachineryWorkQty";
+  static String get GETMAC_DPR_EDIT_LIST => BASE_URL_CORE + "api/SubConMachineryDailyWorkDone/GetMachineryDPRById";
+  static String get GETMAC_BILL_EDIT_LIST => BASE_URL_CORE + "api/SubContractorMachineryBill/GetSubContractorMachineryWorkQtyById";
+  static String get GET_REPAIR_WORKORDER_LIST => BASE_URL_CORE + "api/RepairWorkOrder/GetAllRepairWorkOrders";
+  static String get GET_MAC_DPR_DET_LIST => BASE_URL_CORE + "api/SubConMachineryDailyWorkDone/GetDPRDetLoadMachinery";
+
+  static String get GET_WORKORDDIR_ENTRY_LIST => BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetAllSubcontractWorkOrderMasData";
+  static String get GET_WORKORDBOQ_ENTRY_LIST => BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetAllWorkOrderCreationBoQ";
+  static String get GET_WORKORDBOQ_TERMSANDCONDITION => BASE_URL_CORE + "api/TermsAndCondition/GetAllTermsAndConditionSubcontractorWo";
+
+  static String get GET_MACHINERY_VERIFYLIST => BASE_URL_CORE + "api/Machinery/GetAllMachineryReqordVerifyPending";
+  static String get GET_MACHINERY_BILL_VERIFYLIST => BASE_URL_CORE + "api/SubContractorMachineryBill/GetSubConMachineryBillVerificationPending";
+  static String get GET_MACHINERY_BILL_APPROVELIST => BASE_URL_CORE + "api/SubContractorMachineryBill/GetSubContractorMachineryToBeApproved";
+  static String get GET_MACHINERY_PREAPPROVELIST => BASE_URL_CORE + "api/Machinery/GetAllMachineryTobePreApproval";
+  static String get GET_MACHINERY_APPROVELIST => BASE_URL_CORE + "api/Machinery/GetAllMachineryFinalApprovePending";
+  static String get GET_MACHINERY_DPR_APPROVELIST => BASE_URL_CORE + "api/SubConMachineryDailyWorkDone/GetToBeApprovedMachineryDPR";
+
+  static String get GET_DIRECTBILL_CALCULATION_LIST => BASE_URL_CORE + "api/GenericMaster/GetAddLess";
+  static String get GET_WORKORDER_ENTRY_LIST => BASE_URL_CORE + "api/SubContractorWorkQty/GetWorkOrderDet";
+  static String get GET_WORKORDERBOQ_ENTRY_LIST => BASE_URL_CORE + "api/SubContractorWorkQtyBOQ/GetBillBOQDetLoad";
+  static String get EDIT_DIRECTBILL_API => BASE_URL_CORE + "api/SubContractorWorkQty/GetSubContractorWorkQtyById";
+  static String get EDIT_WORKORDERDIRECT_API => BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetlSubcontractWorkOrderById";
+  static String get EDIT_REPAIR_WORKORDER_API => BASE_URL_CORE + "api/RepairWorkOrder/GetRepairWorkOrderById";
 
 
-
-  static String PENDINGLISTAPI = BASE_URL_CORE + "api/Menu/GetMobilePendingList";
-  static String REQNOLISTAPI = BASE_URL_CORE + "api/MaterialPurOrdMas/GetReqMasDataByPO";
-  static String NMRLISTAPPROVEAPI = BASE_URL_CORE + "api/SubContractorNMRBill/VerifyOrApproveNMRBill";
-  static String DIRECTLISTAPPROVEAPI = BASE_URL_CORE + "api/SubContractorWorkQty/VerifyOrApproveBillDirect";
-  static String WOLISTAPPROVEAPI = BASE_URL_CORE + "api/SubcontractWorkOrderMas/VerifyOrApproveWOBill";
-  static String REQNORENTALWORKLISTAPI = BASE_URL_CORE + "api/MaterialRentalWork/GetReqMasByWoId";
-
-  static String GETMRNFINALAPROVALAPI = BASE_URL_CORE + "api/MaterialPreApprovalRequest/GetFinalApproveMasById";
-  static String GETMRPREAPROVALAPI = BASE_URL_CORE + "api/MaterialPreApprovalRequest/GetTobeApprovalByIDS";
-  static String GETPROJECTDROPDOWNLIST = BASE_URL_CORE + "api/GenericMaster/GetProjectBasedOnUserAllocation";
-  static String GETPROJECTREPORTLIST = BASE_URL_CORE + "api/GenericMaster/GetCompanyWiseProject";
-
-  static String GETFROMPROAGAINSTMRNLIST = BASE_URL_CORE + "api/MaterialTransfer/FromPrject";
-  static String GETFROMSITELIST = BASE_URL_CORE + "api/StoreTransferPending/GetSiteDRP";
-  static String GETREPORTPROJECTDROPDOWNLIST = BASE_URL_CORE + "api/GenericMaster/GetProjects";
-  static String GETREPORTMATERIALDROPDOWNLIST = BASE_URL_CORE + "api/GenericMaster/GetMaterials";
-  static String GETALLMATERIALDROPDOWNLIST = BASE_URL_CORE + "api/GenericMaster/GetAllMaterial";
-  static String GETSUBCONTRACTLIST = BASE_URL_CORE + "api/GenericMaster/GetSubContractorByProject";
-
-  static String GETSUBCONTRACTLISTRPT = BASE_URL_CORE + "api/BOQReports/GetAllActiveSubContractorName";
-  static String GETCOMPANYLISTRPT = BASE_URL_CORE + "api/GenericMaster/GetCompany";
-  static String GETWRKORDERNOLIST = BASE_URL_CORE + "api/SubContractorWorkQty/GetWorkOrderNoDd";
-  static String GETBOQWRKORDERNOLIST = BASE_URL_CORE + "api/SubContractorWorkQtyBOQ/GetWorkOrderNoDd";
-  static String GETINVOICENOLIST = BASE_URL_CORE + "api/SubContractorNMRBill/GetBillNo";
-  static String SITEDROPDWONLISTAPI = BASE_URL_CORE + "api/GenericMaster/GetProjectWiseSiteList";
-
-  static String TOSITEDROPDWONLISTAPI = BASE_URL_CORE + "api/GenericMaster/GetToSitesByFrSiteDd";
-  static String GETMRNREPORTSLISTAPI = BASE_URL_CORE + "api/MaterialReqOrdMas/GetAllMRNReportViewListMas";
-  static String GETINWARDREPORTSLISTAPI = BASE_URL_CORE + "api/MaterialInward/GetInwardRepViewListMas";
-  static String GETREQTRACKERLISTAPI = BASE_URL_CORE + "api/AdminReports/MRNRequestTracker";
-  static String GETDPRLISTAPI = BASE_URL_CORE + "api/DailyEntriesReports/GetDPRNewReportMasMob";
-  static String GETONCLICK_PENDINGLISTAPI = BASE_URL_CORE + "api/CommonFile/GetPendingRecords";
-  static String MRNONITEMSELCT = BASE_URL_CORE + "api/MaterialReqOrdMas/GetAllMRNReportViewListDet";
-  static String INWARDONITEMSELCT = BASE_URL_CORE + "api/MaterialInward/GetInwardReportViewListDet";
-  static String DPRONITEMSELCT = BASE_URL_CORE + "api/DailyEntriesReports/GetDPRNewReportDetMob";
-  static String GETMATERIAL_SHOW_LIST = BASE_URL_CORE + "api/MaterialOpenStock/GetStockAtSiteViewListProjectWiseDetails";
-  static String GETMATERIALHEAD_REPORT = BASE_URL_CORE + "api/GenericMaster/GetMaterialHeadItem";
-  static String GETDPRNEWHEAD_LIST = BASE_URL_CORE + "api/SubContractorDailyWorkNew/GetHeadNameDd";
-  static String GETBOQHEAD_LIST = BASE_URL_CORE + "api/BOQRevised/GetHeadItemBySite";
-  static String GETMANPOWERHEAD_LIST = BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetMeasureHeadItems";
-  static String GETMATERIALSUBHEAD_REPORT = BASE_URL_CORE + "api/GenericMaster/GetMaterialSubByHead";
-  static String GETMATERIALBASEDSUBHEAD_REPORT = BASE_URL_CORE + "api/GenericMaster/GetMaterialSubItemWiseMaterial";
-  static String GETSUBCONT_ENTRY_SHOW_CLICK = BASE_URL_CORE + "api/SubContractorDailyWorkNew/GetLabourData";
-  static String GETSUBCONTATTEND_CLICK = BASE_URL_CORE + "api/SubContLabourAttendance/SubContLabcatBasedOnSubContDLR";
-  static String GETMANPOWER_CATEGORY_CLICK = BASE_URL_CORE + "api/GenericMaster/GetActiveLabourCategoryDd";
-  static String GETMANPOWER_EDIT_LEVEL3LIST = BASE_URL_CORE + "api/MaterialReqOrdMas/GetLevel3ItemIds";
-  static String GETAUTONO_YEAR_WISE = BASE_URL_CORE + "api/GenericMaster/GetAutoNumber";
-  static String GETSUBCONT_ATTEN_ENTRY_LIST = BASE_URL_CORE + "api/SubContLabourAttendance/GetAllSubContLabAtt";
-  static String GETMENU_LIST_API = BASE_URL_CORE + "api/Menu/GetMobileMenu";
-  static String GETREPORT_LIST_API = BASE_URL_CORE + "api/Menu/GetMobileMenuReport";
-  static String GETCONTROLL_RIGHTS_ENTRYLIST = BASE_URL_CORE + "api/Admin/GetMenuRightsBasedonMenuIdUserID";
-  static String EDIT_SUBCONT_ENTRYLIST_API = BASE_URL_CORE + "api/SubContLabourAttendance/GetSubContLabAttById";
-  static String GETSUBCONT_NMR_ENTRY_LIST = BASE_URL_CORE + "api/SubContractorNMRBill/GetAllNMRBill";
-  static String GETSUBCONT_NMR_ITEM_LIST = BASE_URL_CORE + "api/SubContractorNMRBill/GetSubContNMRPaymentGeneration";
-  static String GETSUBCONT_NMR_CHECKSTATUS = BASE_URL_CORE + "api/SubContractorNMRBill/GetDetailsNmrBill";
-  static String GETSUBCONT_NMR_COUNT_CHECKSTATUS = BASE_URL_CORE + "api/SubContractorNMRBill/GetNMRBillCount";
-  static String EDIT_NMR_DEDUCTION = BASE_URL_CORE + "api/SubContractorNMRBill/GetNMRBillById";
-  static String GET_DPR_ENTRY_LIST = BASE_URL_CORE + "api/SubContractorDailyWork/GetAllDailyWorkMas";
-  static String GET_DPR_SUBCONTRACTOR_LIST = BASE_URL_CORE + "api/SubContractorDailyWork/GetSubcontractorNameDailyWrk";
-  static String GET_DPR_ITEM_LIST = BASE_URL_CORE + "api/SubContractorDailyWork/GetDPRDetLoad";
-  static String GET_DPR_EDIT_API = BASE_URL_CORE + "api/SubContractorDailyWork/GetDPRDetById";
-  static String GET_DPRNEW_SUBCONTRACTOR_LIST = BASE_URL_CORE + "api/SubContractorDailyWorkNew/GetDPRNewSubcontractor";
-  static String GET_DPRNEW_MATERIAL_API = BASE_URL_CORE + "api/SubContractorDailyWorkNew/GetMaterialNameDd";
-  static String GET_DPRNEW_BOQDETAILSLIST = BASE_URL_CORE + "api/SubContractorDailyWorkNew/GetDetLoad";
-  static String GET_DPRNEW_EDIT_API = BASE_URL_CORE + "api/SubContractorDailyWorkNew/GetDPRByIdNew";
-  static String GET_DPRNEW_DET_EDIT_API = BASE_URL_CORE + "api/SubContractorDailyWorkNew/GetDPRDetByIdNew";
-  static String GET_DIRECTBILL_ADVANCE_BALANCE = BASE_URL_CORE + "api/SubContractorNMRBill/GetSubContractorAdvanceAmount";
-  static String GET_SUBCONT_ADD_LESS = BASE_URL_CORE + "api/SubContractorNMRBill/GetSubContractorAddLessSetUp";
-  static String GET_WRKORDER_ADD_LESS = BASE_URL_CORE + "api/SubContractorWorkQty/GetWorkOrderAddLess";
-  static String GET_DIRECTBILL_ENTRY_LIST = BASE_URL_CORE + "api/SubContractorWorkQty/GetAllSubContractorWorkQty";
-  static String GET_BOQBILL_ENTRY_LIST = BASE_URL_CORE + "api/SubContractorWorkQtyBOQ/GetAllSubContractorWorkQty";
-  static String GET_MANPOWER_ENTRY_LIST = BASE_URL_CORE + "api/ManPower/GetAllManPower";
-  static String GET_MANPOWER_LEVEL3_LIST = BASE_URL_CORE + "api/ManPower/GetLevel3ItemManPower";
-
-  static String GET_WORKORDDIR_ENTRY_LIST = BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetAllSubcontractWorkOrderMasData";
-  static String GET_WORKORDBOQ_ENTRY_LIST = BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetAllWorkOrderCreationBoQ";
-  static String GET_WORKORDBOQ_TERMSANDCONDITION = BASE_URL_CORE + "api/TermsAndCondition/GetAllTermsAndConditionSubcontractorWo";
-
-
-
-  static String GET_DIRECTBILL_CALCULATION_LIST = BASE_URL_CORE + "api/GenericMaster/GetAddLess";
-  static String GET_WORKORDER_ENTRY_LIST = BASE_URL_CORE + "api/SubContractorWorkQty/GetWorkOrderDet";
-  static String GET_WORKORDERBOQ_ENTRY_LIST = BASE_URL_CORE + "api/SubContractorWorkQtyBOQ/GetBillBOQDetLoad";
-  static String EDIT_DIRECTBILL_API = BASE_URL_CORE + "api/SubContractorWorkQty/GetSubContractorWorkQtyById";
-  static String EDIT_WORKORDERDIRECT_API = BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetlSubcontractWorkOrderById";
-
-
-  static String EDIT_BILLBOQ_API = BASE_URL_CORE + "api/SubContractorWorkQtyBOQ/GetSubContractorWorkQtyById";
-  static String EDIT_INWARDPENDING_API = BASE_URL_CORE + "api/MaterialInward/GetInwardDetById";
-  static String EDIT_TRANSFERBET_API = BASE_URL_CORE + "api/MaterialTransfer/GetMaterialTransferbtnProById";
+  static String get EDIT_BILLBOQ_API => BASE_URL_CORE + "api/SubContractorWorkQtyBOQ/GetSubContractorWorkQtyById";
+  static String get EDIT_INWARDPENDING_API => BASE_URL_CORE + "api/MaterialInward/GetInwardDetById";
+  static String get EDIT_TRANSFERBET_API => BASE_URL_CORE + "api/MaterialTransfer/GetMaterialTransferbtnProById";
   // static String EDIT_TRANSFERBET_SITE_API = BASE_URL_CORE + "api/StoreTransferPending/loadTransferBetweensiteDet";
-  static String EDIT_TRANSFERBET_SITE_API = BASE_URL_CORE + "api/MaterialSitetosite/GetMaterialTransferById";
-  static String EDIT_ADVANCEREQ_API = BASE_URL_CORE + "api/AdvanceReqVoucher/GetAdvanceReqVoucherById";
-  static String GETINWARD_ENTRY_LIST = BASE_URL_CORE + "api/MaterialInward/GetAllMaterialInward";
-  static String GETMATERIALINWARD_ALLDATAS = BASE_URL_CORE + "api/MaterialInward/GetInwardPendingById";
-  static String GETINWARDWOMAS_ALLDATAS = BASE_URL_CORE + "api/MaterialInward/InwardWoLoadMasById";
-  static String GETINWARDWODET_ALLDATAS = BASE_URL_CORE + "api/MaterialInward/InwardWoLoadDetById";
-  static String GETINWARDSTATUSCHECKAPI = BASE_URL_CORE + "api/MaterialInward/InwardMobilecheck";
-  static String GETTRANSFERSTATUSCHECKAPI = BASE_URL_CORE + "api/MaterialTransfer/checkForUpdateAndDelete";
-  static String GETTRANSPROJECT_ENTRY_LIST = BASE_URL_CORE + "api/MaterialTransfer/GetAllTransBetweenProject";
-  static String GET_MATTRANSREQ_LIST = BASE_URL_CORE + "api/MaterialTransferRequest/GetAllMaterialTransferRequestMas";
-  static String GET_TRANSBETSITE_ENTRYLIST = BASE_URL_CORE + "api/MaterialSitetosite/GetAllSitetoSiteMas";
-  static String GETCASHBOOK_SITE = BASE_URL_CORE + "api/AccountsReports/getCashBookSite";
-  static String GETCASHBOOK_STAFF = BASE_URL_CORE + "api/AccountsReports/getCashBookStaff";
-  static String GETACCOUNTTYPEDROPDOWNLIST = BASE_URL_CORE + "api/SiteVoucher/GetAccountType";
-  static String GETACCOUNTTYPEDROPDOWNLISTADVREQ = BASE_URL_CORE + "api/AdvanceReqVoucher/GetAdvReqVocAccTypeDropDown";
-  static String GetADVREQ_SITEWISEPAYMENTLIST = BASE_URL_CORE + "api/AdvanceReqVoucher/GetSupplierNdSubcontAdvanceReqVoucher";
-  static String GETPAYMODEDROPDOWNLIST = BASE_URL_CORE + "api/GenericMaster/GetPaymentMode";
-  static String GETPAYMENTDROPDOWNLIST = BASE_URL_CORE + "api/SiteVoucher/GetPaymentTypeDet";
-  static String GETPAYFORDROPDOWNLIST = BASE_URL_CORE + "api/SiteVoucher/GetAccountPayFor";
-  static String ACCOUNTNAMEDROPDWONLISTAPI = BASE_URL_CORE + "api/SiteVoucher/GetAccountName";
-  static String STAFFDROPDWONLISTAPI = BASE_URL_CORE + "api/StaffRequisition/GetStaffDd";
-  static String STAFFVOUSTAFFLISTAPI = BASE_URL_CORE + "api/StaffVoucher/GetAllStaffNameDropDown";
-  static String GET_ADVREQ_ENTRY_LIST = BASE_URL_CORE + "api/AdvanceReqVoucher/GetAllAdvanceReqVoucher";
-  static String GETSITEVOC_ENTRY_LIST = BASE_URL_CORE + "api/SiteVoucher/GetAllAccountSiteVoucher";
-  static String GETSTAFFVOC_ENTRY_LIST = BASE_URL_CORE + "api/StaffVoucher/GetAllStaffVoucher";
-  static String GET_SITEVOUCHER_EDIT_API = BASE_URL_CORE + "api/SiteVoucher/GetAccountSiteVoucherById";
-  static String GET_STAFFVOUCHERSITE_EDIT_API = BASE_URL_CORE + "api/StaffVoucher/GetStafVoucherById";
-  static String GET_STAFFVOUCHER_BANKNAMELIST_API = BASE_URL_CORE + "api/GenericMaster/GetBank";
-  static String GETMRNREQUEST_ENTRY_LIST = BASE_URL_CORE + "api/MaterialReqOrdMas/GetAllReqOrdMas";
-  static String GET_MATERIAL_EDIT_API = BASE_URL_CORE + "api/MaterialReqOrdMas/GetReqOrdMasById";
-  static String GET_MATTRANSREQ_EDIT_API = BASE_URL_CORE + "api/MaterialTransferRequest/GetByIdMTR";
-  static String GET_COMPANY_NMRALLLISTAPI = BASE_URL_CORE + "api/NMRLabourAttendance/GetLabourCategoryDetails";
-  static String GET_CHECKAPPROVALLEVELAPI = BASE_URL_CORE + "api/MaterialReqOrdMas/CheckApprovalLevel";
-  static String GET_APPTYPE_API = BASE_URL_CORE + "api/MaterialReqOrdMas/ApprovalType";
-  static String GETMATERIALLIST = BASE_URL_CORE + "api/MaterialReqOrdMas/GetMRNMatByReqTypeProNdSite";
-  static String CHECKMATERIALLISTBALQTY = BASE_URL_CORE + "api/Admin/Getmaterialcheckingbalqty";
-  static String CHECKBALQTYPROSITE = BASE_URL_CORE + "api/MaterialQtyFixingMas/CheckBalQtyForProAndSite";
-  static String GETCONSUMPTION_ENTRY_LIST = BASE_URL_CORE + "api/MaterialExpenseMas/GetAllMaterialExpenses";
-  static String GETSTOCKMATERIALLIST = BASE_URL_CORE + "api/MaterialExpenseMas/GetMaterialBasedOnProjAndSite";
-  static String GETCONSTYPELIST = BASE_URL_CORE + "api/MaterialExpenseMas/GetExpenseTypeAll";
-  static String GETSTOCKLISTMATERIALWISE = BASE_URL_CORE + "api/MaterialReqOrdMas/MrnApprovalStockList";
-  static String GET_CONSUM_EDIT_API = BASE_URL_CORE + "api/MaterialExpenseMas/GetMaterialExpensesById";
-  static String GET_MANPOWER_EDIT_API = BASE_URL_CORE + "api/ManPower/GetManPowerById";
-  static String GET_BOQ_ENTRY_LIST = BASE_URL_CORE + "api/BOQRevised/GetAllBOQRevise";
-  static String GET_APP_DET_LIST = BASE_URL_CORE + "api/BOQRevised/GetBOQRevisedByIdApprove";
-  static String GETREVISEDITEMLIST = BASE_URL_CORE + "api/BOQRevised/GetBOQItemDescription";
-  static String GETWORKORD_BOQITEMLIST = BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetL2L3Item";
-  static String GET_BOQREVISED_EDIT_API = BASE_URL_CORE + "api/BOQRevised/GetBOQRevisedById";
-  static String GETREQUISITIONSLIP_ENTRY_LIST = BASE_URL_CORE + "api/StaffRequisition/GetAllStaffRequisitionSlip";
-  static String GET_REQUISITION_EDIT_API = BASE_URL_CORE + "api/StaffRequisition/GetStaffRequisitionSlipById";
-  static String GET_TRAACK_PENDING_ALLDATAS_API = BASE_URL_CORE + "api/MaterialAckMas/getByIdAckTransferPending";
-  static String GET_COMPANY_NMRENTRYLISTAPI = BASE_URL_CORE + "api/NMRLabourAttendance/GetAllNMRSubLabAttenance";
-  static String GET_LABOUR_STATUS_LISTAPI = BASE_URL_CORE + "api/NMRLabourAttendance/GetActiveLabourAttendanceType";
-  static String GET_COMPANY_NMRLISTEDIT_API = BASE_URL_CORE + "api/NMRLabourAttendance/GetNMRSubContLabAttById";
-  static String GET_POAPPROVAL_SUPPLIERBUILDLIST_API = BASE_URL_CORE + "api/MaterialPurOrdMas/GetSupplierListByMatId";
-  static String GET_PUNCHIN_STATUS = BASE_URL_CORE + "api/PunchInandOut/GetPunchStatus";
-  static String OLDTODAY_PUNCHIN_STATUS = BASE_URL_CORE + "api/PunchInandOut/GetAllPunInAndOut";
-  static String GET_PUNCH_TYPE_LIST = BASE_URL_CORE + "api/PunchInandOut/GetAllPunchInandOutType";
-  static String GET_STAFF_REQ_TYPE_LIST = BASE_URL_CORE + "api/StaffRequisition/GetStaffReqType";
-  static String GET_MRNVERIFICATION_PENDINGLIST = BASE_URL_CORE + "api/MaterialReqOrdMas/GetAllReqordVerifyPending";
-  static String GET_MRNPREAPPROVAL_PENDINGLIST = BASE_URL_CORE + "api/MaterialPreApprovalRequest/GetAllTobePreApproval";
-  static String GET_MRNAPPROVAL_PENDINGLIST = BASE_URL_CORE + "api/MaterialPreApprovalRequest/GetAllFinalApprovalMas";
-  static String GET_PO_PENDINGLIST = BASE_URL_CORE + "api/MaterialPurOrdMas/GetAllPendingPO";
-  static String GET_POVERIFICATION_PENDINGLIST = BASE_URL_CORE + "api/MaterialPurOrdMas/GetPurOrdVerificationList";
-  static String GET_POAPPROVAL_PENDINGLIST = BASE_URL_CORE + "api/MaterialPurOrdMas/GetAllPoAppPending";
-  static String GET_INWARD_PENDINGLIST = BASE_URL_CORE + "api/MaterialInward/GetAllInwardPending";
-  static String GET_INWARDWO_PENDINGLIST = BASE_URL_CORE + "api/MaterialInward/GetInwardPendingWo";
-  static String GET_TRANSFER_PENDINGLIST = BASE_URL_CORE + "api/MaterialTransfer/GetAllTransferPendingView";
-  static String GET_TRANSFERREQUEST_PENDINGLIST = BASE_URL_CORE + "api/MaterialTransferRequest/GetAllTransferRequestPendingViewMTR";
-  static String GET_TRANSFER_ACKNOWLEGDEMENT_LIST = BASE_URL_CORE + "api/MaterialAckMas/getAllTranferAckPending";
-  static String GET_SUBCON_APPROVAL_LIST = BASE_URL_CORE + "api/SubContLabourAttendance/GetToBeApproved";
-  static String GET_TRANSFER_DET_LIST = BASE_URL_CORE + "api/MaterialTransfer/DetLoadBasedOnNo";
-  static String GET_TRANSFER_VERIFI_PEND_LIST = BASE_URL_CORE + "api/MaterialTransferRequestVerify/GetMTRVerifyDetails";
-  static String GET_TRANSFER_APPROVE_PEND_LIST = BASE_URL_CORE + "api/MaterialTransferRequestApproval/GetAllMTRToBeApproval";
-  static String GET_SITEREQ_VERIFY_PEND_LIST = BASE_URL_CORE + "api/SiteRequest/GetAllPreIndentVerifyPendingDetails";
-  static String GET_SITEREQ_APPROVAL_PEND_LIST = BASE_URL_CORE + "api/SiteRequest/GetAllTobePreIndentApproval";
-  static String GET_SUPPLIER_QUOTE_APPROVAL_LIST = BASE_URL_CORE + "api/MaterialQuote/GetSupplierQuoteApproval";
-  static String GET_PURCHASE_ORDER_NO_API = BASE_URL_CORE + "api/GenericMaster/GetAutoNoBasedOnEntryDate";
-  static String GET_PURCHASE_ORDER_NO_COMPANYWISE_API = BASE_URL_CORE + "api/GenericMaster/GetAutoNoCompanyWiseWithYearPo";
+  static String get EDIT_TRANSFERBET_SITE_API => BASE_URL_CORE + "api/MaterialSitetosite/GetMaterialTransferById";
+  static String get EDIT_ADVANCEREQ_API => BASE_URL_CORE + "api/AdvanceReqVoucher/GetAdvanceReqVoucherById";
+  static String get GETINWARD_ENTRY_LIST => BASE_URL_CORE + "api/MaterialInward/GetAllMaterialInward";
+  static String get GETMATERIALINWARD_ALLDATAS => BASE_URL_CORE + "api/MaterialInward/GetInwardPendingById";
+  static String get GETINWARDWOMAS_ALLDATAS => BASE_URL_CORE + "api/MaterialInward/InwardWoLoadMasById";
+  static String get GETINWARDWODET_ALLDATAS => BASE_URL_CORE + "api/MaterialInward/InwardWoLoadDetById";
+  static String get GETINWARDSTATUSCHECKAPI => BASE_URL_CORE + "api/MaterialInward/InwardMobilecheck";
+  static String get GETTRANSFERSTATUSCHECKAPI => BASE_URL_CORE + "api/MaterialTransfer/checkForUpdateAndDelete";
+  static String get GETTRANSPROJECT_ENTRY_LIST => BASE_URL_CORE + "api/MaterialTransfer/GetAllTransBetweenProject";
+  static String get GET_MATTRANSREQ_LIST => BASE_URL_CORE + "api/MaterialTransferRequest/GetAllMaterialTransferRequestMas";
+  static String get GET_TRANSBETSITE_ENTRYLIST => BASE_URL_CORE + "api/MaterialSitetosite/GetAllSitetoSiteMas";
+  static String get GETCASHBOOK_SITE => BASE_URL_CORE + "api/AccountsReports/getCashBookSite";
+  static String get GETCASHBOOK_STAFF => BASE_URL_CORE + "api/AccountsReports/getCashBookStaff";
+  static String get GETACCOUNTTYPEDROPDOWNLIST => BASE_URL_CORE + "api/SiteVoucher/GetAccountType";
+  static String get GETACCOUNTTYPEDROPDOWNLISTADVREQ => BASE_URL_CORE + "api/AdvanceReqVoucher/GetAdvReqVocAccTypeDropDown";
+  static String get GetADVREQ_SITEWISEPAYMENTLIST => BASE_URL_CORE + "api/AdvanceReqVoucher/GetSupplierNdSubcontAdvanceReqVoucher";
+  static String get GetSUPPLIER_MAT_RETURN => BASE_URL_CORE + "api/GenericMaster/GetSupplier";
+  static String get GETPAYMODEDROPDOWNLIST => BASE_URL_CORE + "api/GenericMaster/GetPaymentMode";
+  static String get GETPAYMENTDROPDOWNLIST => BASE_URL_CORE + "api/SiteVoucher/GetPaymentTypeDet";
+  static String get GETPAYFORDROPDOWNLIST => BASE_URL_CORE + "api/SiteVoucher/GetAccountPayFor";
+  static String get ACCOUNTNAMEDROPDWONLISTAPI => BASE_URL_CORE + "api/SiteVoucher/GetAccountName";
+  static String get STAFFDROPDWONLISTAPI => BASE_URL_CORE + "api/StaffRequisition/GetStaffDd";
+  static String get STAFFVOUSTAFFLISTAPI => BASE_URL_CORE + "api/StaffVoucher/GetAllStaffNameDropDown";
+  static String get GET_ADVREQ_ENTRY_LIST => BASE_URL_CORE + "api/AdvanceReqVoucher/GetAllAdvanceReqVoucher";
+  static String get GETSITEVOC_ENTRY_LIST => BASE_URL_CORE + "api/SiteVoucher/GetAllAccountSiteVoucher";
+  static String get GETSTAFFVOC_ENTRY_LIST => BASE_URL_CORE + "api/StaffVoucher/GetAllStaffVoucher";
+  static String get GET_SITEVOUCHER_EDIT_API => BASE_URL_CORE + "api/SiteVoucher/GetAccountSiteVoucherById";
+  static String get GET_STAFFVOUCHERSITE_EDIT_API => BASE_URL_CORE + "api/StaffVoucher/GetStafVoucherById";
+  static String get GET_STAFFVOUCHER_BANKNAMELIST_API => BASE_URL_CORE + "api/GenericMaster/GetBank";
+  static String get GETMRNREQUEST_ENTRY_LIST => BASE_URL_CORE + "api/MaterialReqOrdMas/GetAllReqOrdMas";
+  static String get GET_MATERIAL_EDIT_API => BASE_URL_CORE + "api/MaterialReqOrdMas/GetReqOrdMasById";
+  static String get GET_SUPP_BILL_APP_EDIT_API => BASE_URL_CORE + "api/MaterialPurOrdBill/GetMaterialPurchaseOrdBillById";
+  static String get GET_SUPP_BILL_DIRECT_APP_EDIT_API => BASE_URL_CORE + "api/MaterialPurOrdBillDirect/GetbyIdMaterialPurchaseOrdBillDirect";
+  static String get GET_MATTRANSREQ_EDIT_API => BASE_URL_CORE + "api/MaterialTransferRequest/GetByIdMTR";
+  static String get GET_COMPANY_NMRALLLISTAPI => BASE_URL_CORE + "api/NMRLabourAttendance/GetLabourCategoryDetails";
+  static String get GET_CHECKAPPROVALLEVELAPI => BASE_URL_CORE + "api/MaterialReqOrdMas/CheckApprovalLevel";
+  static String get GET_APPTYPE_API => BASE_URL_CORE + "api/MaterialReqOrdMas/ApprovalType";
+  static String get GETMATERIALLIST => BASE_URL_CORE + "api/MaterialReqOrdMas/GetMRNMatByReqTypeProNdSite";
+  static String get CHECKMATERIALLISTBALQTY => BASE_URL_CORE + "api/Admin/Getmaterialcheckingbalqty";
+  static String get CHECKBALQTYPROSITE => BASE_URL_CORE + "api/MaterialQtyFixingMas/CheckBalQtyForProAndSite";
+  static String get GETCONSUMPTION_ENTRY_LIST => BASE_URL_CORE + "api/MaterialExpenseMas/GetAllMaterialExpenses";
+  static String get GETREPAIRCONSUM_ENTRY_LIST => BASE_URL_CORE + "api/Repair/GetAllRepair";
 
-  static String GET_PENDING_QUOTE_LIST = BASE_URL_CORE + "api/MaterialQuote/GetPendingQuote";
-  static String GET_VERIFY_QUOTE_LIST = BASE_URL_CORE + "api/MaterialQuote/GetQuoteVerificationPending";
-  static String GET_APPROVE_QUOTE_LIST = BASE_URL_CORE + "api/MaterialQuote/GetQuoteApprovalPending";
-  static String GET_STORETRANS_PEND_LIST = BASE_URL_CORE + "api/StoreTransferPending/GetAllStoreTransferPending";
-  static String GETSUBCONT_DPRAPPROVAL = BASE_URL_CORE + "api/SubContractorDailyWork/GetToBeApprovedDPR";
-  static String GETNMRBILLVERIFYLIST = BASE_URL_CORE + "api/SubContractorNMRBill/GetNMRVerificationPending";
-  static String GETNMRBILLAPPROVELIST = BASE_URL_CORE + "api/SubContractorNMRBill/GetNMRApprovalPending";
-  static String GETBILLDIRECTVERIFYLIST = BASE_URL_CORE + "api/SubContractorWorkQty/GetSubContractorBillVerificationPending";
-  static String GETBILLBOQVERIFYLIST = BASE_URL_CORE + "api/SubContractorWorkQtyBOQ/GetToBeVerifiedBillBoq";
-  static String GETBILLBOQAPPROVELIST = BASE_URL_CORE + "api/SubContractorWorkQtyBOQ/GetToBeApprovedBillBoq";
-  static String GETBILLDIRECTAPPROVELIST = BASE_URL_CORE + "api/SubContractorWorkQty/GetSubContractorToBeApproved";
-  static String GETSTAFFREQVERIFYLIST = BASE_URL_CORE + "api/StaffRequisition/GetToBeVerified";
-  static String GETSTAFFREQAPPLIST = BASE_URL_CORE + "api/StaffRequisition/GetToBeApproved";
-  static String GETSTORETRANSPENDINGVIEWLIST = BASE_URL_CORE + "api/StoreTransferPending/GetReqordDetailsById";
-  static String GETBOQAPPROLIST = BASE_URL_CORE + "api/BOQRevised/GetBOQRevisedToBeApproved";
-  static String GETSITEVOUCHERAPPROLIST = BASE_URL_CORE + "api/SiteVoucher/GetAccountSiteVoucherToBeApproved";
-  static String GETADVREQAPPROLIST = BASE_URL_CORE + "api/AdvanceReqVoucher/GetAdvanceReqToBeApproved";
-  static String GETCOMPANYNMRAPPROLIST = BASE_URL_CORE + "api/NMRLabourAttendance/GetApprovalPendingNMRAttendance";
-  static String GETPO_SUPTRADERSAGEN_PENDLIST = BASE_URL_CORE + "api/MaterialPurOrdMas/GetAllPendingPOBySupplierCategory";
-  static String GET_ONDUTY_PUNCHINOUT_VERIFILIST = BASE_URL_CORE + "api/PunchInandOut/GetAllOnDutyverificationpending";
-  static String GET_NONALLOT_PUNCHINOUT_VERIFILIST = BASE_URL_CORE + "api/PunchInandOut/GetAllPunchinandoutverificationpending";
-  static String GET_ONDUTY_PUNCHINOUT_APPRLIST = BASE_URL_CORE + "api/PunchInandOut/GetAllOnDutyApprovepending";
-  static String GET_NONALLOT_PUNCHINOUT_APPRLIST = BASE_URL_CORE + "api/PunchInandOut/GetAllPunchinandoutApprovepending";
-  static String GET_WORKORDERVERIFYLIST = BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetAllSubcontractWorkOrderToBeVerifyData";
-  static String GET_WORKORDERBOQ_VERIFYLIST = BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetWorkOrderVerificationPendingBOQ";
+  static String get GETSTOCKMATERIALLIST => BASE_URL_CORE + "api/MaterialExpenseMas/GetMaterialBasedOnProjAndSite";
+  static String get GETCONSTYPELIST => BASE_URL_CORE + "api/MaterialExpenseMas/GetExpenseTypeAll";
+  static String get GETSTOCKLISTMATERIALWISE => BASE_URL_CORE + "api/MaterialReqOrdMas/MrnApprovalStockList";
+  static String get GET_CONSUM_EDIT_API => BASE_URL_CORE + "api/MaterialExpenseMas/GetMaterialExpensesById";
+  static String get GET_REPAIR_CONSUM_EDIT_API => BASE_URL_CORE + "api/Repair/GetRepairDetailsById";
 
-  static String GET_WORKORDERAPPROVALLIST = BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetAllSubcontractWorkOrderVerifyData";
-  static String GET_MANPOWERAPPROVALLIST = BASE_URL_CORE + "api/ManPower/GetManPowerApprovalPending";
+  static String get GET_MANPOWER_EDIT_API => BASE_URL_CORE + "api/ManPower/GetManPowerById";
+  static String get GET_BOQ_ENTRY_LIST => BASE_URL_CORE + "api/BOQRevised/GetAllBOQRevise";
+  static String get GET_APP_DET_LIST => BASE_URL_CORE + "api/BOQRevised/GetBOQRevisedByIdApprove";
+  static String get GETREVISEDITEMLIST => BASE_URL_CORE + "api/BOQRevised/GetBOQItemDescription";
+  static String get GETWORKORD_BOQITEMLIST => BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetL2L3Item";
+  static String get GET_BOQREVISED_EDIT_API => BASE_URL_CORE + "api/BOQRevised/GetBOQRevisedById";
+  static String get GETREQUISITIONSLIP_ENTRY_LIST => BASE_URL_CORE + "api/StaffRequisition/GetAllStaffRequisitionSlip";
+  static String get GET_REQUISITION_EDIT_API => BASE_URL_CORE + "api/StaffRequisition/GetStaffRequisitionSlipById";
+  static String get GET_TRAACK_PENDING_ALLDATAS_API => BASE_URL_CORE + "api/MaterialAckMas/getByIdAckTransferPending";
+  static String get GET_COMPANY_NMRENTRYLISTAPI => BASE_URL_CORE + "api/NMRLabourAttendance/GetAllNMRSubLabAttenance";
+  static String get GET_LABOUR_STATUS_LISTAPI => BASE_URL_CORE + "api/NMRLabourAttendance/GetActiveLabourAttendanceType";
+  static String get GET_COMPANY_NMRLISTEDIT_API => BASE_URL_CORE + "api/NMRLabourAttendance/GetNMRSubContLabAttById";
+  static String get GET_POAPPROVAL_SUPPLIERBUILDLIST_API => BASE_URL_CORE + "api/MaterialPurOrdMas/GetSupplierListByMatId";
+  static String get GET_PUNCHIN_STATUS => BASE_URL_CORE + "api/PunchInandOut/GetPunchStatus";
+  static String get OLDTODAY_PUNCHIN_STATUS => BASE_URL_CORE + "api/PunchInandOut/GetAllPunInAndOut";
+  static String get GET_PUNCH_TYPE_LIST => BASE_URL_CORE + "api/PunchInandOut/GetAllPunchInandOutType";
+  static String get GET_STAFF_REQ_TYPE_LIST => BASE_URL_CORE + "api/StaffRequisition/GetStaffReqType";
+  static String get GET_MRNVERIFICATION_PENDINGLIST => BASE_URL_CORE + "api/MaterialReqOrdMas/GetAllReqordVerifyPending";
+  static String get GET_MRNGM_AMAPPROVAL_PENDINGLIST => BASE_URL_CORE + "api/MaterialReqOrdMas/GetMRNPreApprovalPendingAMGM";
+  static String get GET_MRNPREAPPROVAL_PENDINGLIST => BASE_URL_CORE + "api/MaterialPreApprovalRequest/GetAllTobePreApproval";
+  static String get GET_MRNAPPROVAL_PENDINGLIST => BASE_URL_CORE + "api/MaterialPreApprovalRequest/GetAllFinalApprovalMas";
+  static String get GET_PO_PENDINGLIST => BASE_URL_CORE + "api/MaterialPurOrdMas/GetAllPendingPO";
+  static String get GET_POVERIFICATION_PENDINGLIST => BASE_URL_CORE + "api/MaterialPurOrdMas/GetPurOrdVerificationList";
+  static String get GET_POAPPROVAL_PENDINGLIST => BASE_URL_CORE + "api/MaterialPurOrdMas/GetAllPoAppPending";
+  static String get GET_INWARD_PENDINGLIST => BASE_URL_CORE + "api/MaterialInward/GetAllInwardPending";
+  static String get GET_INWARDWO_PENDINGLIST => BASE_URL_CORE + "api/MaterialInward/GetInwardPendingWo";
+  static String get GET_TRANSFER_PENDINGLIST => BASE_URL_CORE + "api/MaterialTransfer/GetAllTransferPendingView";
+  static String get GET_TRANSFERREQUEST_PENDINGLIST => BASE_URL_CORE + "api/MaterialTransferRequest/GetAllTransferRequestPendingViewMTR";
+  static String get GET_TRANSFER_ACKNOWLEGDEMENT_LIST => BASE_URL_CORE + "api/MaterialAckMas/getAllTranferAckPending";
+  static String get GET_SUBCON_APPROVAL_LIST => BASE_URL_CORE + "api/SubContLabourAttendance/GetToBeApproved";
+  static String get GET_TRANSFER_DET_LIST => BASE_URL_CORE + "api/MaterialTransfer/DetLoadBasedOnNo";
+  static String get GET_TRANSFER_VERIFI_PEND_LIST => BASE_URL_CORE + "api/MaterialTransferRequestVerify/GetMTRVerifyDetails";
+  static String get GET_TRANSFER_APPROVE_PEND_LIST => BASE_URL_CORE + "api/MaterialTransferRequestApproval/GetAllMTRToBeApproval";
+  static String get GET_SITEREQ_VERIFY_PEND_LIST => BASE_URL_CORE + "api/SiteRequest/GetAllPreIndentVerifyPendingDetails";
+  static String get GET_SITEREQ_APPROVAL_PEND_LIST => BASE_URL_CORE + "api/SiteRequest/GetAllTobePreIndentApproval";
+  static String get GET_SUPPLIER_QUOTE_APPROVAL_LIST => BASE_URL_CORE + "api/MaterialQuote/GetSupplierQuoteApproval";
+  static String get GET_PURCHASE_ORDER_NO_API => BASE_URL_CORE + "api/GenericMaster/GetAutoNoBasedOnEntryDate";
+  static String get GET_PURCHASE_ORDER_NO_COMPANYWISE_API => BASE_URL_CORE + "api/GenericMaster/GetAutoNoCompanyWiseWithYearPo";
+  static String get GET_SUP_BILL_INWARDNO_API => BASE_URL_CORE + "api/MaterialPurOrdBill/GetGRNDd";
+  static String get GET_SUP_BILL_INWIMAGE_API => BASE_URL_CORE + "api/MaterialInward/GetInwardImageList";
+  static String get GET_SUP_BILL_POIMAGE_API => BASE_URL_CORE + "api/MaterialPurOrdBillDirect/GetPurOrdBillImageList";
+
+  static String get GET_PENDING_QUOTE_LIST => BASE_URL_CORE + "api/MaterialQuote/GetPendingQuote";
+  static String get GET_VERIFY_QUOTE_LIST => BASE_URL_CORE + "api/MaterialQuote/GetQuoteVerificationPending";
+  static String get GET_APPROVE_QUOTE_LIST => BASE_URL_CORE + "api/MaterialQuote/GetQuoteApprovalPending";
+  static String get GET_STORETRANS_PEND_LIST => BASE_URL_CORE + "api/StoreTransferPending/GetAllStoreTransferPending";
+  static String get GETSUBCONT_DPRAPPROVAL => BASE_URL_CORE + "api/SubContractorDailyWork/GetToBeApprovedDPR";
+  static String get GETNMRBILLVERIFYLIST => BASE_URL_CORE + "api/SubContractorNMRBill/GetNMRVerificationPending";
+  static String get GETNMRBILLAPPROVELIST => BASE_URL_CORE + "api/SubContractorNMRBill/GetNMRApprovalPending";
+  static String get GETBILLDIRECTVERIFYLIST => BASE_URL_CORE + "api/SubContractorWorkQty/GetSubContractorBillVerificationPending";
+  static String get GETBILLBOQVERIFYLIST => BASE_URL_CORE + "api/SubContractorWorkQtyBOQ/GetToBeVerifiedBillBoq";
+  static String get GETBILLBOQAPPROVELIST => BASE_URL_CORE + "api/SubContractorWorkQtyBOQ/GetToBeApprovedBillBoq";
+  static String get GETBILLDIRECTAPPROVELIST => BASE_URL_CORE + "api/SubContractorWorkQty/GetSubContractorToBeApproved";
+  static String get GETSTAFFREQVERIFYLIST => BASE_URL_CORE + "api/StaffRequisition/GetToBeVerified";
+  static String get GETSTAFFREQAPPLIST => BASE_URL_CORE + "api/StaffRequisition/GetToBeApproved";
+  static String get GETSTORETRANSPENDINGVIEWLIST => BASE_URL_CORE + "api/StoreTransferPending/GetReqordDetailsById";
+  static String get GETBOQAPPROLIST => BASE_URL_CORE + "api/BOQRevised/GetBOQRevisedToBeApproved";
+  static String get GETSITEVOUCHERAPPROLIST => BASE_URL_CORE + "api/SiteVoucher/GetAccountSiteVoucherToBeApproved";
+  static String get GETADVREQAPPROLIST => BASE_URL_CORE + "api/AdvanceReqVoucher/GetAdvanceReqToBeApproved";
+  static String get GETSITEPETTY_ADVREQAPPROLIST => BASE_URL_CORE + "api/AdvanceReqVoucher/GetAdvanceReqSitePettyCashApp";
+
+  static String get GETCOMPANYNMRAPPROLIST => BASE_URL_CORE + "api/NMRLabourAttendance/GetApprovalPendingNMRAttendance";
+  static String get GETPO_SUPTRADERSAGEN_PENDLIST => BASE_URL_CORE + "api/MaterialPurOrdMas/GetAllPendingPOBySupplierCategory";
+  static String get GET_ONDUTY_PUNCHINOUT_VERIFILIST => BASE_URL_CORE + "api/PunchInandOut/GetAllOnDutyverificationpending";
+  static String get GET_NONALLOT_PUNCHINOUT_VERIFILIST => BASE_URL_CORE + "api/PunchInandOut/GetAllPunchinandoutverificationpending";
+  static String get GET_ONDUTY_PUNCHINOUT_APPRLIST => BASE_URL_CORE + "api/PunchInandOut/GetAllOnDutyApprovepending";
+  static String get GET_NONALLOT_PUNCHINOUT_APPRLIST => BASE_URL_CORE + "api/PunchInandOut/GetAllPunchinandoutApprovepending";
+  static String get GET_WORKORDERVERIFYLIST => BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetAllSubcontractWorkOrderToBeVerifyData";
+  static String get GET_WORKORDERBOQ_VERIFYLIST => BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetWorkOrderVerificationPendingBOQ";
+  static String get GET_SUPPLIER_BILL_APPROVAL_LIST => BASE_URL_CORE + "api/MaterialPurOrdBill/GetBillToBeApprovedNotifctn";
+  static String get DIRECT_TRANSFERBETPROJECTS_PENDING => BASE_URL_CORE + "api/MaterialTransfer/GetMaterialDirectTransferApprovalPending";
+  static String get REPAIR_WORKORDER_PENDING => BASE_URL_CORE + "api/RepairWorkOrder/GetAllWorkOrderRepairVerifyPending";
+  static String get REPAIR_WORKORDER_APPROVAL_PENDING => BASE_URL_CORE + "api/RepairWorkOrder/GetAllWorkOrderRepairApprovalPending";
+
+  static String get GET_WORKORDERAPPROVALLIST => BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetAllSubcontractWorkOrderVerifyData";
+  static String get GET_MANPOWERAPPROVALLIST => BASE_URL_CORE + "api/ManPower/GetManPowerApprovalPending";
+
+  static String get GET_PREVIOUSLEAVE_TAKEN_LIST => BASE_URL_CORE + "api/PayRollReport/GetPreviousLeaveAndPermissionTakenCount";
+
+  static String get GET_MACHINERY_EDIT_API => BASE_URL_CORE + "api/Machinery/GetMachineryReqOrdMasById";
+  static String get GET_MACHINERY_VERIFY_API => BASE_URL_CORE + "api/Machinery/GetMachineryVerifyPendingReqOrdById";
+  static String get GET_MACHINERY_PREAPPROVE_API => BASE_URL_CORE + "api/Machinery/GetMachineryTobeApprovalByIDS";
+  static String get GET_MACHINERY_APPROVE_API => BASE_URL_CORE + "api/Machinery/GetMachineryFinalApproveMasById";
+  static String get GETMACHINERYMATERIALLIST => BASE_URL_CORE + "api/GenericMaster/GetAllMachineryMaterialMas";
 
 
+  static String get GETPROJECTDROPDOWNLISTALL => BASE_URL_CORE + "api/CommonFile/GetProjectAll";
+  static String get GETSITE_REPORTS => BASE_URL_CORE + "api/CommonFile/GetSiteReport";
+  static String get GETATTENDANCEREPORTLIST => BASE_URL_CORE + "api/SubContLabourAttendance/GetDlrReportViewListMas";
+  static String get ATTENDANCEONITEMSELCT => BASE_URL_CORE + "api/SubContLabourAttendance/GetDlrReportViewListDet";
+  static String get GETMATERIAL_DETAILS_LIST => BASE_URL_CORE + "api/MaterialOpenStock/GetStockAtSiteDetails";
+  static String get GET_DPR_NEW_ENTRY_LIST => BASE_URL_CORE + "api/SubContractorDailyWorkNew/GetAllDailyWorkMasNew";
+
+  static String get GETMRNREQUEST_PREINDENT_ENTRYLIST => BASE_URL_CORE + "api/SiteRequest/GetAllPreIndent";
+  static String get GET_MATERIALREQPREINDEDNT_EDIT_API => BASE_URL_CORE + "api/SiteRequest/GetPreIndentByID";
+  static String get GET_PENDING_QUOTE_MORE_API => BASE_URL_CORE + "api/MaterialQuote/GetQuoteDetView";
+  static String get GET_STORETRANFER_MORE_API => BASE_URL_CORE + "api/StoreTransferPending/GetStoreTransferPendingView";
+  static String get GET_POSUPTRADAGEN_MORE_API => BASE_URL_CORE + "api/MaterialPurOrdMas/GetPendingPoViewSubBySupplierCategory";
 
 
-  static String GETPROJECTDROPDOWNLISTALL = BASE_URL_CORE + "api/CommonFile/GetProjectAll";
-  static String GETSITE_REPORTS = BASE_URL_CORE + "api/CommonFile/GetSiteReport";
-  static String GETATTENDANCEREPORTLIST = BASE_URL_CORE + "api/SubContLabourAttendance/GetDlrReportViewListMas";
-  static String ATTENDANCEONITEMSELCT = BASE_URL_CORE + "api/SubContLabourAttendance/GetDlrReportViewListDet";
-  static String GETMATERIAL_DETAILS_LIST = BASE_URL_CORE + "api/MaterialOpenStock/GetStockAtSiteDetails";
-  static String GET_DPR_NEW_ENTRY_LIST = BASE_URL_CORE + "api/SubContractorDailyWorkNew/GetAllDailyWorkMasNew";
+  static String get MRN_VERIFICATION_MOREDETAILS => BASE_URL_CORE + "api/MaterialReqOrdMas/GetReqOrdMasById";
+  static String get MRN_PREAPPROVAL_MOREDETAILS => BASE_URL_CORE + "api/MaterialPreApprovalRequest/GetTobeApprovalByIDS";
+  static String get MRN_FINALAPPROVAL_MOREDETAILS => BASE_URL_CORE + "api/MaterialPreApprovalRequest/GetFinalApproveMasById";
+  static String get PENDING_PO_MOREDETAILS => BASE_URL_CORE + "api/MaterialPurOrdMas/GetPendingPoViewSub";
+  static String get POVERIFICATION_MOREDETAILS => BASE_URL_CORE + "api/MaterialPurOrdMas/GetPurchaseOrderDetaisloadById";
+  static String get PORENTALVERIFICATION_MOREDETAILS => BASE_URL_CORE + "api/MaterialRentalWork/GetRentalWorkById";
 
-  static String GETMRNREQUEST_PREINDENT_ENTRYLIST = BASE_URL_CORE + "api/SiteRequest/GetAllPreIndent";
-  static String GET_MATERIALREQPREINDEDNT_EDIT_API = BASE_URL_CORE + "api/SiteRequest/GetPreIndentByID";
-  static String GET_PENDING_QUOTE_MORE_API = BASE_URL_CORE + "api/MaterialQuote/GetQuoteDetView";
-  static String GET_STORETRANFER_MORE_API = BASE_URL_CORE + "api/StoreTransferPending/GetStoreTransferPendingView";
-  static String GET_POSUPTRADAGEN_MORE_API = BASE_URL_CORE + "api/MaterialPurOrdMas/GetPendingPoViewSubBySupplierCategory";
-
-
-  static String MRN_VERIFICATION_MOREDETAILS = BASE_URL_CORE + "api/MaterialReqOrdMas/GetReqOrdMasById";
-  static String MRN_PREAPPROVAL_MOREDETAILS = BASE_URL_CORE + "api/MaterialPreApprovalRequest/GetTobeApprovalByIDS";
-  static String MRN_FINALAPPROVAL_MOREDETAILS = BASE_URL_CORE + "api/MaterialPreApprovalRequest/GetFinalApproveMasById";
-  static String PENDING_PO_MOREDETAILS = BASE_URL_CORE + "api/MaterialPurOrdMas/GetPendingPoViewSub";
-  static String POVERIFICATION_MOREDETAILS = BASE_URL_CORE + "api/MaterialPurOrdMas/GetPurchaseOrderDetaisloadById";
-  static String PORENTALVERIFICATION_MOREDETAILS = BASE_URL_CORE + "api/MaterialRentalWork/GetRentalWorkById";
-
-  static String INWARD_MOREDETAILS = BASE_URL_CORE + "api/MaterialInward/GetInwardPendingById";
-  static String INWARDWO_MOREDETAILS = BASE_URL_CORE + "api/MaterialInward/GetInwardWoPendingMaterialList";
-  static String TRANSFERPENDING_MOREDETAILS = BASE_URL_CORE + "api/MaterialTransfer/GetTransferDetails";
-  static String TRANSFER_REQUESTPENDING_MOREDETAILS = BASE_URL_CORE + "api/MaterialTransferRequest/GetMTRViewAndSearch";
-  static String TRANSFERACKPENDING_MOREDETAILS = BASE_URL_CORE + "api/MaterialAckMas/getByIdAckTransferPending";
-  static String TRANSFERREQ_PEND_APPROVE_MOREDETAILS = BASE_URL_CORE + "api/MaterialTransferRequest/GetByIdMTR";
-  static String WORKORDERBOQ_HEADITEM = BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetHeadItemName";
+  static String get INWARD_MOREDETAILS => BASE_URL_CORE + "api/MaterialInward/GetInwardPendingById";
+  static String get INWARDWO_MOREDETAILS => BASE_URL_CORE + "api/MaterialInward/GetInwardWoPendingMaterialList";
+  static String get TRANSFERPENDING_MOREDETAILS => BASE_URL_CORE + "api/MaterialTransfer/GetTransferDetails";
+  static String get TRANSFER_REQUESTPENDING_MOREDETAILS => BASE_URL_CORE + "api/MaterialTransferRequest/GetMTRViewAndSearch";
+  static String get TRANSFERACKPENDING_MOREDETAILS => BASE_URL_CORE + "api/MaterialAckMas/getByIdAckTransferPending";
+  static String get TRANSFERREQ_PEND_APPROVE_MOREDETAILS => BASE_URL_CORE + "api/MaterialTransferRequest/GetByIdMTR";
+  static String get WORKORDERBOQ_HEADITEM => BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetHeadItemName";
 
 
 
   /// ---Reports---
 
 
-  static String GETSUPPLIER_REPORTS = BASE_URL_CORE + "api/SupplierMas/GetAllSupplierMas";
-  static String GET_SITE_LOCATION = BASE_URL_CORE + "api/PunchInandOut/GetProjectForPinLoc";
-  static String GET_INWARD_IMAGE_LIST = BASE_URL_CORE + "api/MaterialInward/GetInwardImageList";
-  static String GET_DLR_IMAGE_LIST = BASE_URL_CORE + "api/SubContLabourAttendance/GetDLRImageList";
-  static String GET_VOC_IMAGE_LIST = BASE_URL_CORE + "api/SiteVoucher/GetSiteVoucherImageList";
-  static String GET_STAFF_VOC_IMAGE_LIST = BASE_URL_CORE + "api/StaffVoucher/GetStaffVoucherImageList";
+  static String get GETSUPPLIER_REPORTS => BASE_URL_CORE + "api/SupplierMas/GetAllSupplierMas";
+  static String get GET_SITE_LOCATION => BASE_URL_CORE + "api/PunchInandOut/GetProjectForPinLoc";
+  static String get GET_INWARD_IMAGE_LIST => BASE_URL_CORE + "api/MaterialInward/GetInwardImageList";
+  static String get GET_DLR_IMAGE_LIST => BASE_URL_CORE + "api/SubContLabourAttendance/GetDLRImageList";
+  static String get GET_VOC_IMAGE_LIST => BASE_URL_CORE + "api/SiteVoucher/GetSiteVoucherImageList";
+  static String get GET_STAFF_VOC_IMAGE_LIST => BASE_URL_CORE + "api/StaffVoucher/GetStaffVoucherImageList";
 
-  static String GET_DPR_IMAGE_LIST = BASE_URL_CORE + "api/SubContractorDailyWork/GetDPRImageList";
-  static String GETPUNCHREPORTSTAFF = BASE_URL_CORE + "api/GenericMaster/GetEmployee";
+  static String get GET_DPR_IMAGE_LIST => BASE_URL_CORE + "api/SubContractorDailyWork/GetDPRImageList";
+  static String get GETPUNCHREPORTSTAFF => BASE_URL_CORE + "api/GenericMaster/GetEmployee";
 
 
 
@@ -328,121 +401,144 @@ class ApiConstant{
 
   /// ----- Put API's -----
 
-  static String PUTCHANGEPASSWORDAPI = BASE_URL_CORE + "api/Admin/UpdatePassword";
-  static String PUT_NMR_UPDATE_API = BASE_URL_CORE + "api/SubContractorNMRBill/UpdateNMRBill";
-  static String PUT_DPR_UPDATE_API = BASE_URL_CORE + "api/SubContractorDailyWork/UpdateDailyWork";
-  static String PUT_DPR_NEW_UPDATE_API = BASE_URL_CORE + "api/SubContractorDailyWorkNew/UpdateDailyWorkNew";
-  static String PUT_DIRECTBILL_UPDATE_API = BASE_URL_CORE + "api/SubContractorWorkQty/UpdateSubContractorWorkQty";
-  static String PUT_WORKORDER_UPDATE_API = BASE_URL_CORE + "api/SubcontractWorkOrderMas/UpdateWorkOrder";
+  static String get PUTCHANGEPASSWORDAPI => BASE_URL_CORE + "api/Admin/UpdatePassword";
+  static String get PUT_NMR_UPDATE_API => BASE_URL_CORE + "api/SubContractorNMRBill/UpdateNMRBill";
+  static String get PUT_DPR_UPDATE_API => BASE_URL_CORE + "api/SubContractorDailyWork/UpdateDailyWork";
+  static String get PUT_DPR_NEW_UPDATE_API => BASE_URL_CORE + "api/SubContractorDailyWorkNew/UpdateDailyWorkNew";
+  static String get PUT_DIRECTBILL_UPDATE_API => BASE_URL_CORE + "api/SubContractorWorkQty/UpdateSubContractorWorkQty";
+  static String get PUT_WORKORDER_UPDATE_API => BASE_URL_CORE + "api/SubcontractWorkOrderMas/UpdateWorkOrder";
+  static String get PUT_REPAIR_WORKORDER_UPDATE_API => BASE_URL_CORE + "api/RepairWorkOrder/UpdateWorkOrderRepair";
 
-  static String PUT_DIRECTBOQ_UPDATE_API = BASE_URL_CORE + "api/SubContractorWorkQtyBOQ/UpdateSubContractorWorkQty";
-  static String PUT_POAPPROVAL_API = BASE_URL_CORE + "api/MaterialPurOrdMas/ApproveSelectedRowById";
-  static String PUT_POVERIFY_API = BASE_URL_CORE + "api/MaterialPurOrdMas/VerifySelectedRowsbyId";
-  static String PUT_INWARDPENDING_UPDATE_API = BASE_URL_CORE + "api/MaterialInward/UpdateMaterialInward";
-  static String PUT_TRANSFERBET_SITE_UPDATE_API = BASE_URL_CORE + "api/MaterialSitetosite/UpdateMaterialSitetoSiteMas";
-  static String PUT_ADVREQ_UPDATE_API = BASE_URL_CORE + "api/AdvanceReqVoucher/UpdateAdvanceReqVoucher";
-  static String PUT_SITEVOUCHER_UPDATE_API = BASE_URL_CORE + "api/SiteVoucher/UpdateAccountSiteVoucher";
-  static String PUT_STAFFVOUCHER_UPDATE_API = BASE_URL_CORE + "api/StaffVoucher/UpdateAccountStafVoucher";
-  static String PUT_MATERIALREQUEST_UPDATE_API = BASE_URL_CORE + "api/MaterialReqOrdMas/UpdateReqOrdMas";
-  static String PUT_Conum_UPDATE_API = BASE_URL_CORE + "api/MaterialExpenseMas/UpdateMaterialExpenses";
-  static String PUT_BOQREVISED_UPDATE_API = BASE_URL_CORE + "api/BOQRevised/UpdateBoqRevise";
-  static String PUT_BOQREVISED_APPROVE_API = BASE_URL_CORE + "api/BOQRevised/ApproveBoqRevise";
-  static String PUT_REQUISITIONSLIP_UPDATE_API = BASE_URL_CORE + "api/StaffRequisition/UpdateStaffRequisitionSlip";
-  static String PUT_MRNFINALAPPROVAL_APPROVE_API = BASE_URL_CORE + "api/MaterialPreApprovalRequest/UpdateFinalApprovalMas";
+  static String get PUT_DIRECTBOQ_UPDATE_API => BASE_URL_CORE + "api/SubContractorWorkQtyBOQ/UpdateSubContractorWorkQty";
+  static String get PUT_POAPPROVAL_API => BASE_URL_CORE + "api/MaterialPurOrdMas/ApproveSelectedRowById";
+  static String get PUT_POVERIFY_API => BASE_URL_CORE + "api/MaterialPurOrdMas/VerifySelectedRowsbyId";
+  static String get PUT_INWARDPENDING_UPDATE_API => BASE_URL_CORE + "api/MaterialInward/UpdateMaterialInward";
+  static String get PUT_TRANSFERBET_SITE_UPDATE_API => BASE_URL_CORE + "api/MaterialSitetosite/UpdateMaterialSitetoSiteMas";
+  static String get PUT_ADVREQ_UPDATE_API => BASE_URL_CORE + "api/AdvanceReqVoucher/UpdateAdvanceReqVoucher";
+  static String get PUT_SITEVOUCHER_UPDATE_API => BASE_URL_CORE + "api/SiteVoucher/UpdateAccountSiteVoucher";
+  static String get PUT_STAFFVOUCHER_UPDATE_API => BASE_URL_CORE + "api/StaffVoucher/UpdateAccountStafVoucher";
+  static String get PUT_MATERIALREQUEST_UPDATE_API => BASE_URL_CORE + "api/MaterialReqOrdMas/UpdateReqOrdMas";
+  static String get PUT_MACHINERY_UPDATE_API => BASE_URL_CORE + "api/Machinery/UpdateMachineryReqOrdMas";
+  static String get PUT_MACHINERY_PREAPPROVE_API => BASE_URL_CORE + "api/Machinery/UpdateMachineryPreApprovalMas";
+  static String get PUT_REPAIR_CONUM_UPDATE_API => BASE_URL_CORE + "api/Repair/UpdateRepairDetails";
 
-  static String PROJECT_NAME_TRANSFER = BASE_URL_CORE + "api/GenericMaster/ToProDiff";
-  static String TOPROJECT_NAME_TRANSFER = BASE_URL_CORE + "api/GenericMaster/GetAllToPro";
-  static String PUT_MATERIALREQUEST_PREINDENT_UPDATE_API = BASE_URL_CORE + "api/SiteRequest/UpdatePreIndent";
-  static String PUT_PENDING_QUOTE_API = BASE_URL_CORE + "api/MaterialQuote/SubmitQuote";
-  static String PUT_QUOTE_REVERT_API = BASE_URL_CORE + "api/MaterialQuote/RevertQuote";
-  static String PUT_QUOTE_VERIFY_APPROVAL_API = BASE_URL_CORE + "api/MaterialQuote/ApproveOrVerify";
-  static String PUT_TERMSANDCONDITION = BASE_URL_CORE + "api/TermsAndCondition/UpdateTermsAndConditionSubcontractorWo";
+  static String get PUT_Conum_UPDATE_API => BASE_URL_CORE + "api/MaterialExpenseMas/UpdateMaterialExpenses";
+  static String get PUT_BOQREVISED_UPDATE_API => BASE_URL_CORE + "api/BOQRevised/UpdateBoqRevise";
+  static String get PUT_BOQREVISED_APPROVE_API => BASE_URL_CORE + "api/BOQRevised/ApproveBoqRevise";
+  static String get PUT_REQUISITIONSLIP_UPDATE_API => BASE_URL_CORE + "api/StaffRequisition/UpdateStaffRequisitionSlip";
+  static String get PUT_MRNFINALAPPROVAL_APPROVE_API => BASE_URL_CORE + "api/MaterialPreApprovalRequest/UpdateFinalApprovalMas";
+  static String get PUT_SUPP_BILL_APPROVE_API => BASE_URL_CORE + "api/MaterialPurOrdBill/UpdatematerialPurOrdBillMas";
+  static String get PUT_SUPP_BILL_WO_APPROVE_API => BASE_URL_CORE + "api/MaterialPurOrdBillDirect/UpdatematerialPurOrdBillMasDirect";
+  static String get PUT_GRNMATERIAL_RETURN_SAVEAPI => BASE_URL_CORE + "api/MaterialReturn/UpdateMaterialReturn";
+  static String get POST_GRNMATERIAL_RETURN_SAVEAPI => BASE_URL_CORE + "api/MaterialReturn/AddMaterialReturn";
+
+  static String get PROJECT_NAME_TRANSFER => BASE_URL_CORE + "api/GenericMaster/ToProDiff";
+  static String get TOPROJECT_NAME_TRANSFER => BASE_URL_CORE + "api/GenericMaster/GetAllToPro";
+  static String get PUT_MATERIALREQUEST_PREINDENT_UPDATE_API => BASE_URL_CORE + "api/SiteRequest/UpdatePreIndent";
+  static String get PUT_PENDING_QUOTE_API => BASE_URL_CORE + "api/MaterialQuote/SubmitQuote";
+  static String get PUT_QUOTE_REVERT_API => BASE_URL_CORE + "api/MaterialQuote/RevertQuote";
+  static String get PUT_QUOTE_VERIFY_APPROVAL_API => BASE_URL_CORE + "api/MaterialQuote/ApproveOrVerify";
+  static String get PUT_TERMSANDCONDITION => BASE_URL_CORE + "api/TermsAndCondition/UpdateTermsAndConditionSubcontractorWo";
 
 
 
   /// ----- POST API's -----
 
-  static String SUBCONTLABATTAENDANCE_SAVE_API = BASE_URL_CORE + "api/SubContLabourAttendance/AddOrUpdateSubContLabAtt";
-  static String NMR_SAVE_DEDUCTION = BASE_URL_CORE + "api/SubContractorNMRBill/AddSubContractorNMRBill";
-  static String DPR_SAVE_API = BASE_URL_CORE + "api/SubContractorDailyWork/AddDailyWorkMas";
-  static String DPR_NEW_SAVE_API = BASE_URL_CORE + "api/SubContractorDailyWorkNew/AddDailyWorkMasNew";
-  static String DIRECTBILL_SAVE_API = BASE_URL_CORE + "api/SubContractorWorkQty/AddSubContractorWorkQty";
-  static String WORKORDERDIRECT_SAVE_API = BASE_URL_CORE + "api/SubcontractWorkOrderMas/AddWorkOrder";
+  static String get SUBCONTLABATTAENDANCE_SAVE_API => BASE_URL_CORE + "api/SubContLabourAttendance/AddOrUpdateSubContLabAtt";
+  static String get NMR_SAVE_DEDUCTION => BASE_URL_CORE + "api/SubContractorNMRBill/AddSubContractorNMRBill";
+  static String get DPR_SAVE_API => BASE_URL_CORE + "api/SubContractorDailyWork/AddDailyWorkMas";
+  static String get DPR_NEW_SAVE_API => BASE_URL_CORE + "api/SubContractorDailyWorkNew/AddDailyWorkMasNew";
+  static String get DIRECTBILL_SAVE_API => BASE_URL_CORE + "api/SubContractorWorkQty/AddSubContractorWorkQty";
+  static String get WORKORDERDIRECT_SAVE_API => BASE_URL_CORE + "api/SubcontractWorkOrderMas/AddWorkOrder";
+  static String get REPAIR_WORKORDER_SAVE_API => BASE_URL_CORE + "api/RepairWorkOrder/AddWorkOrderRepair";
 
-  static String BOQBILL_SAVE_API = BASE_URL_CORE + "api/SubContractorWorkQtyBOQ/AddSubContractorWorkQty";
-  static String INWARDPENDING_SAVE_API = BASE_URL_CORE + "api/MaterialInward/AddMaterialInward";
-  static String TRANSFERBET_SAVE_API = BASE_URL_CORE + "api/MaterialTransfer/AddOrUpdateMaterialTransfer";
-  static String MatTransReq_SAVE_API = BASE_URL_CORE + "api/MaterialTransferRequest/AddOrUpdateTransferReq";
-  static String MATTRANSREQ_VERIFY_API = BASE_URL_CORE + "api/MaterialTransferRequestVerify/ToVerify";
-  static String MATTRANSREQ_APPROVE_API = BASE_URL_CORE + "api/MaterialTransferRequestApproval/ToApproval";
-  static String TRANSFERBET_SITE_SAVE_API = BASE_URL_CORE + "api/MaterialSitetosite/AddMaterialSitetoSite";
-  static String TOKEN_SAVE = BASE_URL_CORE + "api/Login/AddUserTokenMas";
-  static String ADVREQ_SAVE = BASE_URL_CORE + "api/AdvanceReqVoucher/AddAdvanceReqVoucher";
-  static String TRANSFER_ACKNOW_ENTRYSAVE = BASE_URL_CORE + "api/MaterialAckMas/AddOrUpdateAck";
-  static String SITEVOUCHER_SAVE = BASE_URL_CORE + "api/SiteVoucher/AddAccountSiteVoucher";
-  static String STAFFVOUCHER_SAVE = BASE_URL_CORE + "api/StaffVoucher/AddStaffVoc";
-  static String MATERIALREQUEST_SAVE = BASE_URL_CORE + "api/MaterialReqOrdMas/AddReqOrdMas";
-  static String TERMSANDCONDITION_SAVEAPI = BASE_URL_CORE + "api/TermsAndCondition/AddTermsAndConditionSubcontractorWo";
+  static String get BOQBILL_SAVE_API => BASE_URL_CORE + "api/SubContractorWorkQtyBOQ/AddSubContractorWorkQty";
+  static String get INWARDPENDING_SAVE_API => BASE_URL_CORE + "api/MaterialInward/AddMaterialInward";
+  static String get TRANSFERBET_SAVE_API => BASE_URL_CORE + "api/MaterialTransfer/AddOrUpdateMaterialTransfer";
+  static String get MatTransReq_SAVE_API => BASE_URL_CORE + "api/MaterialTransferRequest/AddOrUpdateTransferReq";
+  static String get MATTRANSREQ_VERIFY_API => BASE_URL_CORE + "api/MaterialTransferRequestVerify/ToVerify";
+  static String get MATTRANSREQ_APPROVE_API => BASE_URL_CORE + "api/MaterialTransferRequestApproval/ToApproval";
+  static String get TRANSFERBET_SITE_SAVE_API => BASE_URL_CORE + "api/MaterialSitetosite/AddMaterialSitetoSite";
+  static String get TOKEN_SAVE => BASE_URL_CORE + "api/Login/AddUserTokenMas";
+  static String get ADVREQ_SAVE => BASE_URL_CORE + "api/AdvanceReqVoucher/AddAdvanceReqVoucher";
+  static String get TRANSFER_ACKNOW_ENTRYSAVE => BASE_URL_CORE + "api/MaterialAckMas/AddOrUpdateAck";
+  static String get SITEVOUCHER_SAVE => BASE_URL_CORE + "api/SiteVoucher/AddAccountSiteVoucher";
+  static String get STAFFVOUCHER_SAVE => BASE_URL_CORE + "api/StaffVoucher/AddStaffVoc";
+  static String get MATERIALREQUEST_SAVE => BASE_URL_CORE + "api/MaterialReqOrdMas/AddReqOrdMas";
+  static String get TERMSANDCONDITION_SAVEAPI => BASE_URL_CORE + "api/TermsAndCondition/AddTermsAndConditionSubcontractorWo";
+  static String get MACHINERY_REQUEST_SAVE => BASE_URL_CORE + "api/Machinery/AddMachineryReqOrdMas";
+  static String get MACHINERY_BILL_SAVE => BASE_URL_CORE + "api/SubContractorMachineryBill/AddSubContractorMachineryWorkQty";
+  static String get MACHINERY_BILL_UPDATE => BASE_URL_CORE + "api/SubContractorMachineryBill/UpdateSubContractorMachineryWorkQty";
 
-  static String COMPANY_NMR_SAVE_API = BASE_URL_CORE + "api/NMRLabourAttendance/AddOrUpdateNMRLabAttendance";
-  static String CONSUM_SAVE = BASE_URL_CORE + "api/MaterialExpenseMas/AddMaterialExpenses";
-  static String MANPOWER_SAVE = BASE_URL_CORE + "api/ManPower/AddManPower";
-  static String MANPOWER_EDIT = BASE_URL_CORE + "api/ManPower/UpdateManPower";
-  static String BOQREVISED_SAVE = BASE_URL_CORE + "api/BOQRevised/AddBoqRevised";
-  static String REQUISITION_SAVE = BASE_URL_CORE + "api/StaffRequisition/AddStaffRequisitionSlip";
-  static String ACCOUNTNAME_SAVE = BASE_URL_CORE + "api/SiteVoucher/AddAccountName";
-  static String ACCOUNTNAME_UPDATE = BASE_URL_CORE + "api/SiteVoucher/UpdateAccountName";
-  static String PUT_MRNPREAPPROVAL_APPROVE_API = BASE_URL_CORE + "api/MaterialPreApprovalRequest/UpdatePreApprovalMas";
-  static String POAMENDMENT_APPROVAL_SAVEAPI = BASE_URL_CORE + "api/MaterialInward/SaveSelectItemAndPoAmd";
-  static String PUNCH_IN = BASE_URL_CORE + "api/PunchInandOut/AddOrUpdatePunchAndOut";
-  static String PUNCH_IN_VERIFY_APPROVE = BASE_URL_CORE + "api/PunchInandOut/VerifyAndApprovePunchinandOut";
+  static String get COMPANY_NMR_SAVE_API => BASE_URL_CORE + "api/NMRLabourAttendance/AddOrUpdateNMRLabAttendance";
+  static String get CONSUM_SAVE => BASE_URL_CORE + "api/MaterialExpenseMas/AddMaterialExpenses";
+  static String get REPAIR_CONSUM_SAVE => BASE_URL_CORE + "api/Repair/AddRepairDetails";
 
-  static String SET_SITE_LOCATION = BASE_URL_CORE + "api/PunchInandOut/AddPinLocation";
-  static String MATERIALREQUEST_PREINDENT_SAVE = BASE_URL_CORE + "api/SiteRequest/AddPreIndentDetails";
+  static String get MANPOWER_SAVE => BASE_URL_CORE + "api/ManPower/AddManPower";
+  static String get MANPOWER_EDIT => BASE_URL_CORE + "api/ManPower/UpdateManPower";
+  static String get BOQREVISED_SAVE => BASE_URL_CORE + "api/BOQRevised/AddBoqRevised";
+  static String get REQUISITION_SAVE => BASE_URL_CORE + "api/StaffRequisition/AddStaffRequisitionSlip";
+  static String get ACCOUNTNAME_SAVE => BASE_URL_CORE + "api/SiteVoucher/AddAccountName";
+  static String get ACCOUNTNAME_UPDATE => BASE_URL_CORE + "api/SiteVoucher/UpdateAccountName";
+  static String get PUT_MRNPREAPPROVAL_APPROVE_API => BASE_URL_CORE + "api/MaterialPreApprovalRequest/UpdatePreApprovalMas";
+  static String get POAMENDMENT_APPROVAL_SAVEAPI => BASE_URL_CORE + "api/MaterialInward/SaveSelectItemAndPoAmd";
+  static String get PUNCH_IN => BASE_URL_CORE + "api/PunchInandOut/AddOrUpdatePunchAndOut";
+  static String get PUNCH_IN_VERIFY_APPROVE => BASE_URL_CORE + "api/PunchInandOut/VerifyAndApprovePunchinandOut";
+
+  static String get SET_SITE_LOCATION => BASE_URL_CORE + "api/PunchInandOut/AddPinLocation";
+  static String get MATERIALREQUEST_PREINDENT_SAVE => BASE_URL_CORE + "api/SiteRequest/AddPreIndentDetails";
+  static String get SUBCONTRACT_MACHINERY_DAILYWORK_SAVE_API => BASE_URL_CORE + "api/SubConMachineryDailyWorkDone/AddMachineryDailyWorkMas";
+  static String get SUBCONTRACT_MACHINERY_DAILYWORK_UPDATE_API => BASE_URL_CORE + "api/SubConMachineryDailyWorkDone/UpdateMachineryDailyWork";
 
 
   /// ----- Delete API's -----
-  static String PO_APPROVE_DELETE = BASE_URL_CORE + "api/MaterialPurOrdMas/DeletePOVerification";
-  static String TRANSFER_VERIFICATION_DELETE= BASE_URL_CORE + "api/MaterialTransferRequestVerify/DeleteVerify";
-  static String TRANSFERREQ_PENDAPPROVAL_DELETE = BASE_URL_CORE + "api/MaterialTransferRequestApproval/DeleteMTRApproval";
-  static String DELETE_SUBCONT_ENTRYLIST_API = BASE_URL_CORE + "api/SubContLabourAttendance/DeleteSubContLabAtt";
+  static String get PO_APPROVE_DELETE => BASE_URL_CORE + "api/MaterialPurOrdMas/DeletePOVerification";
+  static String get TRANSFER_VERIFICATION_DELETE => BASE_URL_CORE + "api/MaterialTransferRequestVerify/DeleteVerify";
+  static String get TRANSFERREQ_PENDAPPROVAL_DELETE => BASE_URL_CORE + "api/MaterialTransferRequestApproval/DeleteMTRApproval";
+  static String get DELETE_SUBCONT_ENTRYLIST_API => BASE_URL_CORE + "api/SubContLabourAttendance/DeleteSubContLabAtt";
 
-  static String DELETE_NMR_ENTRYLIST_API = BASE_URL_CORE + "api/SubContractorNMRBill/DeleteNMRBill";
-  static String DELETE_DPR_ENTRYLIST_API = BASE_URL_CORE + "api/SubContractorDailyWork/DeleteDailyWork";
-  static String DELETE_DPRNEW_ENTRYLIST_API = BASE_URL_CORE + "api/SubContractorDailyWorkNew/DeleteDailyWorkNew";
+  static String get DELETE_NMR_ENTRYLIST_API => BASE_URL_CORE + "api/SubContractorNMRBill/DeleteNMRBill";
+  static String get DELETE_DPR_ENTRYLIST_API => BASE_URL_CORE + "api/SubContractorDailyWork/DeleteDailyWork";
+  static String get DELETE_DPRNEW_ENTRYLIST_API => BASE_URL_CORE + "api/SubContractorDailyWorkNew/DeleteDailyWorkNew";
 
-  static String DELETE_DIRECTBILL_API = BASE_URL_CORE + "api/SubContractorWorkQty/DeleteSubContractorWorkQty";
-  static String DELETE_WORKORDERDIRECT_API = BASE_URL_CORE + "api/SubcontractWorkOrderMas/DeleteWorkOrder";
-  static String DELETE_WORKORDER_BOQ_API = BASE_URL_CORE + "api/SubcontractWorkOrderMas/DeleteWorkOrder";
+  static String get DELETE_DIRECTBILL_API => BASE_URL_CORE + "api/SubContractorWorkQty/DeleteSubContractorWorkQty";
+  static String get DELETE_WORKORDERDIRECT_API => BASE_URL_CORE + "api/SubcontractWorkOrderMas/DeleteWorkOrder";
+  static String get DELETE_WORKORDER_BOQ_API => BASE_URL_CORE + "api/SubcontractWorkOrderMas/DeleteWorkOrder";
+
+  static String get DELETE_REPAIR_WORKORDER_API => BASE_URL_CORE + "api/RepairWorkOrder/DeleteWorkOrderRepair";
+
+  static String get DELETE_BOQBILL_API => BASE_URL_CORE + "api/SubContractorWorkQtyBOQ/DeleteSubContractorWorkQty";
+  static String get DELETE_MANPOWERLIST_API => BASE_URL_CORE + "api/ManPower/DeleteManPower";
+  static String get DELETE_MACHINERY_ENTRYLIST_API => BASE_URL_CORE + "api/Machinery/DeleteMachinery";
+  static String get DELETE_MACHINERY_DPRLIST_API => BASE_URL_CORE + "api/SubConMachineryDailyWorkDone/DeleteMachineryDailyWork";
+  static String get DELETE_MACHINERY_BILLLIST_API => BASE_URL_CORE + "api/SubContractorMachineryBill/DeleteMachinerySubContractorWorkQty";
+  static String get DELETE_MATERIALRETURN_ENTRYLIST_API => BASE_URL_CORE + "api/MaterialReturn/DeleteMaterialReturn";
+  static String get DELETE_REPAIR_CONSUMPTION_API => BASE_URL_CORE + "api/Repair/DeleteRepairDetails";
+
+  static String get DELETE_INWARDPENDINGLIST_API => BASE_URL_CORE + "api/MaterialInward/DeleteMaterialInward";
+  static String get DELETE_TRANSFERBET_API => BASE_URL_CORE + "api/MaterialTransfer/DeleteMaterialTransfer";
+  static String get DELETE_TRANSFERBET_SITE_API => BASE_URL_CORE + "api/MaterialSitetosite/DeleteMaterialTransfer";
+  static String get DELETE_ADVREQVOUCHER_API => BASE_URL_CORE + "api/AdvanceReqVoucher/DeleteAdvanceReqVoucher";
+  static String get USERTOKENDELETE_API => BASE_URL_CORE + "api/Login/logout";
+  static String get DELETE_SITEVOUCHER_ENTRYLIST_API => BASE_URL_CORE + "api/SiteVoucher/DeleteAccountSiteVoucher";
+  static String get DELETE_STAFFVOUCHERSITE_ENTRYLIST_API => BASE_URL_CORE + "api/StaffVoucher/DeleteStaffVoucher";
+  static String get DELETE_MATERIAL_ENTRYLIST_API => BASE_URL_CORE + "api/MaterialReqOrdMas/Delete";
+  static String get DELETE_MATTRANSREQLIST_API => BASE_URL_CORE + "api/MaterialTransferRequest/DeleteTransferReq";
+  static String get DELETE_CONSUM_ENTRYLIST_API => BASE_URL_CORE + "api/MaterialExpenseMas/DeleteMaterialExpenses";
+  static String get DELETE_BOQREVISED_ENTRYLIST_API => BASE_URL_CORE + "api/BOQRevised/DeleteBOQRevised";
+  static String get DELETE_REQUISITION_ENTRYLIST_API => BASE_URL_CORE + "api/StaffRequisition/DeleteStaffRequisitionSlip";
+  static String get DELETE_ACCOUNTNAME_API => BASE_URL_CORE + "api/SiteVoucher/DeleteAccountName";
+  static String get DELETE_COMPANYNMRLIST_API => BASE_URL_CORE + "api/NMRLabourAttendance/DeleteNMRSubContLabAtt";
+  static String get DELETE_INWARD_IMAGE_API => BASE_URL_CORE + "api/MaterialInward/DeleteInwardImg";
+  static String get DELETE_DLR_IMAGE_API => BASE_URL_CORE + "api/SubContLabourAttendance/DeleteDLRImg";
+  static String get SITE_VOC_IMAGE_DELETE => BASE_URL_CORE + "api/SiteVoucher/DeleteSitVoucherImg";
+  static String get STAFF_VOC_IMAGE_DELETE => BASE_URL_CORE + "api/StaffVoucher/DeleteStaffVoucherImg";
+  static String get DPR_IMAGE_DELETE => BASE_URL_CORE + "api/SubContractorDailyWork/DeleteDPRImage";
+  static String get DELETE_MATERIALREQPREINDENT_ENTRYLIST_API => BASE_URL_CORE + "api/SiteRequest/DeletePreIndent";
+  static String get DELETE_TERMSANDCONDITION => BASE_URL_CORE + "api/TermsAndCondition/DeleteTermsAndConditionSubcontractorWo";
 
 
-  static String DELETE_BOQBILL_API = BASE_URL_CORE + "api/SubContractorWorkQtyBOQ/DeleteSubContractorWorkQty";
-  static String DELETE_MANPOWERLIST_API = BASE_URL_CORE + "api/ManPower/DeleteManPower";
-
-  static String DELETE_INWARDPENDINGLIST_API = BASE_URL_CORE + "api/MaterialInward/DeleteMaterialInward";
-  static String DELETE_TRANSFERBET_API = BASE_URL_CORE + "api/MaterialTransfer/DeleteMaterialTransfer";
-  static String DELETE_TRANSFERBET_SITE_API = BASE_URL_CORE + "api/MaterialSitetosite/DeleteMaterialTransfer";
-  static String DELETE_ADVREQVOUCHER_API = BASE_URL_CORE + "api/AdvanceReqVoucher/DeleteAdvanceReqVoucher";
-  static String USERTOKENDELETE_API = BASE_URL_CORE + "api/Login/logout";
-  static String DELETE_SITEVOUCHER_ENTRYLIST_API = BASE_URL_CORE + "api/SiteVoucher/DeleteAccountSiteVoucher";
-  static String DELETE_STAFFVOUCHERSITE_ENTRYLIST_API = BASE_URL_CORE + "api/StaffVoucher/DeleteStaffVoucher";
-  static String DELETE_MATERIAL_ENTRYLIST_API = BASE_URL_CORE + "api/MaterialReqOrdMas/Delete";
-  static String DELETE_MATTRANSREQLIST_API = BASE_URL_CORE + "api/MaterialTransferRequest/DeleteTransferReq";
-  static String DELETE_CONSUM_ENTRYLIST_API = BASE_URL_CORE + "api/MaterialExpenseMas/DeleteMaterialExpenses";
-  static String DELETE_BOQREVISED_ENTRYLIST_API = BASE_URL_CORE + "api/BOQRevised/DeleteBOQRevised";
-  static String DELETE_REQUISITION_ENTRYLIST_API = BASE_URL_CORE + "api/StaffRequisition/DeleteStaffRequisitionSlip";
-  static String DELETE_ACCOUNTNAME_API = BASE_URL_CORE + "api/SiteVoucher/DeleteAccountName";
-  static String DELETE_COMPANYNMRLIST_API = BASE_URL_CORE + "api/NMRLabourAttendance/DeleteNMRSubContLabAtt";
-  static String DELETE_INWARD_IMAGE_API = BASE_URL_CORE + "api/MaterialInward/DeleteInwardImg";
-  static String DELETE_DLR_IMAGE_API = BASE_URL_CORE + "api/SubContLabourAttendance/DeleteDLRImg";
-  static String SITE_VOC_IMAGE_DELETE = BASE_URL_CORE + "api/SiteVoucher/DeleteSitVoucherImg";
-  static String STAFF_VOC_IMAGE_DELETE = BASE_URL_CORE + "api/StaffVoucher/DeleteStaffVoucherImg";
-  static String DPR_IMAGE_DELETE = BASE_URL_CORE + "api/SubContractorDailyWork/DeleteDPRImage";
-  static String DELETE_MATERIALREQPREINDENT_ENTRYLIST_API = BASE_URL_CORE + "api/SiteRequest/DeletePreIndent";
-  static String DELETE_TERMSANDCONDITION = BASE_URL_CORE + "api/TermsAndCondition/DeleteTermsAndConditionSubcontractorWo";
-
-
-  static String ACCOUNTDELETION = BASE_URL_CORE + "api/IOSUser/DeleteAccount";
+  static String get ACCOUNTDELETION => BASE_URL_CORE + "api/IOSUser/DeleteAccount";
 
 
 

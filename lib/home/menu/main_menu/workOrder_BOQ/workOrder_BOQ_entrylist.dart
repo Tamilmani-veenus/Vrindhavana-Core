@@ -4,9 +4,12 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:vrindhavanacore/controller/workOrderBoq_Controller.dart';
 import 'package:vrindhavanacore/home/menu/main_menu/workOrder_BOQ/workOrder_BOQ_entryScreen.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../../app_theme/app_colors.dart';
 import '../../../../constants/ui_constant/icons_const.dart';
+import '../../../../controller/logincontroller.dart';
 import '../../../../controller/mrn_request_indent_controller.dart';
+import '../../../../utilities/apiconstant.dart';
 import '../../../../utilities/baseutitiles.dart';
 import '../../../../utilities/requestconstant.dart';
 
@@ -24,6 +27,8 @@ class _WorkOrderBoqEntrylistState extends State<WorkOrderBoqEntrylist> {
       Get.put(WorkOrderBoqController());
   MRN_Request_Controller mrn_request_controller =
       Get.put(MRN_Request_Controller());
+  LoginController loginController = Get.put(LoginController());
+
 
   @override
   void initState() {
@@ -674,24 +679,68 @@ class _WorkOrderBoqEntrylistState extends State<WorkOrderBoqEntrylist> {
                                                                   MainAxisAlignment
                                                                       .spaceBetween,
                                                               children: [
-                                                                Container(
-                                                                  margin: EdgeInsets
-                                                                      .only(
-                                                                          right:
-                                                                              10),
-                                                                  child: Text(
-                                                                    workOrderBoqController
-                                                                        .workOrderBoq_entryList
-                                                                        .value[
-                                                                            index]
-                                                                        .workOrderNo
-                                                                        .toString(),
-                                                                    style: TextStyle(
-                                                                        fontWeight:
-                                                                            FontWeight
-                                                                                .bold,
-                                                                        color: Theme.of(context)
-                                                                            .primaryColor),
+                                                                Expanded(
+                                                                  child: Container(
+                                                                    margin: EdgeInsets
+                                                                        .only(
+                                                                            right:
+                                                                                10),
+                                                                    child: Text(
+                                                                      workOrderBoqController
+                                                                          .workOrderBoq_entryList
+                                                                          .value[
+                                                                              index]
+                                                                          .workOrderNo
+                                                                          .toString(),
+                                                                      style: TextStyle(
+                                                                          fontWeight:
+                                                                              FontWeight
+                                                                                  .bold,
+                                                                          color: Theme.of(context)
+                                                                              .primaryColor),
+                                                                    ),
+                                                                  ),
+                                                                ),
+                                                                InkWell(
+                                                                  borderRadius: BorderRadius.circular(20),
+                                                                  onTap: () async {
+                                                                    await download(
+                                                                      workOrderBoqController
+                                                                          .workOrderBoq_entryList
+                                                                          .value[index].id,
+                                                                    );
+                                                                  },
+                                                                  child: Container(
+                                                                    padding: const EdgeInsets.symmetric(
+                                                                      horizontal: 12,
+                                                                      vertical: 4,
+                                                                    ),
+                                                                    decoration: BoxDecoration(
+                                                                      color: Theme.of(context).primaryColor.withOpacity(0.1),
+                                                                      borderRadius: BorderRadius.circular(10),
+                                                                      border: Border.all(
+                                                                        color: Theme.of(context).primaryColor,
+                                                                      ),
+                                                                    ),
+                                                                    child: Row(
+                                                                      mainAxisSize: MainAxisSize.min,
+                                                                      children: [
+                                                                        Icon(
+                                                                          Icons.print_outlined,
+                                                                          size: 18,
+                                                                          color: Theme.of(context).primaryColor,
+                                                                        ),
+                                                                        const SizedBox(width: 4),
+                                                                        Text(
+                                                                          "Print",
+                                                                          style: TextStyle(
+                                                                            fontSize: 13,
+                                                                            fontWeight: FontWeight.w600,
+                                                                            color: Theme.of(context).primaryColor,
+                                                                          ),
+                                                                        ),
+                                                                      ],
+                                                                    ),
                                                                   ),
                                                                 ),
                                                                 IconButton(
@@ -843,5 +892,10 @@ class _WorkOrderBoqEntrylistState extends State<WorkOrderBoqEntrylist> {
         ],
       ),
     );
+  }
+
+  download(int nmrId) {
+    launch("${ApiConfig.WebURL}mobile-workorder-print?id=$nmrId&entryType=B&access_token=${loginController.user.value.accessToken}");
+    print("${ApiConfig.WebURL}mobile-workorder-print?id=$nmrId&access_token=${loginController.user.value.accessToken}");
   }
 }

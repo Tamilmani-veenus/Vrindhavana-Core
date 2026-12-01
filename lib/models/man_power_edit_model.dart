@@ -27,7 +27,7 @@ class ManPowerEditModel {
 
   Map<String, dynamic> toJson() => {
     "success": success,
-    "result": result==null?null:result!.toJson(),
+    "result": result!.toJson(),
     "message": message,
   };
 }
@@ -121,7 +121,7 @@ class ManPowerEditDet {
   int? manPowerAllocationMasId;
   int? categoryId;
   String? level3ItemId;
-  int? nos;
+  double? nos;
   String? remarks;
   String? categoryName;
 

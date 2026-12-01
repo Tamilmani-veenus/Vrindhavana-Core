@@ -8,6 +8,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
 
 import '../models/boqrevised_itemlist_model.dart';
+import '../models/datepicker_model.dart';
 import '../models/labourDashboard_model.dart';
 import '../models/manpowerlevel3_model.dart';
 
@@ -180,6 +181,39 @@ class BaseUtitiles {
     } else {
       Fluttertoast.showToast(msg: "No Internet Connection. Please check your network.");
       return false;
+    }
+  }
+
+  static grnListPopupAlert(String value,list)  {
+    dummyListData.value.clear();
+    if (value.isNotEmpty) {
+      list.forEach((item) {
+        if (item["transNo"].toString().toLowerCase().contains(value) ||
+            item["transNo"].toString().toUpperCase().contains(value) )
+        {
+          dummyListData.value.add(item);
+        }
+      });
+      return  dummyListData.value;
+    }
+    else {
+      return  list;
+    }
+  }
+  static grnMaterialDetailsPopupAlert(String value,list)  {
+    dummyListData.value.clear();
+    if (value.isNotEmpty) {
+      list.forEach((item) {
+        if (item["materialName"].toString().toLowerCase().contains(value) ||
+            item["materialName"].toString().toUpperCase().contains(value))
+        {
+          dummyListData.value.add(item);
+        }
+      });
+      return  dummyListData.value;
+    }
+    else {
+      return  list;
     }
   }
 
@@ -474,6 +508,8 @@ class BaseUtitiles {
             item.workOrderNo.toString().toUpperCase().contains(value) ||
             item.subContractorName.toString().toLowerCase().contains(value) ||
             item.subContractorName.toString().toUpperCase().contains(value) ||
+            item.supplierName.toString().toLowerCase().contains(value) ||
+            item.supplierName.toString().toUpperCase().contains(value) ||
             item.projectName.toString().toLowerCase().contains(value) ||
             item.projectName.toString().toUpperCase().contains(value) ||
             item.netAmount.toString().toLowerCase().contains(value) ||
@@ -555,6 +591,30 @@ class BaseUtitiles {
     }
   }
 
+  static filterSearchResults_MachineryDPR(String value, list) {
+    dummyListData.value.clear();
+
+    if (value.trim().isNotEmpty) {
+      final searchValue = value.toLowerCase().trim();
+
+      list.forEach((item) {
+        if (item["workNo"].toString().toLowerCase().contains(searchValue) ||
+            item["workDate"].toString().toLowerCase().contains(searchValue) ||
+            item["projectName"].toString().toLowerCase().contains(searchValue) ||
+            item["siteName"].toString().toLowerCase().contains(searchValue) ||
+            item["subcontractorName"].toString().toLowerCase().contains(searchValue) ||
+            item["createdName"].toString().toLowerCase().contains(searchValue) ||
+            item["status"].toString().toLowerCase().contains(searchValue) ||
+            item["totalAmount"].toString().toLowerCase().contains(searchValue)) {
+          dummyListData.value.add(item);
+        }
+      });
+
+      return dummyListData.value;
+    } else {
+      return list;
+    }
+  }
   static filterSearchResults_Inward(String value, list) {
     dummyListData.value.clear();
 
@@ -563,8 +623,7 @@ class BaseUtitiles {
 
       list.value.forEach((item) {
 
-        String inwTypeText =
-        item.inwType.toString().trim() == "O"
+        String inwTypeText = item.inwType.toString().trim() == "O"
             ? "Against Rental WO"
             : "Against PO";
 
@@ -904,8 +963,6 @@ class BaseUtitiles {
             item.subcontractName.toString().toLowerCase().contains(value) ||
             item.subcontractName.toString().toUpperCase().contains(value) ||
 
-
-
             item.PurchaseOrdDate.toString().contains(value) ||
             item.ProjectName.toString().toLowerCase().contains(value) ||
             item.ProjectName.toString().toUpperCase().contains(value)  ||
@@ -914,6 +971,15 @@ class BaseUtitiles {
             item.SupplierContactNo.toString().contains(value)  ||
             item.delaydays.toString().contains(value) ||
 
+            item.billno.toString().contains(value) ||
+            item.workOrderNo.toString().toLowerCase().contains(value) ||
+            item.projectName.toString().toUpperCase().contains(value)  ||
+            item.SiteName.toString().toLowerCase().contains(value) ||
+            item.supplierName.toString().toUpperCase().contains(value) ||
+            item.netPayAmount.toString().contains(value)  ||
+            item.preparebyname.toString().contains(value) ||
+            item.netamount.toString().contains(value)  ||
+            item.netamount.toString().contains(value) ||
             item.manPowerNo.toString().contains(value)
         )
         {
@@ -1291,6 +1357,25 @@ class BaseUtitiles {
     }
     else {
       return  list;
+    }
+  }
+
+  static consumptionNoPopupAlert(String value, list) {
+    dummyListData.value.clear();
+
+    if (value.isNotEmpty) {
+      list.forEach((item) {
+        if (item["consumptionNo"]
+            .toString()
+            .toLowerCase()
+            .contains(value.toLowerCase())) {
+          dummyListData.value.add(item);
+        }
+      });
+
+      return dummyListData.value;
+    } else {
+      return list;
     }
   }
 
@@ -1811,6 +1896,12 @@ class BaseUtitiles {
 
 }
 
+void putController<T>(T Function() create) {
+  if (!Get.isRegistered<T>()) {
+    Get.put<T>(create());
+  }
+}
+
 class ClickUtils {
   static final Set<String> _runningActions = <String>{};
 
@@ -1887,5 +1978,49 @@ class DashboardErrorWidget extends StatelessWidget {
         ),
       ],
     );
+  }
+}
+
+class CommonDatePermissionUtils {
+  static int getDatePermission({
+    required List<DatePermission> permissions,
+    required String fieldName,
+    required String userType,
+  }) {
+    final permission = permissions.firstWhereOrNull(
+          (item) => item.fieldName == fieldName,
+    );
+
+    if (permission == null) return 0;
+
+    switch (userType) {
+      case "A":
+        return permission.adminUser ?? 0;
+
+      case "O":
+        return permission.officeUser ?? 0;
+
+      case "S":
+        return permission.siteUser ?? 0;
+
+      default:
+        return 0;
+    }
+  }
+
+  static DateTime getFirstDate({
+    required List<DatePermission> permissions,
+    required String fieldName,
+    required String userType,
+  }) {
+    final days = getDatePermission(
+      permissions: permissions,
+      fieldName: fieldName,
+      userType: userType,
+    );
+
+    return days > 0
+        ? DateTime.now().subtract(Duration(days: days))
+        : DateTime(2000);
   }
 }

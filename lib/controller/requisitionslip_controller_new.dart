@@ -40,6 +40,7 @@ class  RequisitionSlipControllerNew extends GetxController{
   var yearofLeavedays = ''.obs;
   var yearofPerHrs = ''.obs;
   RxBool isHalfDay = false.obs;
+  RxString halfDayType = "FN".obs;
 
   final ondutyDate=TextEditingController();
   final perDate=TextEditingController();
@@ -73,6 +74,8 @@ class  RequisitionSlipControllerNew extends GetxController{
   RxList leaveTypeList = ["Casual Leave","Sick Leave","Earned Leave"].obs;
   LoginController loginController=Get.put(LoginController());
 
+  final leaveTaken = 0.0.obs;
+  final permissionHoursTaken = "0.00".obs;
 
   Future getRequisitionslip_EntryList() async {
     mainentrylist.value=[];
@@ -109,23 +112,27 @@ class  RequisitionSlipControllerNew extends GetxController{
     }
   }
 
-  // Future getLeaveInfo_List(int empId) async {
-  //   staffLeaveInfolist.value.clear();
-  //   await RequisitionslipProvider.getStaffLeaveInfo_Provider(empId).then((value) async {
-  //     if (value != null && value.length > 0) {
-  //       staffLeaveInfolist.value = value;
-  //       await leaveInfo();
-  //       update();
-  //       print("yearofLeavedays :: ${yearofLeavedays.value}");
-  //       print("yearofPerHrs :: ${yearofPerHrs.value}");
-  //       return staffLeaveInfolist.value;
-  //     }
-  //     else {
-  //       BaseUtitiles.showToast(RequestConstant.NORECORD_FOUND);
-  //     }
-  //   });
-  // }
 
+
+  Future<void> getStaffLandPLeaveTaken(int? empId, String reqDate) async {
+    final response = await RequisitionslipProvider.getStaffLandP_leaveTaken(empId,reqDate);
+    if (response != null ){
+      if(response["success"] == true) {
+        final List result = response["result"] ?? [];
+        if (result.isNotEmpty) {
+          final data = result.first;
+          leaveTaken.value = data["LeaveTaken"] ?? 0;
+          permissionHoursTaken.value = data["PermissionHoursTaken"]?.toString() ?? "0.00";
+        }
+      }
+      // else {
+      //     // BaseUtitiles.showToast(response["message"] ?? "Something Went Wrong..");
+      //   }
+      }
+      // else {
+      //   BaseUtitiles.showToast("Something Went Wrong..");
+      // }
+  }
 
   Future<void> leaveInfo() async {
     yearofLeavedays.value = '';
@@ -136,17 +143,6 @@ class  RequisitionSlipControllerNew extends GetxController{
     });
     update();
   }
-
-  // Future<void> leaveInfo() async {
-  //   yearofLeavedays.text = "";
-  //   yearofPerHrs.text = "";
-  //    staffLeaveInfolist.forEach((element) {
-  //       yearofLeavedays.text = element.leaveDays.toString();
-  //       yearofPerHrs.text = element.leaveHours.toString();
-  //   });
-  //    update();
-  // }
-
 
   Future SaveButtonStaffReqScreen(BuildContext context, int id) async {
     String body = requisitonSlipsaveRequestToJson(RequisitonSlipsaveRequest(
@@ -176,6 +172,7 @@ class  RequisitionSlipControllerNew extends GetxController{
       approveRemarks: "-",
       leaveType: leaveTypeValue.value,
       isHalfDay: isHalfDay.value,
+      halfDaySession: isHalfDay.value==false? "-": halfDayType.value
     ));
     final list = await RequisitionslipProvider.SaveReqslipScreenEntryAPI(body, reqId);
     if (list != null ) {
@@ -222,7 +219,8 @@ class  RequisitionSlipControllerNew extends GetxController{
       verifyStatus: type=="Verify-Reject"?"R":"Y",
       approveStatus: type=="Approve-Reject"?"R":type=="Approve"?"Y":"N",
       leaveType: data.LeaveType,
-      isHalfDay: data.isHalfDay
+      isHalfDay: data.isHalfDay,
+      halfDaySession: data.HalfDaySession
     ));
     final list = await RequisitionslipProvider.SaveReqslipScreenEntryAPI(body, data.id);
     if (list != null ) {
@@ -242,7 +240,7 @@ class  RequisitionSlipControllerNew extends GetxController{
     }
   }
 
-  Future Requisitionslip_EditApi(int reqId,String MenuName, BuildContext context, status) async {
+  Future Requisitionslip_EditApi(int reqId,String MenuName, BuildContext context, status,int menuId) async {
     ReqSlipEditList.value=[];
     await ClickUtils.run(() async {
     var response = await RequisitionslipProvider.Requisitionslip_editAPI(reqId,status);
@@ -251,9 +249,10 @@ class  RequisitionSlipControllerNew extends GetxController{
         ReqSlipEditList.value = [response.result];
         if (ReqSlipEditList.isNotEmpty) {
           saveButton.value=RequestConstant.RESUBMIT;
+
           await Navigator.pushReplacement(
               context,
-              MaterialPageRoute(builder: (context) => RequisitionSlip_Entry(heading: MenuName,))
+              MaterialPageRoute(builder: (context) => RequisitionSlip_Entry(heading: MenuName,menuId: menuId,))
           );
         } else {
           BaseUtitiles.showToast("No Data Found");
@@ -291,14 +290,32 @@ class  RequisitionSlipControllerNew extends GetxController{
   //
   // }
 
+  // void vehicleAge(DateTime fromDate, DateTime toDate) {
+  //   int totalDays = toDate.difference(fromDate).inDays + 1;
+  //   totalDays = totalDays < 1 ? 1 : totalDays;
+  //   Totaldays.text = totalDays.toString();
+  //   totalLeaveValue.value = totalDays.toString();
+  // }
+
   void vehicleAge(DateTime fromDate, DateTime toDate) {
     int totalDays = toDate.difference(fromDate).inDays + 1;
+
     totalDays = totalDays < 1 ? 1 : totalDays;
-    Totaldays.text = totalDays.toString();
+
     totalLeaveValue.value = totalDays.toString();
+
+    calculateTotalLeaveDays();
   }
 
+  void calculateTotalLeaveDays() {
+    double totalDays = double.tryParse(totalLeaveValue.value) ?? 1;
 
+    if (isHalfDay.value) {
+      totalDays -= 0.5;
+    }
+
+    Totaldays.text = totalDays.toString();
+  }
 
   // void calculateTimeDifference() {
   //   // Assuming the times are in a 12-hour format with AM/PM

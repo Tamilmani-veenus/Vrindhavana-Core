@@ -8,6 +8,7 @@ import '../../../../controller/logincontroller.dart';
 import '../../../../controller/projectcontroller.dart';
 import '../../../../controller/sitecontroller.dart';
 import '../../../../controller/subcontcontroller.dart';
+import '../../../../utilities/apiconstant.dart';
 import '../../../../utilities/baseutitiles.dart';
 import '../../../../utilities/common_date_fields.dart';
 import '../../../../utilities/requestconstant.dart';
@@ -15,7 +16,8 @@ import 'inward_itemlist.dart';
 
 class Inward_entry extends StatefulWidget {
   final String heading;
-  const Inward_entry({Key? key, required this.heading}) : super(key: key);
+  final int menuId;
+  const Inward_entry({Key? key, required this.heading,required this.menuId}) : super(key: key);
 
   @override
   State<Inward_entry> createState() => _InwardState();
@@ -104,6 +106,7 @@ class _InwardState extends State<Inward_entry> {
           inward_controller.InwardRemarksText.text = element.remarks == null ? "" : element.remarks.toString();
         });
       }
+      // await commanController.getDateCount(widget.menuId);
       if (!mounted) return;
 
       setState(() {});
@@ -402,7 +405,21 @@ class _InwardState extends State<Inward_entry> {
                         title: "Invoice Date",
                         value: inward_controller.InwardInvoiceDateText.text,
                         controller: inward_controller.InwardInvoiceDateText,
-                        selectable: true
+                      initialDate: DateTime.now(),
+                      // firstDate:  AppClient.isNicon
+                      //     ? (loginController.user.value.userType == "S"
+                      //     ? DateTime.now().subtract(const Duration(days: 2))
+                      //     : DateTime(2000))
+                      //     : CommonDatePermissionUtils.getFirstDate(
+                      //   permissions: commanController.datePickerResponse,
+                      //   fieldName: "InvoiceDate",
+                      //   userType: loginController.user.value.userType!,
+                      // ),
+                      firstDate: AppClient.isNicon && loginController.user.value.userType == "S"
+                          ? DateTime.now().subtract(const Duration(days: 2))
+                          : DateTime(2000),
+                      lastDate: DateTime.now(),
+                      selectable: true,
                     ),
                   ),
 
@@ -450,7 +467,21 @@ class _InwardState extends State<Inward_entry> {
                         title: "DC Date",
                         value: inward_controller.InwardDCDateText.text,
                         controller: inward_controller.InwardDCDateText,
-                        selectable: true
+                      initialDate: DateTime.now(),
+                      // firstDate:  AppClient.isNicon
+                      //     ? (loginController.user.value.userType == "S"
+                      //     ? DateTime.now().subtract(const Duration(days: 2))
+                      //     : DateTime(2000))
+                      //     : CommonDatePermissionUtils.getFirstDate(
+                      //   permissions: commanController.datePickerResponse,
+                      //   fieldName: "DcDate",
+                      //   userType: loginController.user.value.userType!,
+                      // ),
+                      firstDate: AppClient.isNicon && loginController.user.value.userType == "S"
+                          ? DateTime.now().subtract(const Duration(days: 2))
+                          : DateTime(2000),
+                      lastDate: DateTime.now(),
+                      selectable: true,
                     ),
                   ),
 
@@ -576,12 +607,12 @@ class _InwardState extends State<Inward_entry> {
                                     vertical: 8, horizontal: 8),
                                 child: ConstIcons.vehicleNo),
                           ),
-                          validator: (value) {
-                            if (value!.isEmpty || value == "--Select--" || value == "--SELECT--") {
-                              return '\u26A0 ${RequestConstant.VALIDATE}';
-                            }
-                            return null;
-                          },
+                          // validator: (value) {
+                          //   if (value!.isEmpty || value == "--Select--" || value == "--SELECT--") {
+                          //     return '\u26A0 ${RequestConstant.VALIDATE}';
+                          //   }
+                          //   return null;
+                          // },
                         ),
                       ),
                     ),
@@ -618,12 +649,12 @@ class _InwardState extends State<Inward_entry> {
                                     vertical: 8, horizontal: 8),
                                 child: ConstIcons.driverName),
                           ),
-                          validator: (value) {
-                            if (value!.isEmpty || value == "--Select--" || value == "--SELECT--") {
-                              return '\u26A0 ${RequestConstant.VALIDATE}';
-                            }
-                            return null;
-                          },
+                          // validator: (value) {
+                          //   if (value!.isEmpty || value == "--Select--" || value == "--SELECT--") {
+                          //     return '\u26A0 ${RequestConstant.VALIDATE}';
+                          //   }
+                          //   return null;
+                          // },
                         ),
                       ),
                     ),

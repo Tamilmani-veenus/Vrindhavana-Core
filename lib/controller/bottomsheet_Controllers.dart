@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:vrindhavanacore/controller/repairWorkOrder_controller.dart';
 import 'package:vrindhavanacore/controller/reports_controller.dart';
 import 'package:vrindhavanacore/controller/requisitionslip_controller_new.dart';
 import '../controller/companycontroller.dart';
@@ -30,6 +31,8 @@ import 'dailywrk_done_dprnew_controller.dart';
 import 'expensencecontroller.dart';
 import 'fromproject_ccontroller.dart';
 import 'fromsite_controller.dart';
+import 'logincontroller.dart';
+import 'machinery_bill_generation_controller.dart';
 import 'man_power_controller.dart';
 import 'material_transreq_controller.dart';
 import 'mrn_request_indent_controller.dart';
@@ -86,7 +89,9 @@ class BottomsheetControllers {
   ManPowerController manPowerController=Get.put(ManPowerController());
   MRN_Request_Controller mrn_request_controller =
   Get.put(MRN_Request_Controller());
-
+  LoginController loginController = Get.put(LoginController());
+  RepairWorkOrderController repairWorkOrderController = Get.put(RepairWorkOrderController());
+  MachineryBillGenController get machineryBillGenController => Get.find<MachineryBillGenController>();
   final searchcontroller = TextEditingController();
   var list;
 
@@ -458,25 +463,38 @@ class BottomsheetControllers {
                             ),
                           ),
                           onTap: () async {
-                            subcontractorController.WorkOrderNo.text =
-                                type == "BILL BOQ"
-                                    ? list[index].workOrderNoBoq.toString()
-                                    : list[index].workOrderNo.toString();
-                            subcontractorController.selectedWorkOrderId.value =
-                                list[index].workOrderId;
-                            searchcontroller.text = "";
-                            if (type == "BILL DIRECT") {
-                              await billGenerationDirectController
-                                  .getWorkOrderList(
-                                      "ItemListDet", type, todate);
-                              await billGenerationDirectController.DirectBill_CalculationList(type: "WorkOrder");
-                            } else if (type == "BILL BOQ") {
-                              await billGenerationBoqController
-                                  .getWorkOrderList("ItemListDet", todate);
-                              await billGenerationBoqController
-                                  .getNmrAdvance();
-                              await billGenerationBoqController.DirectBill_CalculationList(type: "WorkOrder");
+                            if(type == "MachineryBill"){
+                              machineryBillGenController.wrkOrderNoController.text = list[index].workOrderNo.toString();
+                              machineryBillGenController.workOrderId.value = list[index].workOrderId;
+                              await machineryBillGenController.deleteDetTableDatas();
+                              await machineryBillGenController.getMacBillDetList(machineryBillGenController.workOrderId.value);
+                              await machineryBillGenController.getBillAddLessList();
+                            }else {
+                              subcontractorController.WorkOrderNo.text =
+                              type == "BILL BOQ"
+                                  ? list[index].workOrderNoBoq.toString()
+                                  : list[index].workOrderNo.toString();
+                              subcontractorController.selectedWorkOrderId
+                                  .value =
+                                  list[index].workOrderId;
+                              if (type == "BILL DIRECT") {
+                                await billGenerationDirectController
+                                    .getWorkOrderList(
+                                    "ItemListDet", type, todate);
+                                await billGenerationDirectController
+                                    .DirectBill_CalculationList(
+                                    type: "WorkOrder");
+                              } else if (type == "BILL BOQ") {
+                                await billGenerationBoqController
+                                    .getWorkOrderList("ItemListDet", todate);
+                                await billGenerationBoqController
+                                    .getNmrAdvance();
+                                await billGenerationBoqController
+                                    .DirectBill_CalculationList(
+                                    type: "WorkOrder");
+                              }
                             }
+                            searchcontroller.text = "";
                             Navigator.pop(context);
                           },
                         ),
@@ -1430,7 +1448,7 @@ class BottomsheetControllers {
     );
   }
 
-  SupplierName(context, list) {
+  SupplierName(context, list,{String? type}) {
     searchcontroller.text = "";
     showModalBottomSheet(
       context: context,
@@ -1525,10 +1543,17 @@ class BottomsheetControllers {
                           ),
                         ),
                         onTap: () {
+                          if(type != "Repair Consumption"){
                           supplierController.Suppliername.text =
                               list[index].supplierName.toString();
                           supplierController.selectedsuppliertId.value =
                               list[index].supplierId;
+                          }
+                          else{
+                            subcontractorController.supplierName.text = list[index].supplierName.toString();
+                            subcontractorController.selectedSupplierId.value =
+                                list[index].id;
+                          }
                           searchcontroller.text = "";
                           Navigator.pop(context);
                         },
@@ -1544,6 +1569,125 @@ class BottomsheetControllers {
       },
     );
   }
+
+  RepairConumptionNo (context, list,) {
+    searchcontroller.text = "";
+    showModalBottomSheet(
+      context: context,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(25.0)),
+      ),
+      builder: (BuildContext context) {
+        return Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Container(
+                  width: BaseUtitiles.getWidthtofPercentage(context, 50),
+                  margin: EdgeInsets.only(top: 10, left: 15),
+                  child: TextField(
+                    controller: searchcontroller,
+                    decoration: InputDecoration(
+                      filled: true,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: BorderSide.none,
+                      ),
+                      prefixIcon: const Icon(
+                        Icons.search,
+                        color: Colors.black,
+                      ),
+                      hintText: "search..",
+                      hintStyle: TextStyle(color: Colors.black),
+                      isDense: true,
+                      fillColor: Setmybackground,
+                    ),
+                    onEditingComplete: () {
+                      FocusScope.of(context).unfocus();
+                    },
+                    textInputAction: TextInputAction.search,
+                    onChanged: (value) {
+                      list = BaseUtitiles.consumptionNoPopupAlert(
+                        value,
+                        repairWorkOrderController.consumptionNoList.value,
+                      );
+                    },
+                  ),
+                ),
+                SizedBox(width: 20),
+                Container(
+                  width: BaseUtitiles.getWidthtofPercentage(context, 25),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                        width: 2, color: Theme.of(context).primaryColor),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Padding(
+                    padding: EdgeInsets.all(3),
+                    child: Text(
+                      "Consumption No",
+                      style: TextStyle(
+                          color: Theme.of(context).primaryColor,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ),
+                InkWell(
+                    onTap: () {
+                      Navigator.pop(context);
+                      searchcontroller.text = "";
+                    },
+                    child: Container(
+                        margin: EdgeInsets.only(right: 10),
+                        child: Icon(Icons.expand_circle_down,
+                            color: Theme.of(context).primaryColor))),
+              ],
+            ),
+            Divider(),
+            Expanded(
+              child: ListView.builder(
+                padding: EdgeInsets.zero,
+                physics: BouncingScrollPhysics(),
+                itemCount: list.length,
+                itemBuilder: (BuildContext context, int index) {
+                  return Column(
+                    children: [
+                      InkWell(
+                        child: Container(
+                          margin: EdgeInsets.only(left: 10),
+                          alignment: Alignment.center,
+                          child: Text(
+                            list[index]["consumptionNo"].toString(),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                fontSize: RequestConstant.Lable_Font_SIZE,
+                                fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                        onTap: () {
+                          repairWorkOrderController.ConsumptionNoController.text =
+                              list[index]["consumptionNo"].toString().trim();
+
+                          repairWorkOrderController.selectedConsumNoId.value =
+                          list[index]["id"];
+                          searchcontroller.text = "";
+                          Navigator.pop(context);
+                        },
+                      ),
+                      Divider(),
+                    ],
+                  );
+                },
+              ),
+            )
+          ],
+        );
+      },
+    );
+  }
+
 
   LabourName(context, list) {
     searchcontroller.text = "";
@@ -2531,7 +2675,7 @@ class BottomsheetControllers {
                                     fontWeight: FontWeight.bold),
                               ),
                             ),
-                            onTap: () {
+                            onTap: () async{
                               staffController.selectedstaffId.value =
                                   list[index].id;
                               staffController.Staffname.text =
@@ -2539,6 +2683,12 @@ class BottomsheetControllers {
                                   ? list[index].employeeName.toString()
                                   : list[index].staffName.toString();
                               searchcontroller.text = "";
+                              if(type == "Staff l&p slip") {
+                                await requisitionSlipController
+                                    .getStaffLandPLeaveTaken(
+                                    staffController.selectedstaffId.value,
+                                    requisitionSlipController.Reqdate.text);
+                              }
                               Navigator.pop(context);
                             },
                           ),
@@ -3681,7 +3831,7 @@ class BottomsheetControllers {
     );
   }
 
-  supplierNameReport(context, list) {
+  supplierNameReport(context, list, {type}) {
     searchcontroller.text = "";
     showModalBottomSheet(
       context: context,

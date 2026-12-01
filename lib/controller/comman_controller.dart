@@ -1,18 +1,16 @@
-import 'package:get_storage/get_storage.dart';
-
 import '../controller/logincontroller.dart';
 import '../controller/menu_controller.dart';
+import '../models/datepicker_model.dart';
 import '../provider/common_provider.dart';
 import 'package:get/get.dart';
-
 import '../utilities/baseutitiles.dart';
-
 
 class CommanController extends GetxController {
 
   RxInt deleteMode=0.obs;
   RxInt editMode=0.obs;
   RxInt addMode=0.obs;
+  final RxList<DatePermission> datePickerResponse = <DatePermission>[].obs;
 
   LoginController loginController = Get.put(LoginController());
   Menu_Controller menuController = Get.put(Menu_Controller());
@@ -37,6 +35,25 @@ class CommanController extends GetxController {
         BaseUtitiles.showToast('Something went wrong..');
       }
     });
+  }
+
+
+  Future getDateCount(menuId) async {
+    datePickerResponse.value = [];
+    final response = await CommonProvider.getDateCount(menuId);
+
+    if (response != null ) {
+      if(response.success == true) {
+        datePickerResponse.assignAll(response.response ?? []);
+      }
+      else{
+        BaseUtitiles.showToast(response.message ?? 'Something went wrong..');
+      }
+    }
+    else {
+      BaseUtitiles.showToast('Something went wrong..');
+      print("Date Picker API Failed: ${response?.message}");
+    }
   }
 }
 

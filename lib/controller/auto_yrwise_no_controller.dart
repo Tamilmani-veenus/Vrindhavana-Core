@@ -26,9 +26,15 @@ class AutoYearWiseNoController extends GetxController {
   RxString BOQRevised_autoYrsWise = "".obs;
   RxString RequisitionSlip_autoYrsWise = "".obs;
   RxString MRNIndentPreIndent_autoYrsWise = "".obs;
+  RxString MachineryIndent_autoYrsWise = "".obs;
   RxString ManPower_autoYrsWise = "".obs;
   RxString WorkOrdDirect_autoYrWise = "".obs;
   RxString WorkOrdBoq_autoYrWise = "".obs;
+  RxString MaterialRet_autoYrWise = "".obs;
+  RxString RepairConsum_autoYrWise = "".obs;
+  RxString RepairWorkOrder_autoYrWise = "".obs;
+  RxString MachineryDPR_autoYrWise = "".obs;
+  RxString MachineryBill_autoYrWise = "".obs;
 
 
   Future AutoYearWiseNo(Url) async {
@@ -42,6 +48,10 @@ class AutoYearWiseNoController extends GetxController {
         else if (Url == "MRN PRE INDENT") {
           MRNIndentPreIndent_autoYrsWise.value = value["entryAutoNo"];
           return MRNIndentPreIndent_autoYrsWise.value;
+        }
+        else if (Url == "MACHINERY INDENT") {
+          MachineryIndent_autoYrsWise.value = value["entryAutoNo"];
+          return MachineryIndent_autoYrsWise.value;
         }
         else if (Url == "CONSUMPTION") {
             Conum_autoYrsWise.value = value["entryAutoNo"];
@@ -130,6 +140,26 @@ class AutoYearWiseNoController extends GetxController {
         else if (Url == "WORK ORDER BOQ") {
           WorkOrdBoq_autoYrWise.value = value["entryAutoNo"];
           return WorkOrdBoq_autoYrWise.value;
+        }
+         else if (Url == "MATERIAL RETURN") {
+          MaterialRet_autoYrWise.value = value["entryAutoNo"];
+          return MaterialRet_autoYrWise.value;
+         }
+        else if (Url == "REPAIR CONSUMPTION") {
+          RepairConsum_autoYrWise.value = value["entryAutoNo"];
+          return RepairConsum_autoYrWise.value;
+        }
+        else if (Url == "REPAIR WORK ORDER") {
+          RepairWorkOrder_autoYrWise.value = value["entryAutoNo"];
+          return RepairWorkOrder_autoYrWise.value;
+        }
+        else if (Url == "MACHINERY DPR") {
+          MachineryDPR_autoYrWise.value = value["entryAutoNo"];
+          return MachineryDPR_autoYrWise.value;
+        }
+        else if (Url == "MACHINERY BILL") {
+          MachineryBill_autoYrWise.value = value["entryAutoNo"];
+          return MachineryBill_autoYrWise.value;
         }
       }
         else {

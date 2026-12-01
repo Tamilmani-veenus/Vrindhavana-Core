@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -8,6 +6,7 @@ import '../../../../commonpopup/worktype_alert.dart';
 import '../../../../constants/ui_constant/icons_const.dart';
 import '../../../../controller/auto_yrwise_no_controller.dart';
 import '../../../../controller/bottomsheet_Controllers.dart';
+import '../../../../controller/comman_controller.dart';
 import '../../../../controller/logincontroller.dart';
 import '../../../../controller/reports_controller.dart';
 import '../../../../controller/requisitionslip_controller_new.dart';
@@ -18,7 +17,8 @@ import '../../../../utilities/requestconstant.dart';
 
 class RequisitionSlip_Entry extends StatefulWidget {
   final String heading;
-  const RequisitionSlip_Entry({super.key,required this.heading});
+  final int menuId;
+  const RequisitionSlip_Entry({super.key,required this.heading,required this.menuId});
 
   @override
   State<RequisitionSlip_Entry> createState() => _RequisitionSlip_EntryState();
@@ -32,13 +32,16 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
   LoginController loginController = Get.put(LoginController());
   AutoYearWiseNoController autoYearWiseNoController=Get.put(AutoYearWiseNoController());
   ReportsController reportsController = Get.put(ReportsController());
+  CommanController commonController = Get.put(CommanController());
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
 
   @override
   void initState() {
     super.initState();
     Future.delayed(Duration.zero, () async {
       await requisitionSlipController.getStaffReqTypeList();
+
       if(requisitionSlipController.saveButton.value==RequestConstant.SUBMIT){
         requisitionSlipController.reqId=0;
         requisitionSlipController.Reqdate.text = BaseUtitiles.initiateCurrentDateFormat();
@@ -72,6 +75,11 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
         requisitionSlipController.ReqAutoyearwise.text = autoYearWiseNoController.RequisitionSlip_autoYrsWise.value;
         requisitionSlipController.type.value = "L";
         requisitionSlipController.isHalfDay.value=false;
+        requisitionSlipController.halfDayType.value="FN";
+        if(loginController.user.value.userType == "A"){
+        }else{
+          await requisitionSlipController.getStaffLandPLeaveTaken(int.tryParse(loginController.EmpId()),requisitionSlipController.Reqdate.text);
+        }
       }
 
       else if(requisitionSlipController.saveButton.value==RequestConstant.RESUBMIT){
@@ -96,14 +104,19 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
               : (element.totalLeaveDays ?? 0.0).toString();
           requisitionSlipController.Fromtime.text = element.permissionFromTime;
           requisitionSlipController.Totime.text = element.permissionToTime;
+          requisitionSlipController.RequiredHrs.text = element.permissionTimeHrs.toString();
+          requisitionSlipController.RequiredMins.text = element.permissionTimeMins.toString();
           requisitionSlipController.TotalHrs.text=element.totalPermissionHours.toStringAsFixed(2);
           requisitionSlipController.yearofLeavedays.value="0";
           requisitionSlipController.leaveTypeText.text=element.leaveTypeDesc;
           requisitionSlipController.leaveTypeValue.value=element.leaveType;
           requisitionSlipController.isHalfDay.value=element.isHalfDay;
+          requisitionSlipController.halfDayType.value=element.halfDaySession ?? "";
         }
+        await requisitionSlipController.getStaffLandPLeaveTaken(staffController.selectedstaffId.value,requisitionSlipController.Reqdate.text);
       }
 
+      // await commonController.getDateCount(widget.menuId);
       if (!mounted) return;
 
       setState(() {});
@@ -244,7 +257,7 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
 
                               } else if(loginController.user.value.userType == "A"){
                                 await staffController.get_staffDropdowntList(context, "");
-                                await bottomsheetControllers.StaffName(context, staffController.getStaffDropdownvalue.value);
+                                await bottomsheetControllers.StaffName(context, staffController.getStaffDropdownvalue.value,type: "Staff l&p slip");
                                 }
                                 FocusScope.of(context).unfocus();
                             },
@@ -359,7 +372,8 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
                                           requisitionSlipController.leaveTypeText.text="--SELECT--";
                                           requisitionSlipController.leaveTypeValue.value="-";
                                           requisitionSlipController.isHalfDay.value=false;
-                                          },
+                                          requisitionSlipController.halfDayType.value="FN";
+                                        },
                                       ),
                                     ),
                                   ),
@@ -486,7 +500,11 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
                               initialDate: DateTime.tryParse(
                                   requisitionSlipController.Fromdate.text) ??
                                   DateTime.now(),
-
+                              // firstDate: CommonDatePermissionUtils.getFirstDate(
+                              //   permissions: commonController.datePickerResponse,
+                              //   fieldName: "LeaveFromDate",
+                              //   userType: loginController.user.value.userType!,
+                              // ),
                               firstDate: loginController.user.value.userType == "A"
                                   ? DateTime(2000)
                                   : DateTime.now().subtract(const Duration(days: 4)),
@@ -503,10 +521,6 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
                                     requisitionSlipController.Todate.text,
                                   ),
                                 );
-
-                                setState(() {
-                                  requisitionSlipController.isHalfDay.value = false;
-                                });
                               },
                             ),
 
@@ -533,9 +547,6 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
                                   ),
                                   date,
                                 );
-                                setState(() {
-                                  requisitionSlipController.isHalfDay.value = false;
-                                });
                               },
                             ),
                           ),
@@ -575,7 +586,9 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
                                       ),
                                         onTap: (){
                                           setState(() {
-                                            requisitionSlipController.Totaldays.text == "0" ? requisitionSlipController.Totaldays.text = "" : requisitionSlipController.Totaldays.text;
+                                            requisitionSlipController.Totaldays.text == "0" ?
+                                            requisitionSlipController.Totaldays.text = "" :
+                                            requisitionSlipController.Totaldays.text;
                                           });
                                         },
                                         validator: (value) {
@@ -589,40 +602,93 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
                                 ),
                                 ),
                               ),
-            Expanded(flex: 1,
-              child: Row(
-                children: [
-                  Obx((){
-                    return Checkbox(
-                      value: requisitionSlipController.isHalfDay.value,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                      side: BorderSide(
-                        width: 1,
-                        color: requisitionSlipController.totalLeaveValue.value!="1" && requisitionSlipController.totalLeaveValue.value!="0.5"?Colors.grey:Theme.of(context).primaryColor,
-                      ),
-                      activeColor: requisitionSlipController.totalLeaveValue.value!="1" && requisitionSlipController.totalLeaveValue.value!="0.5"?Colors.grey:Theme.of(context).primaryColor,
-                      checkColor: Colors.white,
-                      onChanged: (bool? value) {
-                        setState(() {
-                          if(requisitionSlipController.totalLeaveValue.value=="1" ||requisitionSlipController.totalLeaveValue.value=="0.5") {
-                            requisitionSlipController.isHalfDay.value = value ?? false;
-                            if (requisitionSlipController.isHalfDay.value == true) {
-                              requisitionSlipController.Totaldays.text = "0.5";
-                            }
-                            else {
-                              requisitionSlipController.Totaldays.text = "1";
-                            }
-                          }
-                        });
-                      },
-                    );},
-                  ),
-                  Text("Half Day", style:  TextStyle(fontWeight: FontWeight.bold,color: requisitionSlipController.totalLeaveValue.value!="1" && requisitionSlipController.totalLeaveValue.value!="0.5"?Colors.grey:Colors.black),),
-                ],
-              ),
-            ),
+                              Expanded(
+                                flex: 2,
+                                child: Row(
+                                  children: [
+                                    Obx(() {
+                                      return Checkbox(
+                                        value: requisitionSlipController.isHalfDay.value,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(2),
+                                        ),
+                                        side: BorderSide(
+                                          width: 1,
+                                          color: Theme.of(context).primaryColor,
+                                        ),
+                                        activeColor: Theme.of(context).primaryColor,
+                                        checkColor: Colors.white,
+                                        onChanged: (bool? value) {
+                                          requisitionSlipController.isHalfDay.value = value ?? false;
+
+                                          // Reset selection to FN when Half Day is enabled
+                                          if (value == true) {
+                                            requisitionSlipController.halfDayType.value = "FN";
+                                          }
+
+                                          requisitionSlipController.calculateTotalLeaveDays();
+                                        },
+                                      );
+                                    }),
+
+                                    const Text(
+                                      "Half Day",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.black,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+
+                                    const SizedBox(width: 10),
+
+                                    Obx(() {
+                                      if (!requisitionSlipController.isHalfDay.value) {
+                                        return const SizedBox.shrink();
+                                      }
+
+                                      return Container(
+                                        height: 27,
+                                        decoration: BoxDecoration(
+                                          border: Border.all(color: Colors.grey.shade300),
+                                          borderRadius: BorderRadius.circular(6),
+                                        ),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: ["FN", "AN"].map((type) {
+                                            final selected =
+                                                requisitionSlipController.halfDayType.value == type;
+
+                                            return GestureDetector(
+                                              onTap: () {
+                                                requisitionSlipController.halfDayType.value = type;
+                                              },
+                                              child: Container(
+                                                padding: const EdgeInsets.symmetric(horizontal: 9),
+                                                alignment: Alignment.center,
+                                                decoration: BoxDecoration(
+                                                  color: selected
+                                                      ? Theme.of(context).primaryColor
+                                                      : Colors.white,
+                                                  borderRadius: BorderRadius.circular(4),
+                                                ),
+                                                child: Text(
+                                                  type,
+                                                  style: TextStyle(
+                                                    fontSize: 10,
+                                                    fontWeight: FontWeight.bold,
+                                                    color: selected ? Colors.white : Colors.black,
+                                                  ),
+                                                ),
+                                              ),
+                                            );
+                                          }).toList(),
+                                        ),
+                                      );
+                                    }),
+                                  ],
+                                ),
+                              ),
                             ],
                           ),
                           Padding(
@@ -637,7 +703,7 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
                                       Expanded(
                                           child:
                                           Obx(() =>
-                                              Text(requisitionSlipController.yearofLeavedays.value.toString(),style:  TextStyle(fontWeight: FontWeight.bold, color: Theme.of(context).primaryColor),),
+                                              Text(requisitionSlipController.leaveTaken.value.toString(),style: TextStyle(fontWeight: FontWeight.bold, color: Theme.of(context).primaryColor),),
                                           )
                                       )
                                     ],
@@ -753,7 +819,11 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
                               initialDate: DateTime.tryParse(
                                   requisitionSlipController.Fromdate.text) ??
                                   DateTime.now(),
-
+                              // firstDate: CommonDatePermissionUtils.getFirstDate(
+                              //   permissions: commonController.datePickerResponse,
+                              //   fieldName: "compensateFromDate",
+                              //   userType: loginController.user.value.userType!,
+                              // ),
                               firstDate: loginController.user.value.userType == "A"
                                   ? DateTime(2000)
                                   : DateTime.now().subtract(const Duration(days: 4)),
@@ -770,10 +840,6 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
                                     requisitionSlipController.Todate.text,
                                   ),
                                 );
-
-                                setState(() {
-                                  requisitionSlipController.isHalfDay.value = false;
-                                });
                               },
                             ),
 
@@ -800,9 +866,6 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
                                   ),
                                   date,
                                 );
-                                setState(() {
-                                  requisitionSlipController.isHalfDay.value = false;
-                                });
                               },
                             ),
                           ),
@@ -854,10 +917,11 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
                                   ),
                                 ),
                               ),
-                              Expanded(flex: 1,
+                              Expanded(
+                                flex: 2,
                                 child: Row(
                                   children: [
-                                    Obx((){
+                                    Obx(() {
                                       return Checkbox(
                                         value: requisitionSlipController.isHalfDay.value,
                                         shape: RoundedRectangleBorder(
@@ -865,26 +929,78 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
                                         ),
                                         side: BorderSide(
                                           width: 1,
-                                          color: requisitionSlipController.Totaldays.text!="1" && requisitionSlipController.Totaldays.text!="0.5"?Colors.grey:Theme.of(context).primaryColor,
+                                          color: Theme.of(context).primaryColor,
                                         ),
-                                        activeColor: requisitionSlipController.Totaldays.text!="1" && requisitionSlipController.Totaldays.text!="0.5"?Colors.grey:Theme.of(context).primaryColor,
+                                        activeColor: Theme.of(context).primaryColor,
                                         checkColor: Colors.white,
                                         onChanged: (bool? value) {
-                                          setState(() {
-                                            if(requisitionSlipController.Totaldays.text=="1" ||requisitionSlipController.Totaldays.text=="0.5") {
-                                              requisitionSlipController.isHalfDay.value = value ?? false;
-                                              if (requisitionSlipController.isHalfDay.value == true) {
-                                                requisitionSlipController.Totaldays.text = "0.5";
-                                              }
-                                              else {
-                                                requisitionSlipController.Totaldays.text = "1";
-                                              }
-                                            }
-                                          });
+                                          requisitionSlipController.isHalfDay.value = value ?? false;
+
+                                          // Reset selection to FN when Half Day is enabled
+                                          if (value == true) {
+                                            requisitionSlipController.halfDayType.value = "FN";
+                                          }
+
+                                          requisitionSlipController.calculateTotalLeaveDays();
                                         },
-                                      );},
+                                      );
+                                    }),
+
+                                    const Text(
+                                      "Half Day",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.black,
+                                        fontSize: 12,
+                                      ),
                                     ),
-                                    Text("Half Day", style:  TextStyle(fontWeight: FontWeight.bold,color: requisitionSlipController.Totaldays.text!="1" && requisitionSlipController.Totaldays.text!="0.5"?Colors.grey:Colors.black),),
+
+                                    const SizedBox(width: 10),
+
+                                    Obx(() {
+                                      if (!requisitionSlipController.isHalfDay.value) {
+                                        return const SizedBox.shrink();
+                                      }
+
+                                      return Container(
+                                        height: 27,
+                                        decoration: BoxDecoration(
+                                          border: Border.all(color: Colors.grey.shade300),
+                                          borderRadius: BorderRadius.circular(6),
+                                        ),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: ["FN", "AN"].map((type) {
+                                            final selected =
+                                                requisitionSlipController.halfDayType.value == type;
+
+                                            return GestureDetector(
+                                              onTap: () {
+                                                requisitionSlipController.halfDayType.value = type;
+                                              },
+                                              child: Container(
+                                                padding: const EdgeInsets.symmetric(horizontal: 9),
+                                                alignment: Alignment.center,
+                                                decoration: BoxDecoration(
+                                                  color: selected
+                                                      ? Theme.of(context).primaryColor
+                                                      : Colors.white,
+                                                  borderRadius: BorderRadius.circular(4),
+                                                ),
+                                                child: Text(
+                                                  type,
+                                                  style: TextStyle(
+                                                    fontSize: 10,
+                                                    fontWeight: FontWeight.bold,
+                                                    color: selected ? Colors.white : Colors.black,
+                                                  ),
+                                                ),
+                                              ),
+                                            );
+                                          }).toList(),
+                                        ),
+                                      );
+                                    }),
                                   ],
                                 ),
                               ),
@@ -948,6 +1064,11 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
                               initialDate: DateTime.tryParse(
                                   requisitionSlipController.Date.text) ??
                                   DateTime.now(),
+                              // firstDate: CommonDatePermissionUtils.getFirstDate(
+                              //   permissions: commonController.datePickerResponse,
+                              //   fieldName: "onDutyDate",
+                              //   userType: loginController.user.value.userType!,
+                              // ),
                               firstDate: loginController.user.value.userType == "A"
                                   ? DateTime(2000)
                                   : DateTime.now().subtract(const Duration(days: 4)),
@@ -1239,6 +1360,11 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
                               initialDate: DateTime.tryParse(
                                   requisitionSlipController.Date.text) ??
                                   DateTime.now(),
+                              // firstDate: CommonDatePermissionUtils.getFirstDate(
+                              //   permissions: commonController.datePickerResponse,
+                              //   fieldName: "permissionDate",
+                              //   userType: loginController.user.value.userType!,
+                              // ),
                               firstDate: loginController.user.value.userType == "A"
                                   ? DateTime(2000)
                                   : DateTime.now().subtract(const Duration(days: 4)),
@@ -1477,7 +1603,26 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
                               ),
                             ),
                           ),
-
+                          Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Container(
+                                margin:  EdgeInsets.only(left: 14, right: 14),
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                        flex: 4,
+                                        child: Text("Previous Permission Taken (This Year)", style:  TextStyle(fontWeight: FontWeight.bold),)),
+                                    Expanded(
+                                        child:
+                                        Obx(() =>
+                                            Text(requisitionSlipController.permissionHoursTaken.value.toString(),
+                                              style: TextStyle(fontWeight: FontWeight.bold, color: Theme.of(context).primaryColor),),
+                                        )
+                                    )
+                                  ],
+                                )
+                            ),
+                          ),
                         ],
                       ),
                     )),
@@ -1632,6 +1777,7 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
                           requisitionSlipController.Reason.text="";
                           requisitionSlipController.LeaveReason.text="";
                           requisitionSlipController.isHalfDay.value=false;
+                          requisitionSlipController.halfDayType.value="FN";
                           Navigator.pop(context);
                         },
                         child: Text("Reset",

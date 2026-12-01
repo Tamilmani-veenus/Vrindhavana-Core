@@ -4,31 +4,69 @@
 
 import 'dart:convert';
 
-MrnReqTrackerListModel mrnReqTrackerListModelFromJson(String str) => MrnReqTrackerListModel.fromJson(json.decode(str));
-
+MrnReqTrackerListModel mrnReqTrackerListModelFromJson(
+    String str, {
+      String rptType = "",
+    }) =>
+    MrnReqTrackerListModel.fromJson(
+      json.decode(str),
+      rptType: rptType,
+    );
 String mrnReqTrackerListModelToJson(MrnReqTrackerListModel data) => json.encode(data.toJson());
 
 class MrnReqTrackerListModel {
   bool? success;
   String? message;
   List<ReqTrackResult>? result;
+  List<ProjectModel>? abstractResult;
 
   MrnReqTrackerListModel({
     this.success,
     this.message,
     this.result,
+    this.abstractResult,
   });
 
-  factory MrnReqTrackerListModel.fromJson(Map<String, dynamic> json) => MrnReqTrackerListModel(
-    success: json["success"],
-    message: json["message"],
-    result: json["result"]==null?[]:List<ReqTrackResult>.from(json["result"].map((x) => ReqTrackResult.fromJson(x))),
-  );
+  factory MrnReqTrackerListModel.fromJson(
+      Map<String, dynamic> json, {
+        String rptType = "",
+      }) {
+    if (rptType.toUpperCase() == "A") {
+      // ABSTRACT API
+      return MrnReqTrackerListModel(
+        success: json["success"],
+        message: json["message"],
+        result: [],
+        abstractResult: json["result"] == null
+            ? []
+            : List<ProjectModel>.from(
+          json["result"].map((x) => ProjectModel.fromJson(x)),
+        ),
+      );
+    } else {
+      // DETAIL API
+      return MrnReqTrackerListModel(
+        success: json["success"],
+        message: json["message"],
+        abstractResult: [],
+        result: json["result"] == null
+            ? []
+            : List<ReqTrackResult>.from(
+          json["result"].map((x) => ReqTrackResult.fromJson(x)),
+        ),
+      );
+    }
+  }
 
   Map<String, dynamic> toJson() => {
     "success": success,
     "message": message,
-    "result": result==null?[]:List<dynamic>.from(result!.map((x) => x.toJson())),
+    "result": result == null
+        ? []
+        : List<dynamic>.from(result!.map((x) => x.toJson())),
+    "abstractResult": abstractResult == null
+        ? []
+        : List<dynamic>.from(abstractResult!.map((x) => x.toJson())),
   };
 }
 
@@ -175,7 +213,7 @@ class ReqTrackResult {
     material: json["material"],
     unit: json["unit"],
     reqQty: json["reqQty"],
-    mrnDate: json["mrnDate"],
+    mrnDate: json["mrnDate"] ?? json["mrnCreatedDate"],
     mrnTime: json["mrnTime"],
     mrnPreparedBy: json["mrnPreparedBy"],
     mrnApproveType: json["mrnApproveType"],
@@ -302,4 +340,268 @@ class ReqTrackResult {
     "poVerifyStatus": poVerifyStatus,
     "poApproveStatus": poApproveStatus,
   };
+}
+
+class ProjectModel {
+  String? projectName;
+  List<SiteModel>? siteName;
+
+  ProjectModel({
+    this.projectName,
+    this.siteName,
+  });
+
+  factory ProjectModel.fromJson(Map<String, dynamic> json) {
+    return ProjectModel(
+      projectName: json['projectName'],
+      siteName: (json['siteName'] as List?)
+          ?.map((e) => SiteModel.fromJson(e))
+          .toList(),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'projectName': projectName,
+      'siteName': siteName?.map((e) => e.toJson()).toList(),
+    };
+  }
+}
+
+class SiteModel {
+  String? siteName;
+  List<TransferModel>? transfers;
+
+  SiteModel({
+    this.siteName,
+    this.transfers,
+  });
+
+  factory SiteModel.fromJson(Map<String, dynamic> json) {
+    return SiteModel(
+      siteName: json['siteName'],
+      transfers: (json['transfers'] as List?)
+          ?.map((e) => TransferModel.fromJson(e))
+          .toList(),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'siteName': siteName,
+      'transfers': transfers?.map((e) => e.toJson()).toList(),
+    };
+  }
+}
+
+class TransferModel {
+  String? reqordno;
+
+  // MRN
+  String? mrnCreatedDate;
+  String? mrnCreatedTime;
+  String? mrnPreparedby;
+  String? mrnVerifydate;
+  String? mrnVerifyTime;
+  String? mrnVerifiedBy;
+  String? mrnVerifyStatus;
+  String? mrnPreApproveStatus;
+  String? mrnApproveStatus;
+  String? mrnPreApproveDate;
+  String? mrnPreApproveTime;
+  String? mrnPreApprovedby;
+  String? mrnApprovedDate;
+  String? mrnApprovedTime;
+  String? mrnApprovedBy;
+  String? mrnApproveType;
+
+  // Quote
+  String? quoteNo;
+  String? quoteCreatedName;
+  String? quoteCreatedDate;
+  String? quoteCreatedTime;
+  String? quoteVerifyByName;
+  String? quoteVerifyDate;
+  String? quoteVerifyTime;
+  String? quoteVerifyStatus;
+  String? quoteApproveName;
+  String? quoteApprovedDt;
+  String? quoteApprovedTime;
+  String? quoteApproveStatus;
+
+  // PO
+  String? purchaseOrdNo;
+  String? poCreatedDate;
+  String? poTime;
+  String? poPreparedby;
+  String? poVerifyById;
+  String? poVerifyDate;
+  String? poVerifyTime;
+  String? poVerifyStatus;
+  String? poApprovedDate;
+  String? poApprovedTime;
+  String? poApprovedBy;
+  String? poApproveStatus;
+
+  // Inward / GRN
+  String? grnCreatedDate;
+  String? grnCreatedTime;
+  String? inwardno; // not in your sample, see note below
+  String? inwardDate; // not in your sample, see note below
+  String? inwPreparedby; // not in your sample, see note below
+  String? invoiceno; // not in your sample, see note below
+
+  TransferModel({
+    this.reqordno,
+    this.mrnCreatedDate,
+    this.mrnCreatedTime,
+    this.mrnPreparedby,
+    this.mrnVerifydate,
+    this.mrnVerifyTime,
+    this.mrnVerifiedBy,
+    this.mrnVerifyStatus,
+    this.mrnPreApproveStatus,
+    this.mrnApproveStatus,
+    this.mrnPreApproveDate,
+    this.mrnPreApproveTime,
+    this.mrnPreApprovedby,
+    this.mrnApprovedDate,
+    this.mrnApprovedTime,
+    this.mrnApprovedBy,
+    this.mrnApproveType,
+    this.quoteNo,
+    this.quoteCreatedName,
+    this.quoteCreatedDate,
+    this.quoteCreatedTime,
+    this.quoteVerifyByName,
+    this.quoteVerifyDate,
+    this.quoteVerifyTime,
+    this.quoteVerifyStatus,
+    this.quoteApproveName,
+    this.quoteApprovedDt,
+    this.quoteApprovedTime,
+    this.quoteApproveStatus,
+    this.purchaseOrdNo,
+    this.poCreatedDate,
+    this.poTime,
+    this.poPreparedby,
+    this.poVerifyById,
+    this.poVerifyDate,
+    this.poVerifyTime,
+    this.poVerifyStatus,
+    this.poApprovedDate,
+    this.poApprovedTime,
+    this.poApprovedBy,
+    this.poApproveStatus,
+    this.grnCreatedDate,
+    this.grnCreatedTime,
+    this.inwardno,
+    this.inwardDate,
+    this.inwPreparedby,
+    this.invoiceno,
+  });
+
+  factory TransferModel.fromJson(Map<String, dynamic> json) {
+    return TransferModel(
+      reqordno: json['reqordno'],
+      mrnCreatedDate: json['mrnCreatedDate'],
+      mrnCreatedTime: json['mrnCreatedTime'],
+      mrnPreparedby: json['mrnPreparedby'],
+      mrnVerifydate: json['mrnVerifydate'],
+      mrnVerifyTime: json['mrnVerifyTime'],
+      mrnVerifiedBy: json['mrnVerifiedBy'],
+      mrnVerifyStatus: json['mrnVerifyStatus'],
+      mrnPreApproveStatus: json['mrnPreApproveStatus'],
+      mrnApproveStatus: json['mrnApproveStatus'],
+      mrnPreApproveDate: json['mrnPreApproveDate'],
+      mrnPreApproveTime: json['mrnPreApproveTime'],
+      mrnPreApprovedby: json['mrnPreApprovedby'],
+      mrnApprovedDate: json['mrnApprovedDate'],
+      mrnApprovedTime: json['mrnApprovedTime'],
+      mrnApprovedBy: json['mrnApprovedBy'],
+      mrnApproveType: json['mrnApproveType'],
+      quoteNo: json['quoteNo'],
+      quoteCreatedName: json['quoteCreatedName'],
+      quoteCreatedDate: json['quoteCreatedDate'],
+      quoteCreatedTime: json['quoteCreatedTime'],
+      quoteVerifyByName: json['quoteVerifyByName'],
+      quoteVerifyDate: json['quoteVerifyDate'],
+      quoteVerifyTime: json['quoteVerifyTime'],
+      quoteVerifyStatus: json['quoteVerifyStatus'],
+      quoteApproveName: json['quoteApproveName'],
+      quoteApprovedDt: json['quoteApprovedDt'],
+      quoteApprovedTime: json['quoteApprovedTime'],
+      quoteApproveStatus: json['quoteApproveStatus'],
+      purchaseOrdNo: json['purchaseOrdNo'],
+      poCreatedDate: json['poCreatedDate'],
+      poTime: json['poTime'],
+      poPreparedby: json['poPreparedby'],
+      poVerifyById: json['poVerifyById'],
+      poVerifyDate: json['poVerifyDate'],
+      poVerifyTime: json['poVerifyTime'],
+      poVerifyStatus: json['poVerifyStatus'],
+      poApprovedDate: json['poApprovedDate'],
+      poApprovedTime: json['poApprovedTime'],
+      poApprovedBy: json['poApprovedBy'],
+      poApproveStatus: json['poApproveStatus'],
+      grnCreatedDate: json['grnCreatedDate'],
+      grnCreatedTime: json['grnCreatedTime'],
+      inwardno: json['inwardno'],
+      inwardDate: json['inwardDate'],
+      inwPreparedby: json['inwPreparedby'],
+      invoiceno: json['invoiceno'],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'reqordno': reqordno,
+      'mrnCreatedDate': mrnCreatedDate,
+      'mrnCreatedTime': mrnCreatedTime,
+      'mrnPreparedby': mrnPreparedby,
+      'mrnVerifydate': mrnVerifydate,
+      'mrnVerifyTime': mrnVerifyTime,
+      'mrnVerifiedBy': mrnVerifiedBy,
+      'mrnVerifyStatus': mrnVerifyStatus,
+      'mrnPreApproveStatus': mrnPreApproveStatus,
+      'mrnApproveStatus': mrnApproveStatus,
+      'mrnPreApproveDate': mrnPreApproveDate,
+      'mrnPreApproveTime': mrnPreApproveTime,
+      'mrnPreApprovedby': mrnPreApprovedby,
+      'mrnApprovedDate': mrnApprovedDate,
+      'mrnApprovedTime': mrnApprovedTime,
+      'mrnApprovedBy': mrnApprovedBy,
+      'mrnApproveType': mrnApproveType,
+      'quoteNo': quoteNo,
+      'quoteCreatedName': quoteCreatedName,
+      'quoteCreatedDate': quoteCreatedDate,
+      'quoteCreatedTime': quoteCreatedTime,
+      'quoteVerifyByName': quoteVerifyByName,
+      'quoteVerifyDate': quoteVerifyDate,
+      'quoteVerifyTime': quoteVerifyTime,
+      'quoteVerifyStatus': quoteVerifyStatus,
+      'quoteApproveName': quoteApproveName,
+      'quoteApprovedDt': quoteApprovedDt,
+      'quoteApprovedTime': quoteApprovedTime,
+      'quoteApproveStatus': quoteApproveStatus,
+      'purchaseOrdNo': purchaseOrdNo,
+      'poCreatedDate': poCreatedDate,
+      'poTime': poTime,
+      'poPreparedby': poPreparedby,
+      'poVerifyById': poVerifyById,
+      'poVerifyDate': poVerifyDate,
+      'poVerifyTime': poVerifyTime,
+      'poVerifyStatus': poVerifyStatus,
+      'poApprovedDate': poApprovedDate,
+      'poApprovedTime': poApprovedTime,
+      'poApprovedBy': poApprovedBy,
+      'poApproveStatus': poApproveStatus,
+      'grnCreatedDate': grnCreatedDate,
+      'grnCreatedTime': grnCreatedTime,
+      'inwardno': inwardno,
+      'inwardDate': inwardDate,
+      'inwPreparedby': inwPreparedby,
+      'invoiceno': invoiceno,
+    };
+  }
 }

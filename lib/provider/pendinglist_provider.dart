@@ -1,14 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
-
 import '../apimanager/apimanager.dart';
 import '../models/POApprovalSave.dart';
-import '../models/dailywrk_done_dpr_itemlist_save_model.dart';
 import '../models/mrnPreApproval_model.dart';
 import '../models/mrnfinalapproval_detlistmodel.dart';
 import '../models/mrnpreapproval_detlistmodel.dart';
-import '../models/mrnverification_model.dart';
 import '../models/onclick_pendinglist_model.dart';
 import '../models/onclickpendingdet_model.dart';
 import '../models/pendinglist_model.dart';
@@ -19,7 +15,6 @@ import '../utilities/apiconstant.dart';
 import '../utilities/baseutitiles.dart';
 import '../utilities/requestconstant.dart';
 import 'package:flutter/material.dart';
-import '../models/subcont_entryscreen_save_model.dart';
 import '../models/trans_ackno_editapi_resmodel.dart';
 import '../models/transfer_acknowledgment_alldatas_resapi.dart';
 import '../models/transferack_entrylist_resapi.dart';
@@ -132,7 +127,12 @@ class PendingListProvider {
       } else if (formName == "MRN PRE APPROVAL") {
         response = await ApiManager.getAPICall(
             ApiConstant.GET_MRNPREAPPROVAL_PENDINGLIST);
-      } else if (formName == "MRN FINAL APPROVAL") {
+      }
+      else if (formName == "MRN PRE APPROVAL PENDING - GM" || formName == "MRN PRE APPROVAL PENDING - AM") {
+        response = await ApiManager.getAPICall(
+            "${ApiConstant.GET_MRNGM_AMAPPROVAL_PENDINGLIST}?ReqType=${formName == "MRN PRE APPROVAL PENDING - GM"?"PO":"CP"}");
+      }
+      else if (formName == "MRN FINAL APPROVAL") {
         response = await ApiManager.getAPICall(
             ApiConstant.GET_MRNAPPROVAL_PENDINGLIST);
       } else if (formName == "SITE REQUEST VERIFICATION") {
@@ -212,8 +212,14 @@ class PendingListProvider {
       else if (formName == "SITE VOUCHER APPROVAL") {
         response = await ApiManager.getAPICall(ApiConstant.GETSITEVOUCHERAPPROLIST);
       }
+      else if (formName == "ADV REQ SITE PETTY APPROVAL PENDING" && AppClient.isNicon) {
+        response = await ApiManager.getAPICall("${ApiConstant.GETSITEPETTY_ADVREQAPPROLIST}?Isverification=false");
+      }
+      else if (formName == "ADV REQ VERIFICATION PENDING" && AppClient.isNicon) {
+        response = await ApiManager.getAPICall("${ApiConstant.GETADVREQAPPROLIST}?Isverification=true");
+      }
       else if (formName == "ADV REQ APPROVAL PENDING") {
-        response = await ApiManager.getAPICall(ApiConstant.GETADVREQAPPROLIST);
+        response = await ApiManager.getAPICall(AppClient.isNicon ? "${ApiConstant.GETADVREQAPPROLIST}?Isverification=false" : ApiConstant.GETADVREQAPPROLIST);
       }
       else if (formName == "COMPANY LABOUR ATTENDANCE APPROVAL PENDING") {
         response = await ApiManager.getAPICall(ApiConstant.GETCOMPANYNMRAPPROLIST);
@@ -242,6 +248,27 @@ class PendingListProvider {
       else if (formName == "WORK ORDER VERIFICATION PENDING - BOQ") {
         response = await ApiManager.getAPICall(ApiConstant.GET_WORKORDERBOQ_VERIFYLIST);
       }
+      else if (formName == "SUPPLIER BILL APPROVAL") {
+        response = await ApiManager.getAPICall(ApiConstant.GET_SUPPLIER_BILL_APPROVAL_LIST);
+      }
+      else if (formName == "MACHINERY VERIFICATION PENDING") {
+        response = await ApiManager.getAPICall(ApiConstant.GET_MACHINERY_VERIFYLIST);
+      }
+      else if (formName == "MACHINERY PRE APPROVAL PENDING") {
+        response = await ApiManager.getAPICall(ApiConstant.GET_MACHINERY_PREAPPROVELIST);
+      }
+      else if (formName =="MACHINERY APPROVAL PENDING") {
+        response = await ApiManager.getAPICall(ApiConstant.GET_MACHINERY_APPROVELIST);
+      }
+      else if (formName =="MACHINERY DPR APPROVAL PENDING") {
+        response = await ApiManager.getAPICall(ApiConstant.GET_MACHINERY_DPR_APPROVELIST);
+      }
+      else if (formName == "MACHINERY BILL VERIFICATION PENDING") {
+        response = await ApiManager.getAPICall(ApiConstant.GET_MACHINERY_BILL_VERIFYLIST);
+      }
+      else if (formName == "MACHINERY BILL APPROVAL PENDING") {
+        response = await ApiManager.getAPICall(ApiConstant.GET_MACHINERY_BILL_APPROVELIST);
+      }
       else if (formName == "PENDING PO [AGENCY]" || formName == "PENDING PO [TRADER]" || formName == "PENDING PO [SUPPLIER]") {
         String supplierCategory = formName == "PENDING PO [SUPPLIER]"
             ? "S"
@@ -249,6 +276,15 @@ class PendingListProvider {
             ? "T"
             : "A";
         response = await ApiManager.getAPICall("${ApiConstant.GETPO_SUPTRADERSAGEN_PENDLIST}?supplierCategory=$supplierCategory");
+      }
+      else if (formName == "DIRECT TRANSFER APPROVAL PENDING") {
+        response = await ApiManager.getAPICall(ApiConstant.DIRECT_TRANSFERBETPROJECTS_PENDING);
+      }
+      else if (formName == "REPAIR WORK ORDER VERIFICATION PENDING") {
+        response = await ApiManager.getAPICall(ApiConstant.REPAIR_WORKORDER_PENDING);
+      }
+      else if (formName == "REPAIR WORK ORDER APPROVAL PENDING") {
+        response = await ApiManager.getAPICall(ApiConstant.REPAIR_WORKORDER_APPROVAL_PENDING);
       }
       return onclickPendingListResponseFromJson(response);
     } catch (error, stackTrace) {
@@ -538,10 +574,12 @@ class PendingListProvider {
       if (Url == "MRN VERIFICATION") {
         response = await ApiManager.getAPICall(
             "${ApiConstant.MRN_VERIFICATION_MOREDETAILS}/$Rid");
-      } else if (Url == "MRN PRE APPROVAL") {
+      } else if (Url == "MRN PRE APPROVAL"  || Url == "MRN PRE APPROVAL PENDING - GM" ||
+      Url == "MRN PRE APPROVAL PENDING - AM") {
         response = await ApiManager.getAPICall(
             "${ApiConstant.MRN_PREAPPROVAL_MOREDETAILS}?id=$Rid");
-      } else if (Url == "MRN FINAL APPROVAL") {
+      }
+      else if (Url == "MRN FINAL APPROVAL") {
         response = await ApiManager.getAPICall(
             "${ApiConstant.MRN_FINALAPPROVAL_MOREDETAILS}/$Rid");
       } else if (Url == "PENDING PO") {
@@ -588,6 +626,17 @@ class PendingListProvider {
       } else if (Url == "STORE TRANSFER PENDING") {
         response = await ApiManager.getAPICall(
             "${ApiConstant.GET_STORETRANFER_MORE_API}?ReqOrdMasId=$Rid");
+      } else if (Url == "MACHINERY INDENT") {
+        response = await ApiManager.getAPICall(
+            "${ApiConstant.GET_MACHINERY_VERIFY_API}?id=$Rid");
+      }
+      else if (Url == "MACHINERY DPR") {
+        response = await ApiManager.getAPICall(
+            "${ApiConstant.GETMAC_DPR_EDIT_LIST}?id=$Rid");
+      }
+      else if (Url == "MACHINERY BILL") {
+        response = await ApiManager.getAPICall(
+            "${ApiConstant.GETMAC_BILL_EDIT_LIST}?id=$Rid");
       }
       else if (Url == "PENDING PO [AGENCY]" || Url == "PENDING PO [TRADER]" || Url == "PENDING PO [SUPPLIER]") {
         String supplierCategory = Url == "PENDING PO [SUPPLIER]"
