@@ -13,8 +13,10 @@ import '../../../../controller/auto_yrwise_no_controller.dart';
 import '../../../../controller/bottomsheet_Controllers.dart';
 import '../../../../controller/logincontroller.dart';
 import '../../../../controller/projectcontroller.dart';
+import '../../../../controller/reports_controller.dart';
 import '../../../../controller/sitecontroller.dart';
 import '../../../../controller/subcontcontroller.dart';
+import '../../../../utilities/apiconstant.dart';
 import '../../../../utilities/baseutitiles.dart';
 import '../../../../utilities/common_date_fields.dart';
 import '../../../../utilities/requestconstant.dart';
@@ -36,6 +38,7 @@ class _WorkOrderBoqEntryScreenState extends State<WorkOrderBoqEntryScreen> {
   SiteController siteController = Get.put(SiteController());
   BottomsheetControllers bottomsheetControllers = Get.put(BottomsheetControllers());
   LoginController loginController = Get.put(LoginController());
+  ReportsController reportsController = Get.put(ReportsController());
 
   @override
   void initState() {
@@ -55,6 +58,8 @@ class _WorkOrderBoqEntryScreenState extends State<WorkOrderBoqEntryScreen> {
           subcontractorController.selectedSubcontId.value = element.subContractorId;
           workOrderBoqController.WorkOrdActiveTypeText.text = element.active == "Y" ? "Active" : "Inactive";
           workOrderBoqController.workOrdActTypeID.value = element.active.toString();
+          reportsController.companyName.text = element.companyName;
+          reportsController.selectedCompanyId.value = element.companyId;
           siteController.headNameController.text = element.headName.toString();
           workOrderBoqController.PreparedByController.text = element.createdName.toString();
           workOrderBoqController.createdById.value = element.createdBy;
@@ -79,6 +84,8 @@ class _WorkOrderBoqEntryScreenState extends State<WorkOrderBoqEntryScreen> {
         workOrderBoqController.workOrdActTypeID.value = "0";
         siteController.headNameController.text = "--SELECT--";
         siteController.selectedHeadId.value = 0;
+        reportsController.companyName.text = "--SELECT--";
+        reportsController.selectedCompanyId.value = 0;
         workOrderBoqController.PreparedByController.text = loginController.EmpName();
         workOrderBoqController.RemarksController.text = "";
         workOrderBoqController.termsAndCondition.clear();
@@ -345,6 +352,55 @@ class _WorkOrderBoqEntryScreenState extends State<WorkOrderBoqEntryScreen> {
                                 return '\u26A0 ${RequestConstant.VALIDATE}';
                               }
                               return null;
+                            },
+                          ),
+                        ),
+                      ),
+                    ),
+                   if(AppClient.isVrindhavana) Container(
+                      margin: EdgeInsets.only(top: 5, left: 10, right: 10),
+                      child: Card(
+                        shape: RoundedRectangleBorder(
+                          side: BorderSide(color: Colors.white70, width: 1),
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                        elevation: 3,
+                        child: Padding(
+                          padding:
+                          const EdgeInsets.only(top: 3, left: 10, bottom: 5),
+                          child: TextFormField(
+                            autovalidateMode: AutovalidateMode.always,
+                            readOnly: true,
+                            controller: reportsController.companyName,
+                            cursorColor: Colors.black,
+                            style: const TextStyle(color: Colors.black),
+                            decoration: const InputDecoration(
+                              contentPadding: EdgeInsets.zero,
+                              border: InputBorder.none,
+                              labelText: "Company Name",
+                              labelStyle: TextStyle(
+                                  color: Colors.grey,
+                                  fontSize: RequestConstant.Lable_Font_SIZE),
+                              prefixIconConstraints:
+                              BoxConstraints(minWidth: 0, minHeight: 0),
+                              prefixIcon: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                      vertical: 8, horizontal: 8),
+                                  child: ConstIcons.billType
+
+                              ),
+                            ),
+                            validator: (value) {
+                              if (value!.isEmpty ||
+                                  value == "--Select--" ||
+                                  value == "--SELECT--") {
+                                return '\u26A0 ${RequestConstant.VALIDATE}';
+                              }
+                              return null;
+                            },
+                            onTap: () async {
+                              await reportsController.getCompanyReportList(type: "WorkOrder");
+                              bottomsheetControllers.CompanyName(context, reportsController.getCompanyDropDownvalue.value,type: "cashbook");
                             },
                           ),
                         ),
@@ -683,498 +739,6 @@ class _WorkOrderBoqEntryScreenState extends State<WorkOrderBoqEntryScreen> {
     );
   }
 
-  // Widget ListDetails(BuildContext context, ScrollController scrollController) {
-  //   return SingleChildScrollView(
-  //       controller: scrollController,
-  //       child: Column(
-  //         children: [
-  //           SizedBox(height: BaseUtitiles.getheightofPercentage(context, 3)),
-  //           SizedBox(
-  //             height: MediaQuery.of(context).size.height * 0.79,
-  //             child: Obx(()=>
-  //                 ListView.builder(
-  //                   shrinkWrap: true,
-  //                   physics: BouncingScrollPhysics(),
-  //                   itemCount: workOrderBoqController.WorkOrdBoqitem_itemview_GetDbList.value.length,
-  //                   itemBuilder: (BuildContext context, int index) {
-  //                     workOrderBoqController
-  //                         .Item_itemlist_textControllersInitiate();
-  //                     return Card(
-  //                       margin:
-  //                       const EdgeInsets.only(bottom: 10, left: 5, right: 5),
-  //                       color: Colors.white,
-  //                       elevation: 5,
-  //                       child: Column(
-  //                         mainAxisAlignment: MainAxisAlignment.start,
-  //                         children: <Widget>[
-  //                           Container(
-  //                             margin:
-  //                             const EdgeInsets.only(left: 5, top: 5, right: 5,bottom: 5),
-  //                             child: Row(
-  //                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //                               crossAxisAlignment: CrossAxisAlignment.start,
-  //                               children: <Widget>[
-  //                                 SizedBox(
-  //                                   width: BaseUtitiles.getWidthtofPercentage(
-  //                                       context, 80),
-  //                                   child: Text(
-  //                                     "${workOrderBoqController.WorkOrdBoqitem_itemview_GetDbList.value[index].itemDesc} (${workOrderBoqController.WorkOrdBoqitem_itemview_GetDbList.value[index].scaleName})",
-  //                                     textAlign: TextAlign.justify,
-  //                                     style: TextStyle(
-  //                                         fontSize: RequestConstant.ALERT_Font_SIZE,
-  //                                         color: Theme.of(context).primaryColor,
-  //                                         fontWeight: FontWeight.bold),
-  //                                   ),
-  //                                 ),
-  //                                 SizedBox(
-  //                                   height: BaseUtitiles.getheightofPercentage(
-  //                                       context, 2),
-  //                                   width: BaseUtitiles.getWidthtofPercentage(
-  //                                       context, 10),
-  //                                   child: InkWell(
-  //                                       onTap: () {
-  //                                         showDialog(
-  //                                           context: context,
-  //                                           builder: (context) => AlertDialog(
-  //                                             title: const Text(
-  //                                               RequestConstant.DO_YOU_WANT_DELETE,
-  //                                               style:
-  //                                               TextStyle(color: Colors.black),
-  //                                             ),
-  //                                             actions: <Widget>[
-  //                                               Container(
-  //                                                 margin: const EdgeInsets.only(
-  //                                                     left: 20, right: 20),
-  //                                                 child: IntrinsicHeight(
-  //                                                   child: Row(
-  //                                                     mainAxisAlignment:
-  //                                                     MainAxisAlignment
-  //                                                         .spaceBetween,
-  //                                                     children: [
-  //                                                       Expanded(
-  //                                                         child: TextButton(
-  //                                                             onPressed: () {
-  //                                                               Navigator.pop(
-  //                                                                   context);
-  //                                                             },
-  //                                                             child: const Text(
-  //                                                                 "Cancel",
-  //                                                                 style: TextStyle(
-  //                                                                     color: Colors
-  //                                                                         .grey,
-  //                                                                     fontWeight:
-  //                                                                     FontWeight
-  //                                                                         .bold,
-  //                                                                     fontSize:
-  //                                                                     RequestConstant
-  //                                                                         .Lable_Font_SIZE))),
-  //                                                       ),
-  //                                                       VerticalDivider(
-  //                                                         color:
-  //                                                         Colors.grey.shade400,
-  //                                                         //color of divider
-  //                                                         width: 5,
-  //                                                         //width space of divider
-  //                                                         thickness: 2,
-  //                                                         //thickness of divier line
-  //                                                         indent: 15,
-  //                                                         //Spacing at the top of divider.
-  //                                                         endIndent:
-  //                                                         15, //Spacing at the bottom of divider.
-  //                                                       ),
-  //                                                       Expanded(
-  //                                                         child: TextButton(
-  //                                                             onPressed: () {
-  //                                                               workOrderBoqController
-  //                                                                   .deleteParticularList(
-  //                                                                   workOrderBoqController
-  //                                                                       .WorkOrdBoqitem_itemview_GetDbList[
-  //                                                                   index]);
-  //                                                               workOrderBoqController
-  //                                                                   .WorkOrdBoqitem_itemview_GetDbList
-  //                                                                   .remove(workOrderBoqController
-  //                                                                   .WorkOrdBoqitem_itemview_GetDbList[
-  //                                                               index]);
-  //                                                               workOrderBoqController
-  //                                                                   .getItemTablesDatas();
-  //                                                               Navigator.pop(
-  //                                                                   context);
-  //                                                             },
-  //                                                             child: const Text(
-  //                                                                 "Delete",
-  //                                                                 style: TextStyle(
-  //                                                                     color: Colors
-  //                                                                         .red,
-  //                                                                     fontWeight:
-  //                                                                     FontWeight
-  //                                                                         .bold,
-  //                                                                     fontSize:
-  //                                                                     RequestConstant
-  //                                                                         .Lable_Font_SIZE))),
-  //                                                       )
-  //                                                     ],
-  //                                                   ),
-  //                                                 ),
-  //                                               ),
-  //                                             ],
-  //                                           ),
-  //                                         );
-  //                                       },
-  //                                       child: const Icon(Icons.remove_circle,
-  //                                           color: Colors.red
-  //                                       )
-  //                                   ),
-  //                                 ),
-  //                               ],
-  //                             ),
-  //                           ),
-  //                           Container(
-  //                             margin: const EdgeInsets.only(top: 10),
-  //                             child:  Row(
-  //                               mainAxisAlignment: MainAxisAlignment.spaceAround,
-  //                               children: <Widget>[
-  //                                 Expanded(
-  //                                   flex: 1,
-  //                                   child: Text(
-  //                                     "BOQ Code",
-  //                                     textAlign: TextAlign.center,
-  //                                     style: TextStyle(
-  //                                         fontWeight: FontWeight.bold,
-  //                                         fontSize: RequestConstant.ALERT_Font_SIZE,
-  //                                         color: Colors.black),
-  //                                   ),
-  //                                 ),
-  //                                 Expanded(
-  //                                   flex: 1,
-  //                                   child: Text(
-  //                                     "Bal qty",
-  //                                     textAlign: TextAlign.center,
-  //                                     style: TextStyle(
-  //                                         fontWeight: FontWeight.bold,
-  //                                         fontSize: RequestConstant.ALERT_Font_SIZE,
-  //                                         color: Colors.black),
-  //                                   ),
-  //                                 ),
-  //                                 Expanded(
-  //                                   flex: 1,
-  //                                   child: Text(
-  //                                     "Lab rate",
-  //                                     textAlign: TextAlign.center,
-  //                                     style: TextStyle(
-  //                                         fontWeight: FontWeight.bold,
-  //                                         fontSize: RequestConstant.ALERT_Font_SIZE,
-  //                                         color: Colors.black),
-  //                                   ),
-  //                                 ),
-  //                               ],
-  //                             ),
-  //                           ),
-  //                           Container(
-  //                             margin: const EdgeInsets.only(top: 5, bottom: 5),
-  //                             child: Row(
-  //                               mainAxisAlignment: MainAxisAlignment.spaceAround,
-  //                               children: <Widget>[
-  //                                 Expanded(
-  //                                   flex: 1,
-  //                                   child: Text(
-  //                                     workOrderBoqController
-  //                                         .WorkOrdBoqitem_itemview_GetDbList
-  //                                         .value[index]
-  //                                         .boqcode
-  //                                         .toString(),
-  //                                     textAlign: TextAlign.center,
-  //                                     style: const TextStyle(
-  //                                         fontSize: RequestConstant.ALERT_Font_SIZE,
-  //                                         color: Colors.black),
-  //                                   ),
-  //                                 ),
-  //                                 Expanded(
-  //                                   flex: 1,
-  //                                   child:  Text(
-  //                                     workOrderBoqController
-  //                                         .WorkOrdBoqitem_itemview_GetDbList
-  //                                         .value[index]
-  //                                         .balqty
-  //                                         .toString(),
-  //                                     textAlign: TextAlign.center,
-  //                                     style: const TextStyle(
-  //                                         fontSize: RequestConstant.ALERT_Font_SIZE,
-  //                                         color: Colors.black),
-  //                                   ),
-  //                                 ),
-  //                                 Expanded(
-  //                                   flex: 1,
-  //                                   child:
-  //                                   Text(
-  //                                       workOrderBoqController
-  //                                           .WorkOrdBoqitem_itemview_GetDbList
-  //                                           .value[index]
-  //                                           .labrate
-  //                                           .toString(),
-  //                                     textAlign: TextAlign.center,
-  //                                     style: const TextStyle(
-  //                                         fontSize: RequestConstant.ALERT_Font_SIZE,
-  //                                         color: Colors.black),
-  //                                   ),
-  //                                 ),
-  //                               ],
-  //                             ),
-  //                           ),
-  //                           Container(
-  //                             margin: const EdgeInsets.only(top: 10),
-  //                             child:  Row(
-  //                               mainAxisAlignment: MainAxisAlignment.spaceAround,
-  //                               children: <Widget>[
-  //                                 Expanded(
-  //                                   flex: 1,
-  //                                   child: Text(
-  //                                     "Rate",
-  //                                     textAlign: TextAlign.center,
-  //                                     style: TextStyle(
-  //                                         fontWeight: FontWeight.bold,
-  //                                         fontSize: RequestConstant.ALERT_Font_SIZE,
-  //                                         color: Colors.black),
-  //                                   ),
-  //                                 ),
-  //                                 Expanded(
-  //                                   flex: 1,
-  //                                   child: Text(
-  //                                     "Curr Qty",
-  //                                     textAlign: TextAlign.center,
-  //                                     style: TextStyle(
-  //                                         fontWeight: FontWeight.bold,
-  //                                         fontSize: RequestConstant.ALERT_Font_SIZE,
-  //                                         color: Colors.black),
-  //                                   ),
-  //                                 ),
-  //                                 Expanded(
-  //                                   flex: 1,
-  //                                   child: Text(
-  //                                     "Amount",
-  //                                     textAlign: TextAlign.center,
-  //                                     style: TextStyle(
-  //                                         fontWeight: FontWeight.bold,
-  //                                         fontSize: RequestConstant.ALERT_Font_SIZE,
-  //                                         color: Colors.black),
-  //                                   ),
-  //                                 ),
-  //                               ],
-  //                             ),
-  //                           ),
-  //                           Container(
-  //                             margin: const EdgeInsets.only(top: 5, bottom: 5),
-  //                             child: Row(
-  //                               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-  //                               children: <Widget>[
-  //                                 Expanded(
-  //                                   flex: 1,
-  //                                   child: SizedBox(
-  //                                     height: BaseUtitiles.getheightofPercentage(context, 4),
-  //                                     child: TextFormField(
-  //                                         cursorColor: Theme.of(context).primaryColor,
-  //                                         textAlign: TextAlign.center,
-  //                                         controller: workOrderBoqController.Addwork_qtyControllers[index],
-  //                                         keyboardType: Platform.isAndroid ? TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
-  //
-  //                                         inputFormatters: [
-  //                                           TextInputFormatter.withFunction((oldValue, newValue) {
-  //                                             return RegExp(r'^\d*\.?\d{0,2}$').hasMatch(newValue.text)
-  //                                                 ? newValue
-  //                                                 : oldValue;
-  //                                           }),
-  //                                         ],
-  //                                         decoration: InputDecoration(
-  //                                           contentPadding: const EdgeInsets.fromLTRB(5.0, 0.0, 5.0, 0.0),
-  //                                           focusedBorder: OutlineInputBorder(
-  //                                             borderSide: BorderSide(
-  //                                                 color: Theme.of(context).primaryColor),
-  //                                             borderRadius: const BorderRadius.all(Radius.circular(10),
-  //                                             ),
-  //                                           ),
-  //                                           enabledBorder: OutlineInputBorder(
-  //                                             borderSide: BorderSide(
-  //                                                 color: Theme.of(context).primaryColor),
-  //                                             borderRadius: const BorderRadius.all(Radius.circular(10),
-  //                                             ),
-  //                                           ),
-  //                                         ),
-  //                                         style: const TextStyle(color: Colors.black),
-  //                                         onChanged: (value) async {
-  //                                           // await workOrderBoqController.calculatelist();
-  //                                           setState(() {});
-  //                                         }),
-  //                                   )
-  //                                   // Text(
-  //                                   //   workOrderBoqController
-  //                                   //       .WorkOrdBoqitem_itemview_GetDbList
-  //                                   //       .value[index]
-  //                                   //       .rate
-  //                                   //       .toString(),
-  //                                   //   textAlign: TextAlign.center,
-  //                                   //   style: const TextStyle(
-  //                                   //       fontSize: RequestConstant.ALERT_Font_SIZE,
-  //                                   //       color: Colors.black),
-  //                                   // ),
-  //                                 ),
-  //                                 const SizedBox(width: 10),
-  //                                 Expanded(
-  //                                   flex: 1,
-  //                                   child: SizedBox(
-  //                                     height: BaseUtitiles.getheightofPercentage(context, 4),
-  //                                     child: TextFormField(
-  //                                         cursorColor: Theme.of(context).primaryColor,
-  //                                         textAlign: TextAlign.center,
-  //                                         controller: workOrderBoqController.Addwork_qtyControllers[index],
-  //                                         keyboardType: Platform.isAndroid ? TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
-  //                                         inputFormatters: [
-  //                                           TextInputFormatter.withFunction((oldValue, newValue) {
-  //                                             return RegExp(r'^\d*\.?\d{0,2}$').hasMatch(newValue.text)
-  //                                                 ? newValue
-  //                                                 : oldValue;
-  //                                           }),
-  //                                         ],
-  //                                         decoration: InputDecoration(
-  //                                           contentPadding: const EdgeInsets.fromLTRB(5.0, 0.0, 5.0, 0.0),
-  //                                           focusedBorder: OutlineInputBorder(
-  //                                             borderSide: BorderSide(
-  //                                                 color: Theme.of(context).primaryColor),
-  //                                             borderRadius: const BorderRadius.all(Radius.circular(10),
-  //                                             ),
-  //                                           ),
-  //                                           enabledBorder: OutlineInputBorder(
-  //                                             borderSide: BorderSide(
-  //                                                 color: Theme.of(context).primaryColor),
-  //                                             borderRadius: const BorderRadius.all(Radius.circular(10),
-  //                                             ),
-  //                                           ),
-  //                                         ),
-  //                                         style: const TextStyle(color: Colors.black),
-  //                                         onChanged: (value) async {
-  //                                           // await workOrderBoqController.calculatelist();
-  //                                           setState(() {});
-  //                                         }),
-  //                                   ),
-  //                                 ),
-  //                                 const SizedBox(width: 10),
-  //                                 Expanded(
-  //                                   flex: 1,
-  //                                   child:SizedBox(
-  //                                     height: BaseUtitiles.getheightofPercentage(context, 4),
-  //                                     child: TextFormField(
-  //                                         cursorColor: Theme.of(context).primaryColor,
-  //                                         textAlign: TextAlign.center,
-  //                                         controller: workOrderBoqController.Addwork_qtyControllers[index],
-  //                                         keyboardType: Platform.isAndroid ? TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
-  //
-  //                                         inputFormatters: [
-  //                                           TextInputFormatter.withFunction((oldValue, newValue) {
-  //                                             return RegExp(r'^\d*\.?\d{0,2}$').hasMatch(newValue.text)
-  //                                                 ? newValue
-  //                                                 : oldValue;
-  //                                           }),
-  //                                         ],
-  //                                         decoration: InputDecoration(
-  //                                           contentPadding: const EdgeInsets.fromLTRB(5.0, 0.0, 5.0, 0.0),
-  //                                           focusedBorder: OutlineInputBorder(
-  //                                             borderSide: BorderSide(
-  //                                                 color: Theme.of(context).primaryColor),
-  //                                             borderRadius: const BorderRadius.all(Radius.circular(10),
-  //                                             ),
-  //                                           ),
-  //                                           enabledBorder: OutlineInputBorder(
-  //                                             borderSide: BorderSide(
-  //                                                 color: Theme.of(context).primaryColor),
-  //                                             borderRadius: const BorderRadius.all(Radius.circular(10),
-  //                                             ),
-  //                                           ),
-  //                                         ),
-  //                                         style: const TextStyle(color: Colors.black),
-  //                                         onChanged: (value) async {
-  //                                           // await workOrderBoqController.calculatelist();
-  //                                           setState(() {});
-  //                                         }),
-  //                                   )
-  //                                   // Text(
-  //                                   //   workOrderBoqController
-  //                                   //       .Addwork_AmountControllers[index].text
-  //                                   //       .toString(),
-  //                                   //   textAlign: TextAlign.center,
-  //                                   //   style: const TextStyle(
-  //                                   //       fontSize: RequestConstant.ALERT_Font_SIZE,
-  //                                   //       color: Colors.black),
-  //                                   // ),
-  //                                 ),
-  //                               ],
-  //                             ),
-  //                           ),
-  //                           Container(
-  //                             margin: const EdgeInsets.only(top: 5, bottom: 5),
-  //                             child: Row(
-  //                               mainAxisAlignment: MainAxisAlignment.spaceAround,
-  //                               children: <Widget>[
-  //                                 Expanded(
-  //                                   flex: 1,
-  //                                   child: Text(
-  //                                     "Remarks",
-  //                                     textAlign: TextAlign.center,
-  //                                     style: const TextStyle(fontWeight: FontWeight.bold,
-  //                                         fontSize: RequestConstant.ALERT_Font_SIZE,
-  //                                         color: Colors.black),
-  //                                   ),
-  //                                 ),
-  //                                 Expanded(
-  //                                   flex: 2,
-  //                                   child: SizedBox(
-  //                                     height: BaseUtitiles.getheightofPercentage(context, 4),
-  //                                     child: TextFormField(
-  //                                         cursorColor: Theme.of(context).primaryColor,
-  //                                         textAlign: TextAlign.center,
-  //                                         controller: workOrderBoqController.Addwork_qtyControllers[index],
-  //                                         keyboardType: Platform.isAndroid ? TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
-  //
-  //                                         inputFormatters: [
-  //                                           TextInputFormatter.withFunction((oldValue, newValue) {
-  //                                             return RegExp(r'^\d*\.?\d{0,2}$').hasMatch(newValue.text)
-  //                                                 ? newValue
-  //                                                 : oldValue;
-  //                                           }),
-  //                                         ],
-  //                                         decoration: InputDecoration(
-  //                                           contentPadding: const EdgeInsets.fromLTRB(5.0, 0.0, 5.0, 0.0),
-  //                                           focusedBorder: OutlineInputBorder(
-  //                                             borderSide: BorderSide(
-  //                                                 color: Theme.of(context).primaryColor),
-  //                                             borderRadius: const BorderRadius.all(Radius.circular(10),
-  //                                             ),
-  //                                           ),
-  //                                           enabledBorder: OutlineInputBorder(
-  //                                             borderSide: BorderSide(
-  //                                                 color: Theme.of(context).primaryColor),
-  //                                             borderRadius: const BorderRadius.all(Radius.circular(10),
-  //                                             ),
-  //                                           ),
-  //                                         ),
-  //                                         style: const TextStyle(color: Colors.black),
-  //                                         onChanged: (value) async {
-  //                                           // await workOrderBoqController.calculatelist();
-  //                                           setState(() {});
-  //                                         }),
-  //                                   ),
-  //                                 ),
-  //                               ],
-  //                             ),
-  //                           ),
-  //
-  //                         ],
-  //                       ),
-  //                     );
-  //                   },
-  //                 ),
-  //             ),
-  //           ),
-  //         ],
-  //       ));
-  // }
 
   Widget ListDetails(BuildContext context, ScrollController scrollController) {
     return Column(
@@ -1234,7 +798,7 @@ class _WorkOrderBoqEntryScreenState extends State<WorkOrderBoqEntryScreen> {
                                     ),
                                     TextSpan(
                                       text:
-                                      ' (${workOrderBoqController.WorkOrdBoqitem_itemview_GetDbList.value[index].scaleName})',
+                                      ' (${workOrderBoqController.WorkOrdBoqitem_itemview_GetDbList.value[index].scaleName.toString().trim()})',
                                       style: const TextStyle(
                                         color: Colors.red,
                                       ),

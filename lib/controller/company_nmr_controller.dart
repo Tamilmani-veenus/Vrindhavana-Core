@@ -11,6 +11,7 @@ import '../db_services/companynmr_services.dart';
 import '../home/menu/daily_entries/company_nmr_attendance/company_nmr_entryscreen.dart';
 import '../home/menu/daily_entries/company_nmr_attendance/listpopup_alert.dart';
 import '../provider/companynmr_atdprovider.dart';
+import '../utilities/apiconstant.dart';
 import '../utilities/baseutitiles.dart';
 import '../utilities/requestconstant.dart';
 import 'companycontroller.dart';
@@ -55,6 +56,8 @@ class CompanyNmrAttendanceController extends GetxController{
   RxList cmpNmr_getDbDetList = [].obs;
 
   List<TextEditingController> oThrsText = [];
+  List<TextEditingController> mrgOThrsText = [];
+  List<TextEditingController> evgOThrsText = [];
   List<TextEditingController> busfareText = [];
   List<TextEditingController> advanceText = [];
   List<TextEditingController> statusText = [];
@@ -62,13 +65,15 @@ class CompanyNmrAttendanceController extends GetxController{
   List<TextEditingController> statusKeyText = [];
 
 
- textControllersInitiate() {
-   oThrsText.add(new TextEditingController());
-   // busfareText.add(new TextEditingController());
-   // advanceText.add(new TextEditingController());
-   statusText.add(new TextEditingController());
-   statusKeyText.add(new TextEditingController());
-   remarksText.add(new TextEditingController());
+  textControllersInitiate() {
+    oThrsText.add(new TextEditingController());
+    mrgOThrsText.add(new TextEditingController());
+    evgOThrsText.add(new TextEditingController());
+    // busfareText.add(new TextEditingController());
+    // advanceText.add(new TextEditingController());
+    statusText.add(new TextEditingController());
+    statusKeyText.add(new TextEditingController());
+    remarksText.add(new TextEditingController());
   }
 
   Future getCompanyEntryList() async {
@@ -95,25 +100,25 @@ class CompanyNmrAttendanceController extends GetxController{
   Future getLabourList(BuildContext context, SubcontId) async {
     AlldataList.value=[];
     await ClickUtils.run(() async {
-    final value = await CompanyNmrAttendance_Provider.getLabourListAPI(SubcontId);
-    if (value != null) {
-      if (value.success == true) {
-        if (value.result!.isNotEmpty) {
-          AlldataList.value=value.result!;
-          await showDialog(
-              context: context,
-              builder: (BuildContext context) {
-                return CompanyNmr_ListAlert(list: AlldataList.value);
-              });
+      final value = await CompanyNmrAttendance_Provider.getLabourListAPI(SubcontId);
+      if (value != null) {
+        if (value.success == true) {
+          if (value.result!.isNotEmpty) {
+            AlldataList.value=value.result!;
+            await showDialog(
+                context: context,
+                builder: (BuildContext context) {
+                  return CompanyNmr_ListAlert(list: AlldataList.value);
+                });
+          } else {
+            BaseUtitiles.showToast('No Data Found');
+          }
         } else {
-          BaseUtitiles.showToast('No Data Found');
+          BaseUtitiles.showToast(value.message ?? 'Something went wrong..');
         }
       } else {
-        BaseUtitiles.showToast(value.message ?? 'Something went wrong..');
+        BaseUtitiles.showToast('Something went wrong..');
       }
-    } else {
-      BaseUtitiles.showToast('Something went wrong..');
-    }
     });
   }
 
@@ -163,20 +168,22 @@ class CompanyNmrAttendanceController extends GetxController{
         companyNMRTableModel.status = "Present";
         companyNMRTableModel.statusKeyText = "P";
         companyNMRTableModel.othrs = 0.0;
+        companyNMRTableModel.mrgOthrs = 0.0;
+        companyNMRTableModel.evgOthrs = 0.0;
         companyNMRTableModel.detRemarks= "";
-          cmpNmr_getDbDetList.forEach((element) {
-            if (element.labourId == companyNMRTableModel.labourId) {
-              i = 1;
-              BaseUtitiles.showToast("Entries already exist");
-            }
-          });
-          if (i == 0) {
-            cmpnmrTableList.add(companyNMRTableModel);
+        cmpNmr_getDbDetList.forEach((element) {
+          if (element.labourId == companyNMRTableModel.labourId) {
+            i = 1;
+            BaseUtitiles.showToast("Entries already exist");
           }
-          else{
-            i=0;
-          }
+        });
+        if (i == 0) {
+          cmpnmrTableList.add(companyNMRTableModel);
         }
+        else{
+          i=0;
+        }
+      }
     });
     var savedatas = await companyNMR_DetService.CompanyNMR_DetTable_Save(cmpnmrTableList);
     return Navigator.pop(context, savedatas);
@@ -197,6 +204,8 @@ class CompanyNmrAttendanceController extends GetxController{
       companyNMRTableModel.status = user['status'];
       companyNMRTableModel.statusKeyText = user['statusKeyText'];
       companyNMRTableModel.othrs = user['othrs'];
+      companyNMRTableModel.mrgOthrs = user['mrgOthrs'];
+      companyNMRTableModel.evgOthrs = user['evgOthrs'];
       companyNMRTableModel.detRemarks=user['detRemarks'];
       cmpNmr_getDbDetList.add(companyNMRTableModel);
     });
@@ -209,6 +218,8 @@ class CompanyNmrAttendanceController extends GetxController{
       statusText[index].text = cmpNmr_getDbDetList.value[index].status.toString();
       statusKeyText[index].text = cmpNmr_getDbDetList.value[index].statusKeyText.toString();
       oThrsText[index].text=cmpNmr_getDbDetList.value[index].othrs.toString();
+      mrgOThrsText[index].text=cmpNmr_getDbDetList.value[index].mrgOthrs.toString();
+      evgOThrsText[index].text=cmpNmr_getDbDetList.value[index].evgOthrs.toString();
       remarksText[index].text=cmpNmr_getDbDetList.value[index].detRemarks.toString();
     }
   }
@@ -218,7 +229,7 @@ class CompanyNmrAttendanceController extends GetxController{
     updateListDatas.clear();
     cmpNmr_getDbDetList.forEach((element) {
       textControllersInitiate();
-      companyNMRTableModel =new CompanyNMRDetTableModel();
+      companyNMRTableModel =CompanyNMRDetTableModel();
       companyNMRTableModel.reqDetId = element.reqDetId!;
       companyNMRTableModel.labourId = element.labourId!;
       companyNMRTableModel.labourName = element.labourName!;
@@ -228,6 +239,8 @@ class CompanyNmrAttendanceController extends GetxController{
       companyNMRTableModel.wages = element.wages!;
       companyNMRTableModel.status = statusText[i].text.toString();
       companyNMRTableModel.statusKeyText = statusKeyText[i].text.toString();
+      companyNMRTableModel.mrgOthrs = double.parse(mrgOThrsText[i].text.toString());
+      companyNMRTableModel.evgOthrs = double.parse(evgOThrsText[i].text.toString());
       companyNMRTableModel.othrs = double.parse(oThrsText[i].text.toString());
       companyNMRTableModel.detRemarks=remarksText[i].text.toString();
       updateListDatas.add(companyNMRTableModel);
@@ -256,29 +269,29 @@ class CompanyNmrAttendanceController extends GetxController{
   Future entryList_EditApi(int reqId,status,type,String MenuName, BuildContext context) async {
     EditListApiValue.value=[];
     await ClickUtils.run(() async {
-    var response = await CompanyNmrAttendance_Provider.Company_NmrList_EditAPI(reqId,status);
-    if (response != null) {
-      if (response.success == true) {
-        EditListApiValue.value=[response.result];
-        if (EditListApiValue.isNotEmpty) {
-          saveButton.value = type=="Edit"?RequestConstant.RESUBMIT : RequestConstant.APPROVAL;
-          delete_cmpNmrdetTable();
-          editSaveDetTable();
-          getcmpNMRTablesDatas();
-          await Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-                builder: (context) => Company_nmr_entryscreen(heading: MenuName,)),
-          );
+      var response = await CompanyNmrAttendance_Provider.Company_NmrList_EditAPI(reqId,status);
+      if (response != null) {
+        if (response.success == true) {
+          EditListApiValue.value=[response.result];
+          if (EditListApiValue.isNotEmpty) {
+            saveButton.value = type=="Edit"?RequestConstant.RESUBMIT : RequestConstant.APPROVAL;
+            delete_cmpNmrdetTable();
+            editSaveDetTable();
+            getcmpNMRTablesDatas();
+            await Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => Company_nmr_entryscreen(heading: MenuName,)),
+            );
+          } else {
+            BaseUtitiles.showToast("No Data Found");
+          }
         } else {
-          BaseUtitiles.showToast("No Data Found");
+          BaseUtitiles.showToast(response.message ?? "Something went wrong..");
         }
       } else {
-        BaseUtitiles.showToast(response.message ?? "Something went wrong..");
+        BaseUtitiles.showToast("Something went wrong..");
       }
-    } else {
-      BaseUtitiles.showToast("Something went wrong..");
-    }
     });
   }
 
@@ -297,6 +310,8 @@ class CompanyNmrAttendanceController extends GetxController{
         companyNMRTableModel.status =val.statusDesc;
         companyNMRTableModel.statusKeyText = val.status!;
         companyNMRTableModel.othrs =val.otHrs!;
+        companyNMRTableModel.mrgOthrs =val.morotHrs!;
+        companyNMRTableModel.evgOthrs =val.eveotHrs!;
         companyNMRTableModel.detRemarks=val.remarks!;
         cmpnmrTableList.add(companyNMRTableModel);
       });
@@ -380,12 +395,16 @@ class CompanyNmrAttendanceController extends GetxController{
         siteId: siteController.selectedsiteId.value,
         status: element.statusKeyText,
         wages: element.wages,
-        otHrs: element.othrs,
+        otHrs: AppClient.isRishi ? 0: element.othrs,
         advance: 0,
         remarks: element.detRemarks,
         busFare: 0,
         shift: 'D',
         otAmount: 0,
+        morotHrs: AppClient.isRishi ? element.mrgOthrs : 0,
+        morotAmt: 0,
+        eveotHrs: AppClient.isRishi ? element.evgOthrs : 0,
+        eveotAmt: 0,
         nmrLabourCategoryId: element.categaryId,
       );
       getsaveDetList.value.add(list);

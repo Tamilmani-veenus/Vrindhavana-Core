@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import '../../../../app_theme/app_colors.dart';
@@ -76,6 +77,8 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
         requisitionSlipController.type.value = "L";
         requisitionSlipController.isHalfDay.value=false;
         requisitionSlipController.halfDayType.value="FN";
+        requisitionSlipController.PaidLeave.text = "0";
+        requisitionSlipController.isPaidLeave.value = false;
         if(loginController.user.value.userType == "A"){
         }else{
           await requisitionSlipController.getStaffLandPLeaveTaken(int.tryParse(loginController.EmpId()),requisitionSlipController.Reqdate.text);
@@ -111,7 +114,10 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
           requisitionSlipController.leaveTypeText.text=element.leaveTypeDesc;
           requisitionSlipController.leaveTypeValue.value=element.leaveType;
           requisitionSlipController.isHalfDay.value=element.isHalfDay;
-          requisitionSlipController.halfDayType.value=element.halfDaySession ?? "";
+          requisitionSlipController.halfDayType.value=element.halfDaySession;
+          requisitionSlipController.PaidLeave.text = element.paidLeave.toString();
+          requisitionSlipController.isPaidLeave.value =
+              element.paidLeave > 0;
         }
         await requisitionSlipController.getStaffLandPLeaveTaken(staffController.selectedstaffId.value,requisitionSlipController.Reqdate.text);
       }
@@ -691,6 +697,99 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
                               ),
                             ],
                           ),
+                          Row(
+                            children: [
+                              Expanded(flex: 2,
+                                child: Container(
+                                  margin: const EdgeInsets.only(top: 2, left: 10),
+                                  child: Card(
+                                    shape: RoundedRectangleBorder(
+                                      side: const BorderSide(color: Colors.white70, width: 1),
+                                      borderRadius: BorderRadius.circular(15),
+                                    ),
+                                    elevation: 3,
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(top: 3, left: 10, bottom: 5),
+                                      child: TextFormField(
+                                        readOnly: !requisitionSlipController.isPaidLeave.value,
+                                        autovalidateMode: AutovalidateMode.always,
+                                        controller: requisitionSlipController.PaidLeave,
+                                        inputFormatters: [
+                                          FilteringTextInputFormatter.digitsOnly,
+                                        ],
+                                        keyboardType: TextInputType.number,
+                                        cursorColor: Colors.black,
+                                        style: const TextStyle(color: Colors.black),
+                                        decoration: const InputDecoration(
+                                          contentPadding: EdgeInsets.zero,
+                                          border: InputBorder.none,
+                                          labelText: "Paid Leave",
+                                          labelStyle: TextStyle(
+                                              color: Colors.grey,
+                                              fontSize: RequestConstant.Lable_Font_SIZE),
+                                          prefixIconConstraints:
+                                          BoxConstraints(minWidth: 0, minHeight: 0),
+                                          prefixIcon: Padding(
+                                            padding: EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+                                            child: Icon(Icons.event_busy_rounded, color: ConstIcons.IconColor),
+                                          ),
+                                        ),
+                                        onChanged: (value) {
+                                          requisitionSlipController.validatePaidLeave(value);
+                                        },
+                                        validator: (value) {
+                                          if (value!.isEmpty) {
+                                            return '\u26A0 Required';
+                                          }
+                                          return null;
+                                        },
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              Expanded(
+                                flex: 2,
+                                child: Row(
+                                  children: [
+                                    Obx(() {
+                                      return Checkbox(
+                                        value: requisitionSlipController.isPaidLeave.value,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(2),
+                                        ),
+                                        side: BorderSide(
+                                          width: 1,
+                                          color: Theme.of(context).primaryColor,
+                                        ),
+                                        activeColor: Theme.of(context).primaryColor,
+                                        checkColor: Colors.white,
+                                        onChanged: (bool? value) {
+                                          requisitionSlipController.isPaidLeave.value =
+                                              value ?? false;
+
+                                          if (value == false) {
+                                            requisitionSlipController.PaidLeave.text = "0";
+                                          } else {
+                                            requisitionSlipController.PaidLeave.text = "0";
+                                          }
+                                        },
+                                      );
+                                    }),
+
+                                    const Text(
+                                      "Paid Leave",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.black,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
                           Padding(
                             padding: const EdgeInsets.all(8.0),
                             child: Container(
@@ -1001,6 +1100,100 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
                                         ),
                                       );
                                     }),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+
+                          Row(
+                            children: [
+                              Expanded(flex: 2,
+                                child: Container(
+                                  margin: const EdgeInsets.only(top: 2, left: 10),
+                                  child: Card(
+                                    shape: RoundedRectangleBorder(
+                                      side: const BorderSide(color: Colors.white70, width: 1),
+                                      borderRadius: BorderRadius.circular(15),
+                                    ),
+                                    elevation: 3,
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(top: 3, left: 10, bottom: 5),
+                                      child: TextFormField(
+                                        readOnly: !requisitionSlipController.isPaidLeave.value,
+                                        autovalidateMode: AutovalidateMode.always,
+                                        controller: requisitionSlipController.PaidLeave,
+                                        inputFormatters: [
+                                          FilteringTextInputFormatter.digitsOnly,
+                                        ],
+                                        keyboardType: TextInputType.number,
+                                        cursorColor: Colors.black,
+                                        style: const TextStyle(color: Colors.black),
+                                        decoration: const InputDecoration(
+                                          contentPadding: EdgeInsets.zero,
+                                          border: InputBorder.none,
+                                          labelText: "Paid Leave",
+                                          labelStyle: TextStyle(
+                                              color: Colors.grey,
+                                              fontSize: RequestConstant.Lable_Font_SIZE),
+                                          prefixIconConstraints:
+                                          BoxConstraints(minWidth: 0, minHeight: 0),
+                                          prefixIcon: Padding(
+                                            padding: EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+                                            child: Icon(Icons.event_busy_rounded, color: ConstIcons.IconColor),
+                                          ),
+                                        ),
+                                        onChanged: (value) {
+                                          requisitionSlipController.validatePaidLeave(value);
+                                        },
+                                        validator: (value) {
+                                          if (value!.isEmpty) {
+                                            return '\u26A0 Required';
+                                          }
+                                          return null;
+                                        },
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              Expanded(
+                                flex: 2,
+                                child: Row(
+                                  children: [
+                                    Obx(() {
+                                      return Checkbox(
+                                        value: requisitionSlipController.isPaidLeave.value,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(2),
+                                        ),
+                                        side: BorderSide(
+                                          width: 1,
+                                          color: Theme.of(context).primaryColor,
+                                        ),
+                                        activeColor: Theme.of(context).primaryColor,
+                                        checkColor: Colors.white,
+                                        onChanged: (bool? value) {
+                                          requisitionSlipController.isPaidLeave.value =
+                                              value ?? false;
+
+                                          if (value == false) {
+                                            requisitionSlipController.PaidLeave.text = "0";
+                                          } else {
+                                            requisitionSlipController.PaidLeave.text = "0";
+                                          }
+                                        },
+                                      );
+                                    }),
+
+                                    const Text(
+                                      "Paid Leave",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.black,
+                                        fontSize: 12,
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),

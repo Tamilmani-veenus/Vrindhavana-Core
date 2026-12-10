@@ -43,6 +43,7 @@ class WorkOrdDirectSaveModel {
   String? subHeadItemName;
   String? level3ItemName;
   String? entryTypeName;
+  int? companyId;
   List<SubcontractWorkOrderDetlink>? subcontractWorkOrderDetlink;
   List<SubcontractWorkOrderAddLessSetuplink>? subcontractWorkOrderAddLessSetuplink;
 
@@ -81,6 +82,7 @@ class WorkOrdDirectSaveModel {
     this.subHeadItemName,
     this.level3ItemName,
     this.entryTypeName,
+    this.companyId,
     this.subcontractWorkOrderDetlink,
     this.subcontractWorkOrderAddLessSetuplink,
   });
@@ -120,6 +122,7 @@ class WorkOrdDirectSaveModel {
     subHeadItemName: json["subHeadItemName"],
     level3ItemName: json["level3ItemName"],
     entryTypeName: json["entryTypeName"],
+    companyId: json["companyId"],
     subcontractWorkOrderDetlink: List<SubcontractWorkOrderDetlink>.from(json["subcontractWorkOrderDetlink"].map((x) => SubcontractWorkOrderDetlink.fromJson(x))),
     subcontractWorkOrderAddLessSetuplink: List<SubcontractWorkOrderAddLessSetuplink>.from(json["subcontractWorkOrderAddLessSetuplink"].map((x) => SubcontractWorkOrderAddLessSetuplink.fromJson(x))),
   );
@@ -160,11 +163,14 @@ class WorkOrdDirectSaveModel {
       "subHeadItemName": subHeadItemName,
       "level3ItemName": level3ItemName,
       "entryTypeName": entryTypeName,
-      "subcontractWorkOrderDetlink": List<dynamic>.from(
-          subcontractWorkOrderDetlink!.map((x) => x.toJson())),
-      "subcontractWorkOrderAddLessSetuplink": List<dynamic>.from(
-          subcontractWorkOrderAddLessSetuplink!.map((x) => x.toJson())),
-    };
+      "companyId": companyId,
+      if (subcontractWorkOrderDetlink != null)
+        "subcontractWorkOrderDetlink":
+        subcontractWorkOrderDetlink!.map((x) => x.toJson()).toList(),
+
+      if (subcontractWorkOrderAddLessSetuplink != null)
+        "subcontractWorkOrderAddLessSetuplink":
+        subcontractWorkOrderAddLessSetuplink!.map((x) => x.toJson()).toList(),    };
     data.removeWhere((key, value) => value == null);
     return data;
   }

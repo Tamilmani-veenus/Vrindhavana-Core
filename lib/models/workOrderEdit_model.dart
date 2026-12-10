@@ -67,6 +67,8 @@ class Result {
   String? subContractorName;
   String? headItemName;
   String? subHeadItemName;
+  int? companyId;
+  String? companyName;
   String? level3ItemName;
   dynamic? entryTypeName;
   List<SubcontractWorkOrderDetlink>? subcontractWorkOrderDetlink;
@@ -92,6 +94,8 @@ class Result {
     this.createdBy,
     this.createdDt,
     this.verifyBy,
+    this.companyId,
+    this.companyName,
     this.verifyStatus,
     this.verifyDt,
     this.approvedBy,
@@ -128,6 +132,8 @@ class Result {
     mailStatus: json["mailStatus"],
     downloadStatus: json["downloadStatus"],
     active: json["active"],
+    companyId: json["companyId"],
+    companyName: json["companyName"],
     createdBy: json["createdBy"],
     createdDt: json["createdDt"],
     verifyBy: json["verifyBy"],
@@ -167,6 +173,8 @@ class Result {
     "mailStatus": mailStatus,
     "downloadStatus": downloadStatus,
     "active": active,
+    "companyId": companyId,
+    "companyName": companyName,
     "createdBy": createdBy,
     "createdDt": createdDt,
     "verifyBy": verifyBy,

@@ -103,10 +103,13 @@ class ReportsProvider{
     }
   }
 
-  static Future<AttendanceReportListResponse?> getAttendancereportList(int projectId,int siteId,int subId,String frdate,String todate,String workType) async {
+  static Future<AttendanceReportListResponse?> getAttendancereportList(int projectId,int siteId,int subId,String frdate,String todate,String workType,type) async {
     try {
       final response =
-      await ApiManager.getAPICall("${ApiConstant.GETATTENDANCEREPORTLIST}?fromDate=$frdate&toDate=$todate&ProjectId=$projectId&SiteId=$siteId&SubContactId=$subId&WorkType=$workType");
+      await ApiManager.getAPICall(
+          type=="Company Attendance Report"? "${ApiConstant.GETNMRATTENREPORTLIST}?ProjectId=$projectId&SiteId=$siteId&SubcontractorId=$subId&WorkType=$workType&FromDate=$frdate&ToDate=$todate":
+          "${ApiConstant.GETATTENDANCEREPORTLIST}?fromDate=$frdate&toDate=$todate&ProjectId=$projectId&SiteId=$siteId&SubContactId=$subId&WorkType=$workType"
+      );
       print("response...${response}");
       return attendanceReportListResponseFromJson(response);
     } catch (error,e) {
@@ -116,10 +119,11 @@ class ReportsProvider{
     }
   }
 
-  static Future<OnItemSelectAttendanceList?> onItemSelctAttendanceList(int SelctId) async {
+  static Future<OnItemSelectAttendanceList?> onItemSelctAttendanceList(int SelctId,type) async {
     try {
-      final response =
-      await ApiManager.getAPICall(ApiConstant.ATTENDANCEONITEMSELCT+"?AttenId=$SelctId");
+      final response = await ApiManager.getAPICall(
+          type=="Company Attendance Report"?  ApiConstant.NMRATTENDANCEONITEMSELCT+"?AttendanceId=$SelctId" : ApiConstant.ATTENDANCEONITEMSELCT+"?AttenId=$SelctId"
+      );
       print("response...${response}");
       return onItemSelectAttendanceListFromJson(response);
     } catch (error,e) {

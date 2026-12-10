@@ -100,8 +100,7 @@ class _Subcont_Nmr_EntryScreenState_Site
         subcontractorController.WorkOrderNo.text = "--SELECT--";
         billGenerationDirectController.billInvoiceDateController.text = BaseUtitiles.initiateCurrentDateFormat();
         subcontractorController.InvoiceNo.text="";
-        billGenerationDirectController.billPaymentWkDateController
-            .text = BaseUtitiles.initiateCurrentDateFormat();
+        billGenerationDirectController.billPaymentWkDateController.text = BaseUtitiles.initiateCurrentDateFormat();
         billGenerationDirectController.RemarksController.text = "";
         billGenerationDirectController.to_be_dection_advance = "0";
         billGenerationDirectController.saveButton.value = RequestConstant.SUBMIT;
@@ -111,7 +110,6 @@ class _Subcont_Nmr_EntryScreenState_Site
         billGenerationDirectController.Advded.text = "0.0";
         billGenerationDirectController.netBillAmt.text = "0.0";
         billGenerationDirectController.finalBillAmt.text = "0.0";
-
 
         billGenerationDirectController.billamount.text = "0.0";
         billGenerationDirectController.Creditamt.text = "0.0";

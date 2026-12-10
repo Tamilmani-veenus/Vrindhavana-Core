@@ -17,6 +17,7 @@ import '../../../../controller/companycontroller.dart';
 import '../../../../controller/logincontroller.dart';
 import '../../../../controller/projectcontroller.dart';
 import '../../../../controller/sitecontroller.dart';
+import '../../../../utilities/apiconstant.dart';
 import '../../../../utilities/baseutitiles.dart';
 import '../../../../utilities/common_date_fields.dart';
 import '../../../../utilities/requestconstant.dart';
@@ -32,19 +33,19 @@ class Company_nmr_entryscreen extends StatefulWidget {
 
 class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
   CompanyNmrAttendanceController companyNmrAttendanceController =
-      Get.put(CompanyNmrAttendanceController());
+  Get.put(CompanyNmrAttendanceController());
   ProjectController projectController = Get.put(ProjectController());
   SiteController siteController = Get.put(SiteController());
   CompanyController companyController = Get.put(CompanyController());
   AutoYearWiseNoController autoYearWiseNoController =
-      Get.put(AutoYearWiseNoController());
+  Get.put(AutoYearWiseNoController());
   LoginController loginController = Get.put(LoginController());
   BottomsheetControllers bottomsheetControllers =
-      Get.put(BottomsheetControllers());
+  Get.put(BottomsheetControllers());
   SubcontractorController subcontractorController =
-      Get.put(SubcontractorController());
+  Get.put(SubcontractorController());
   DailyEntriesController dailyEntriesController =
-      Get.put(DailyEntriesController());
+  Get.put(DailyEntriesController());
 
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
 
@@ -72,21 +73,21 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
       }
 
       else if(companyNmrAttendanceController.saveButton.value == RequestConstant.RESUBMIT || companyNmrAttendanceController.saveButton.value == RequestConstant.APPROVAL) {
-          companyNmrAttendanceController.EditListApiValue.forEach((element) {
-            companyNmrAttendanceController.attendId=element.id;
-            companyNmrAttendanceController.Company_EntryNo.text=element.nmrLabourAttendanceNo.toString();
-            companyNmrAttendanceController.Company_EntryDate.text=element.nmrLabourAttendanceDate;
-            projectController.selectedProjectId.value=element.projectId;
-            projectController.projectname.text=element.projectName.toString();
-            siteController.selectedsiteId.value=element.siteId;
-            siteController.Sitename.text=element.siteName.toString();
-            subcontractorController.Subcontractorname.text = element.subContractorName.toString();
-            subcontractorController.selectedSubcontId.value = element.subContractorId;
-            dailyEntriesController.WorkTypeTextController.text = element.workType! == "N" ? "NMR" : element.workType! == "R" ? "Rate" : "";
-            dailyEntriesController.Nmr_Rate.value = element.workType!;
-            companyNmrAttendanceController.Company_EntryRemarks.text=element.remarks.toString();
-          });
-        }
+        companyNmrAttendanceController.EditListApiValue.forEach((element) {
+          companyNmrAttendanceController.attendId=element.id;
+          companyNmrAttendanceController.Company_EntryNo.text=element.nmrLabourAttendanceNo.toString();
+          companyNmrAttendanceController.Company_EntryDate.text=element.nmrLabourAttendanceDate;
+          projectController.selectedProjectId.value=element.projectId;
+          projectController.projectname.text=element.projectName.toString();
+          siteController.selectedsiteId.value=element.siteId;
+          siteController.Sitename.text=element.siteName.toString();
+          subcontractorController.Subcontractorname.text = element.subContractorName.toString();
+          subcontractorController.selectedSubcontId.value = element.subContractorId;
+          dailyEntriesController.WorkTypeTextController.text = element.workType! == "N" ? "NMR" : element.workType! == "R" ? "Rate" : "";
+          dailyEntriesController.Nmr_Rate.value = element.workType!;
+          companyNmrAttendanceController.Company_EntryRemarks.text=element.remarks.toString();
+        });
+      }
       if (!mounted) return;
 
       setState(() {});
@@ -144,9 +145,9 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                         height:
                         BaseUtitiles.getheightofPercentage(context, 4),
                         decoration: BoxDecoration(
-                          borderRadius:
-                          const BorderRadius.all(Radius.circular(10)),
-                          color: Theme.of(context).primaryColor
+                            borderRadius:
+                            const BorderRadius.all(Radius.circular(10)),
+                            color: Theme.of(context).primaryColor
                         ),
                         alignment: Alignment.center,
                         child: Obx(() => Text(
@@ -155,8 +156,8 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                               fontWeight: FontWeight.bold,
                               fontSize: RequestConstant.Lable_Font_SIZE,
                               color:
-                               Colors.white
-                                  ),
+                              Colors.white
+                          ),
                         ))),
                     onTap: () async {
                       if (_formkey.currentState!.validate()) {
@@ -202,18 +203,18 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                               child: const Text(
                                 "Back",
                                 style:
-                                    TextStyle(color: Colors.grey, fontSize: 18),
+                                TextStyle(color: Colors.grey, fontSize: 18),
                               ))
                         ],
                       ),
                     ),
                     Container(
                       margin:
-                          const EdgeInsets.only(top: 2, left: 10, right: 10),
+                      const EdgeInsets.only(top: 2, left: 10, right: 10),
                       child: Card(
                         shape: RoundedRectangleBorder(
                           side:
-                              const BorderSide(color: Colors.white70, width: 1),
+                          const BorderSide(color: Colors.white70, width: 1),
                           borderRadius: BorderRadius.circular(15),
                         ),
                         elevation: 3,
@@ -223,7 +224,7 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                           child: TextFormField(
                             readOnly: true,
                             controller:
-                                companyNmrAttendanceController.Company_EntryNo,
+                            companyNmrAttendanceController.Company_EntryNo,
                             cursorColor: Colors.black,
                             style: const TextStyle(color: Colors.black),
                             decoration: const InputDecoration(
@@ -234,7 +235,7 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                                   color: Colors.grey,
                                   fontSize: RequestConstant.Lable_Font_SIZE),
                               prefixIconConstraints:
-                                  BoxConstraints(minWidth: 0, minHeight: 0),
+                              BoxConstraints(minWidth: 0, minHeight: 0),
                               prefixIcon: Padding(
                                   padding: EdgeInsets.symmetric(
                                       vertical: 8, horizontal: 8),
@@ -251,13 +252,15 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                             .Company_EntryDate.text,
                         controller: companyNmrAttendanceController
                             .Company_EntryDate,
-                        selectable: loginController.user.value.userType != "S",
+                        selectable: true,
                         initialDate: DateTime.tryParse(
                           companyNmrAttendanceController
                               .Company_EntryDate.text,
                         ) ??
                             DateTime.now(),
-                        firstDate: DateTime(2000),
+                        firstDate: (loginController.user.value.userType == "S"
+                            ? DateTime.now().subtract(const Duration(days: 1))
+                            : DateTime(2000)),
                         lastDate: DateTime.now(),
                         onChanged: (date) {
                           setState(() {
@@ -270,11 +273,11 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                     ),
                     Container(
                       margin:
-                          const EdgeInsets.only(top: 2, left: 10, right: 10),
+                      const EdgeInsets.only(top: 2, left: 10, right: 10),
                       child: Card(
                         shape: RoundedRectangleBorder(
                           side:
-                              const BorderSide(color: Colors.white70, width: 1),
+                          const BorderSide(color: Colors.white70, width: 1),
                           borderRadius: BorderRadius.circular(15),
                         ),
                         elevation: 3,
@@ -283,7 +286,7 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                               top: 3, left: 10, bottom: 5),
                           child: TextFormField(
                             autovalidateMode:
-                                AutovalidateMode.always,
+                            AutovalidateMode.always,
                             readOnly: true,
                             controller: projectController.projectname,
                             cursorColor: Colors.black,
@@ -296,7 +299,7 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                                   color: Colors.grey,
                                   fontSize: RequestConstant.Lable_Font_SIZE),
                               prefixIconConstraints:
-                                  BoxConstraints(minWidth: 0, minHeight: 0),
+                              BoxConstraints(minWidth: 0, minHeight: 0),
                               prefixIcon: Padding(
                                   padding: EdgeInsets.symmetric(
                                       vertical: 8, horizontal: 8),
@@ -304,7 +307,7 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                             ),
                             onTap: () async {
                               if (companyNmrAttendanceController
-                                      .saveButton.value ==
+                                  .saveButton.value ==
                                   RequestConstant.SUBMIT) {
                                 await projectController.getProjectList();
                                 bottomsheetControllers.ProjectName(context,
@@ -325,11 +328,11 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                     ),
                     Container(
                       margin:
-                          const EdgeInsets.only(top: 2, left: 10, right: 10),
+                      const EdgeInsets.only(top: 2, left: 10, right: 10),
                       child: Card(
                         shape: RoundedRectangleBorder(
                           side:
-                              const BorderSide(color: Colors.white70, width: 1),
+                          const BorderSide(color: Colors.white70, width: 1),
                           borderRadius: BorderRadius.circular(15),
                         ),
                         elevation: 3,
@@ -338,7 +341,7 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                               top: 3, left: 10, bottom: 5),
                           child: TextFormField(
                             autovalidateMode:
-                                AutovalidateMode.always,
+                            AutovalidateMode.always,
                             readOnly: true,
                             controller: siteController.Sitename,
                             cursorColor: Colors.black,
@@ -351,7 +354,7 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                                   color: Colors.grey,
                                   fontSize: RequestConstant.Lable_Font_SIZE),
                               prefixIconConstraints:
-                                  BoxConstraints(minWidth: 0, minHeight: 0),
+                              BoxConstraints(minWidth: 0, minHeight: 0),
                               prefixIcon: Padding(
                                   padding: EdgeInsets.symmetric(
                                       vertical: 8, horizontal: 8),
@@ -359,7 +362,7 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                             ),
                             onTap: () async {
                               if (companyNmrAttendanceController
-                                      .saveButton.value ==
+                                  .saveButton.value ==
                                   RequestConstant.SUBMIT) {
                                 bottomsheetControllers.SiteName(context,
                                     siteController.getSiteDropdownvalue.value);
@@ -379,11 +382,11 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                     ),
                     Container(
                       margin:
-                          const EdgeInsets.only(top: 2, left: 10, right: 10),
+                      const EdgeInsets.only(top: 2, left: 10, right: 10),
                       child: Card(
                         shape: RoundedRectangleBorder(
                           side:
-                              const BorderSide(color: Colors.white70, width: 1),
+                          const BorderSide(color: Colors.white70, width: 1),
                           borderRadius: BorderRadius.circular(15),
                         ),
                         elevation: 3,
@@ -392,10 +395,10 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                               top: 3, left: 10, bottom: 5),
                           child: TextFormField(
                             autovalidateMode:
-                                AutovalidateMode.always,
+                            AutovalidateMode.always,
                             readOnly: true,
                             controller:
-                                subcontractorController.Subcontractorname,
+                            subcontractorController.Subcontractorname,
                             cursorColor: Colors.black,
                             style: const TextStyle(color: Colors.black),
                             decoration: const InputDecoration(
@@ -406,7 +409,7 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                                   color: Colors.grey,
                                   fontSize: RequestConstant.Lable_Font_SIZE),
                               prefixIconConstraints:
-                                  BoxConstraints(minWidth: 0, minHeight: 0),
+                              BoxConstraints(minWidth: 0, minHeight: 0),
                               prefixIcon: Padding(
                                   padding: EdgeInsets.symmetric(
                                       vertical: 8, horizontal: 8),
@@ -414,7 +417,7 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                             ),
                             onTap: () {
                               if (companyNmrAttendanceController
-                                      .saveButton.value ==
+                                  .saveButton.value ==
                                   RequestConstant.SUBMIT) {
                                 bottomsheetControllers.SubcontractorName(
                                     context,
@@ -436,11 +439,11 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                     ),
                     Container(
                       margin:
-                          const EdgeInsets.only(top: 2, left: 10, right: 10),
+                      const EdgeInsets.only(top: 2, left: 10, right: 10),
                       child: Card(
                         shape: RoundedRectangleBorder(
                           side:
-                              const BorderSide(color: Colors.white70, width: 1),
+                          const BorderSide(color: Colors.white70, width: 1),
                           borderRadius: BorderRadius.circular(15),
                         ),
                         elevation: 3,
@@ -450,9 +453,9 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                           child: TextFormField(
                             readOnly: true,
                             autovalidateMode:
-                                AutovalidateMode.always,
+                            AutovalidateMode.always,
                             controller:
-                                dailyEntriesController.WorkTypeTextController,
+                            dailyEntriesController.WorkTypeTextController,
                             cursorColor: Colors.black,
                             style: const TextStyle(color: Colors.black),
                             decoration: const InputDecoration(
@@ -463,7 +466,7 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                                   color: Colors.grey,
                                   fontSize: RequestConstant.Lable_Font_SIZE),
                               prefixIconConstraints:
-                                  BoxConstraints(minWidth: 0, minHeight: 0),
+                              BoxConstraints(minWidth: 0, minHeight: 0),
                               prefixIcon: Padding(
                                   padding: EdgeInsets.symmetric(
                                       vertical: 8, horizontal: 8),
@@ -479,7 +482,7 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                             },
                             onTap: () {
                               if (companyNmrAttendanceController
-                                      .saveButton.value ==
+                                  .saveButton.value ==
                                   RequestConstant.SUBMIT) {
                                 showDialog(
                                     context: context,
@@ -494,11 +497,11 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                     ),
                     Container(
                       margin:
-                          const EdgeInsets.only(top: 2, left: 10, right: 10),
+                      const EdgeInsets.only(top: 2, left: 10, right: 10),
                       child: Card(
                         shape: RoundedRectangleBorder(
                           side:
-                              const BorderSide(color: Colors.white70, width: 1),
+                          const BorderSide(color: Colors.white70, width: 1),
                           borderRadius: BorderRadius.circular(15),
                         ),
                         elevation: 3,
@@ -507,7 +510,7 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                               top: 3, left: 10, bottom: 5),
                           child: TextFormField(
                             autovalidateMode:
-                                AutovalidateMode.always,
+                            AutovalidateMode.always,
                             readOnly: false,
                             controller: companyNmrAttendanceController
                                 .Company_EntryRemarks,
@@ -521,7 +524,7 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                                   color: Colors.grey,
                                   fontSize: RequestConstant.Lable_Font_SIZE),
                               prefixIconConstraints:
-                                  BoxConstraints(minWidth: 0, minHeight: 0),
+                              BoxConstraints(minWidth: 0, minHeight: 0),
                               prefixIcon: Padding(
                                   padding: EdgeInsets.symmetric(
                                       vertical: 8, horizontal: 8),
@@ -579,7 +582,7 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
               ),
               Obx(() => Visibility(
                   visible: companyNmrAttendanceController
-                          .cmpNmr_getDbDetList.value.isEmpty
+                      .cmpNmr_getDbDetList.value.isEmpty
                       ? false
                       : true,
                   child: Container(
@@ -602,7 +605,7 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                             children: [
                               Container(
                                   height:
-                                      MediaQuery.of(context).size.height * 1,
+                                  MediaQuery.of(context).size.height * 1,
                                   width: MediaQuery.of(context).size.width,
                                   child: SingleChildScrollView(
                                     controller: scrollController,
@@ -634,7 +637,7 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                                         width: 60,
                                         decoration: BoxDecoration(
                                             borderRadius:
-                                                BorderRadius.circular(10),
+                                            BorderRadius.circular(10),
                                             color: Colors.grey),
                                       ),
                                     ],
@@ -765,15 +768,15 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                     child: StatefulBuilder(
                       builder: (context, setState) => TextButton(
                         onPressed: () async {
+                          await companyNmrAttendanceController
+                              .getcmpNMRTablesDatas();
+                          if (await BaseUtitiles.checkNetworkAndShowLoader(context)) {
                             await companyNmrAttendanceController
-                                .getcmpNMRTablesDatas();
-                            if (await BaseUtitiles.checkNetworkAndShowLoader(context)) {
-                              await companyNmrAttendanceController
-                                  .SaveAPI(
-                                context,
-                                companyNmrAttendanceController.attendId,
-                              );
-                            }
+                                .SaveAPI(
+                              context,
+                              companyNmrAttendanceController.attendId,
+                            );
+                          }
                         },
                         child: Text(
                           companyNmrAttendanceController.saveButton.value,
@@ -796,313 +799,454 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
     );
   }
 
+
   Widget ListDetails(BuildContext context, ScrollController scrollController) {
+
+    final primaryColor = Theme.of(context).primaryColor;
+
+    InputDecoration fieldDecoration() {
+      return InputDecoration(
+        filled: true,
+        fillColor: primaryColor.withOpacity(0.035),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 8,
+          vertical: 8,
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(
+            color: primaryColor.withOpacity(0.50),
+          ),
+          borderRadius: BorderRadius.circular(6),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderSide: BorderSide(
+            color: primaryColor,
+            width: 1.3,
+          ),
+          borderRadius: BorderRadius.circular(6),
+        ),
+      );
+    }
+
+    Widget horizontalInput({
+      required String label,
+      required Widget field,
+      double labelWidth = 58,
+    }) {
+      return Row(
+        children: [
+          SizedBox(
+            width: labelWidth,
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 12,
+                color: Colors.black87,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+          Expanded(child: field),
+        ],
+      );
+    }
+
+    Widget inputField({
+      required TextEditingController controller,
+      bool readOnly = false,
+      bool numeric = false,
+      VoidCallback? onTap,
+      ValueChanged<String>? onChanged,
+    }) {
+      return SizedBox(
+        height: 30,
+        child: TextField(
+          readOnly: readOnly,
+          controller: controller,
+          cursorColor: primaryColor,
+          textAlign: TextAlign.center,
+          keyboardType: numeric
+              ? (Platform.isAndroid
+              ? const TextInputType.numberWithOptions(decimal: true)
+              : TextInputType.text)
+              : TextInputType.multiline,
+          inputFormatters: numeric
+              ? [
+            TextInputFormatter.withFunction((oldValue, newValue) {
+              return RegExp(r'^\d*\.?\d{0,2}$')
+                  .hasMatch(newValue.text)
+                  ? newValue
+                  : oldValue;
+            }),
+          ]
+              : [],
+          decoration: fieldDecoration(),
+          style: TextStyle(
+            color: Colors.black87,
+            fontSize: RequestConstant.ALERT_Font_SIZE,
+          ),
+          onTap: onTap,
+          onChanged: onChanged,
+        ),
+      );
+    }
+
     return SingleChildScrollView(
-        controller: scrollController,
-        child: Column(
-          children: [
-            SizedBox(height: BaseUtitiles.getheightofPercentage(context, 2)),
-            Container(
-              height: MediaQuery.of(context).size.height * 0.79,
-              child: Obx(() => ListView.builder(
+      controller: scrollController,
+      child: Column(
+        children: [
+          SizedBox(
+            height: BaseUtitiles.getheightofPercentage(context, 2),
+          ),
+
+          Container(
+            height: MediaQuery.of(context).size.height * 0.79,
+            child: Obx(
+                  () => ListView.builder(
                 shrinkWrap: true,
-                // padding: EdgeInsets.only(bottom: 50   ),
-                physics: BouncingScrollPhysics(),
-                itemCount: companyNmrAttendanceController.cmpNmr_getDbDetList.value.length,
+                physics: const BouncingScrollPhysics(),
+                itemCount: companyNmrAttendanceController
+                    .cmpNmr_getDbDetList.value.length,
                 itemBuilder: (BuildContext context, int index) {
-                  companyNmrAttendanceController
-                      .textControllersInitiate();
+
+                  companyNmrAttendanceController.textControllersInitiate();
+
+                  final item = companyNmrAttendanceController
+                      .cmpNmr_getDbDetList.value[index];
+
                   return Container(
-                    margin: EdgeInsets.only(left: 5, right: 5, bottom: 10, top: 0),
-                    child: Column(
-                      children: <Widget>[
-                        Card(
-                          color: Colors.white,
-                          elevation: 5,
-                          margin: EdgeInsets.only(left: 5, right: 5,top: 0),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceAround,
-                            children: <Widget>[
-                              Container(
-                                margin: EdgeInsets.all(5),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: <Widget>[
-                                    Expanded(
-                                      flex: 5,
+                    margin: const EdgeInsets.only(
+                      left: 5,
+                      right: 5,
+                      bottom: 10,
+                    ),
+                    child: Card(
+                      elevation: 2,
+                      color: Colors.white,
+                      margin: EdgeInsets.zero,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        side: BorderSide(
+                          color: primaryColor.withOpacity(0.15),
+                        ),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(10),
+                        child: Column(
+                          children: [
+
+                            // LABOUR HEADER
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 8,
+                              ),
+                              decoration: BoxDecoration(
+                                color: primaryColor.withOpacity(0.055),
+                                borderRadius: BorderRadius.circular(7),
+                              ),
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                      CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          item.labourName.toString(),
+                                          style: TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            fontSize:
+                                            RequestConstant.ALERT_Font_SIZE,
+                                            color: Colors.black87,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 3),
+                                        Text(
+                                          item.categaryName.toString(),
+                                          style: TextStyle(
+                                            fontSize: RequestConstant
+                                                .Dropdown_Font_SIZE,
+                                            color: primaryColor,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+
+                                  if (!AppClient.isRishi)
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 9,
+                                        vertical: 6,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Colors.red.withOpacity(0.07),
+                                        borderRadius: BorderRadius.circular(6),
+                                      ),
                                       child: Text(
-                                        companyNmrAttendanceController.cmpNmr_getDbDetList.value[index].labourName.toString(),
-                                        style: TextStyle(
-                                            fontWeight:
-                                            FontWeight
-                                                .bold,
-                                            fontSize: RequestConstant.ALERT_Font_SIZE,
-                                            color:Colors.black),
+                                        "₹ ${item.wages}",
+                                        style: const TextStyle(
+                                          color: Colors.red,
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 12,
+                                        ),
                                       ),
                                     ),
-                                    Expanded(flex: 1,
-                                      child: Text(
-                                        "   ${companyNmrAttendanceController
-                                            .cmpNmr_getDbDetList.value[index].categaryName
-                                            .toString()}",
-                                        style: TextStyle(
-                                          fontSize: RequestConstant.ALERT_Font_SIZE,
-                                          color: Theme.of(context).primaryColor,fontWeight:
-                                        FontWeight
-                                            .bold,),
-                                      ),
-                                    ),
-                                    Expanded(flex: 3,
-                                      child: Text(
-                                        "  ( ₹ ${companyNmrAttendanceController
-                                            .cmpNmr_getDbDetList.value[index].wages
-                                            .toString()} ) ",
-                                        style: TextStyle(
-                                          fontSize: RequestConstant.ALERT_Font_SIZE,
-                                          color: Colors.red,fontWeight:
-                                        FontWeight
-                                            .bold,),
-                                      ),
-                                    ),
-                                    InkWell(
-                                      onTap: () {
-                                        showDialog(
-                                          context:
-                                          context,
-                                          builder:
-                                              (context) =>
-                                              AlertDialog(
-                                                title:
-                                                const Text(
-                                                  RequestConstant.DO_YOU_WANT_DELETE,
-                                                  style:
-                                                  TextStyle(color: Colors.black),
-                                                ),
-                                                actions: <Widget>[
-                                                  Container(
-                                                    margin: const EdgeInsets.only(left: 20, right: 20),
-                                                    child: IntrinsicHeight(
-                                                      child: Row(
-                                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                        children: [
-                                                          Expanded(
-                                                            child: TextButton(
-                                                              onPressed: () {
-                                                                Navigator.pop(context);
-                                                              },
-                                                              child: const Text(
-                                                                "Cancel",
-                                                                style: TextStyle(
-                                                                  color: Colors.grey,
-                                                                  fontWeight: FontWeight.bold,
-                                                                  fontSize: RequestConstant.Lable_Font_SIZE,
-                                                                ),
-                                                              ),
-                                                            ),
-                                                          ),
-                                                          VerticalDivider(
-                                                            color: Colors.grey.shade400,
-                                                            width: 5,
-                                                            thickness: 2,
-                                                            indent: 15,
-                                                            endIndent: 15,
-                                                          ),
-                                                          Expanded(
-                                                            child: TextButton(
-                                                            onPressed: () {
-                                        companyNmrAttendanceController
-                                            .deleteParticularList(
-                                        companyNmrAttendanceController
-                                            .cmpNmr_getDbDetList
-                                            .value[index]);
-                                        companyNmrAttendanceController
-                                            .cmpNmr_getDbDetList
-                                            .remove(
-                                        companyNmrAttendanceController
-                                            .cmpNmr_getDbDetList
-                                            .value[index]);
-                                        companyNmrAttendanceController
-                                            .getcmpNMRTablesDatas();
-                                        Navigator.pop(context);
-                                        },
-                                                                child: const Text("Delete", style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold, fontSize: RequestConstant.Lable_Font_SIZE))),
-                                                          )
-                                                        ],
+
+                                  const SizedBox(width: 8),
+
+                                  InkWell(
+                                    borderRadius: BorderRadius.circular(20),
+                                    onTap: () {
+                                      showDialog(
+                                        context: context,
+                                        builder: (dialogContext) {
+                                          return AlertDialog(
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                              BorderRadius.circular(12),
+                                            ),
+                                            title: const Text(
+                                              RequestConstant
+                                                  .DO_YOU_WANT_DELETE,
+                                              style: TextStyle(
+                                                color: Colors.black,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
+                                            actions: [
+                                              Row(
+                                                children: [
+                                                  Expanded(
+                                                    child: TextButton(
+                                                      onPressed: () {
+                                                        Navigator.pop(
+                                                            dialogContext);
+                                                      },
+                                                      child: const Text(
+                                                        "Cancel",
+                                                        style: TextStyle(
+                                                          color: Colors.grey,
+                                                          fontWeight:
+                                                          FontWeight.bold,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Expanded(
+                                                    child: TextButton(
+                                                      onPressed: () {
+                                                        companyNmrAttendanceController
+                                                            .deleteParticularList(
+                                                            item);
+
+                                                        companyNmrAttendanceController
+                                                            .cmpNmr_getDbDetList
+                                                            .remove(item);
+
+                                                        companyNmrAttendanceController
+                                                            .getcmpNMRTablesDatas();
+
+                                                        Navigator.pop(
+                                                            dialogContext);
+                                                      },
+                                                      child: const Text(
+                                                        "Delete",
+                                                        style: TextStyle(
+                                                          color: Colors.red,
+                                                          fontWeight:
+                                                          FontWeight.bold,
+                                                        ),
                                                       ),
                                                     ),
                                                   ),
                                                 ],
                                               ),
-                                        );
-                                      },
-                                      child: const Icon(
-                                          Icons
-                                              .remove_circle,
-                                          color: Colors
-                                              .red),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Container(
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: <Widget>[
-                                    Container(
-                                        margin: EdgeInsets.only(left: 5),
-                                        child: Text(
-                                          "Status ",
-                                          style: TextStyle(
-                                            fontSize: RequestConstant.Dropdown_Font_SIZE,
-                                            color: Colors.black),
-                                        )),
-                                    Container(
-                                      margin: EdgeInsets.only(top: 5, right: 5),
-                                      height: BaseUtitiles.getheightofPercentage(
-                                          context, 4),
-                                      width: BaseUtitiles.getWidthtofPercentage(
-                                          context, 24),
-                                      child: TextField(
-                                        readOnly: true,
-                                        cursorColor: Theme.of(context).primaryColor,
-                                        textAlign: TextAlign.center,
-                                        controller: companyNmrAttendanceController
-                                            .statusText[index],
-                                        keyboardType: Platform.isAndroid ? TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
-
-                                        inputFormatters: [
-                                          TextInputFormatter.withFunction((oldValue, newValue) {
-                                            return RegExp(r'^\d*\.?\d{0,2}$').hasMatch(newValue.text)
-                                                ? newValue
-                                                : oldValue;
-                                          }),
-                                        ],
-                                        decoration: InputDecoration(
-                                          contentPadding:
-                                          EdgeInsets.fromLTRB(5.0, 0.0, 5.0, 0.0),
-                                          focusedBorder: OutlineInputBorder(borderSide: BorderSide(color:  Colors.grey), borderRadius: const BorderRadius.all(Radius.circular(5))),
-                                          enabledBorder: const OutlineInputBorder(borderSide: BorderSide(color: Colors.grey), borderRadius: BorderRadius.all(Radius.circular(5))),
-                                        ),
-                                        style: TextStyle(color: Theme.of(context).primaryColor,fontSize: RequestConstant.ALERT_Font_SIZE,fontWeight: FontWeight.bold),
-                                        onTap: () async {
-                                          await companyNmrAttendanceController.getLabourStatusList();
-                                          showDialog(
-                                              context: context,
-                                              builder: (BuildContext context) {
-                                                return StatusAlert(
-                                                    value:
-                                                    companyNmrAttendanceController
-                                                        .cmpNmr_getDbDetList
-                                                        .value[index]
-                                                        .labourId);
-                                              });
+                                            ],
+                                          );
                                         },
+                                      );
+                                    },
+                                    child: const Padding(
+                                      padding: EdgeInsets.all(3),
+                                      child: Icon(
+                                        Icons.delete_outline,
+                                        color: Colors.red,
+                                        size: 22,
                                       ),
                                     ),
-                                    Container(
-                                        margin: EdgeInsets.only(left: 5),
-                                        child: Text(
-                                          "OT Hrs",
-                                          style: TextStyle(
-                                            fontSize: RequestConstant.Dropdown_Font_SIZE,
-                                            color: Colors.black),
-                                        )),
-                                    Container(
-                                      margin: EdgeInsets.only(top: 5, right: 5),
-                                      height: BaseUtitiles.getheightofPercentage(
-                                          context, 4),
-                                      width: BaseUtitiles.getWidthtofPercentage(
-                                          context, 22),
-                                      child: TextField(
-                                        cursorColor: Theme.of(context).primaryColor,
-                                        textAlign: TextAlign.center,
-                                        controller: companyNmrAttendanceController
-                                            .oThrsText[index],
-                                        keyboardType: Platform.isAndroid ? TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
+                                  ),
+                                ],
+                              ),
+                            ),
 
-                                        inputFormatters: [
-                                          TextInputFormatter.withFunction((oldValue, newValue) {
-                                            return RegExp(r'^\d*\.?\d{0,2}$').hasMatch(newValue.text)
-                                                ? newValue
-                                                : oldValue;
-                                          }),
-                                        ],
-                                        decoration: InputDecoration(
-                                          contentPadding:
-                                          EdgeInsets.fromLTRB(5.0, 0.0, 5.0, 0.0),
-                                          focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).primaryColor), borderRadius: const BorderRadius.all(Radius.circular(5))),
-                                          enabledBorder: const OutlineInputBorder(borderSide: BorderSide(color: Colors.grey), borderRadius: BorderRadius.all(Radius.circular(5))),
+                            const SizedBox(height: 12),
 
-                                        ),
-                                        style: TextStyle(color: Colors.black,),
+                            // STATUS + WAGES / OT HOURS
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: horizontalInput(
+                                    label: "Status",
+                                    field: inputField(
+                                      controller:
+                                      companyNmrAttendanceController
+                                          .statusText[index],
+                                      readOnly: true,
+                                      onTap: () async {
+                                        await companyNmrAttendanceController
+                                            .getLabourStatusList();
+
+                                        showDialog(
+                                          context: context,
+                                          builder: (context) {
+                                            return StatusAlert(
+                                              value: companyNmrAttendanceController
+                                                  .cmpNmr_getDbDetList
+                                                  .value[index]
+                                                  .labourId,
+                                            );
+                                          },
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                ),
+
+                                const SizedBox(width: 10),
+
+                                Expanded(
+                                  child: AppClient.isRishi
+                                      ? horizontalInput(
+                                    label: "Wages",
+                                    field: inputField(
+                                      controller: TextEditingController(
+                                        text: item.wages.toString(),
+                                      ),
+                                      readOnly: true,
+                                      numeric: true,
+                                    ),
+                                  )
+                                      : horizontalInput(
+                                    label: "OT Hrs",
+                                    field: inputField(
+                                      controller:
+                                      companyNmrAttendanceController
+                                          .oThrsText[index],
+                                      numeric: true,
+                                      onChanged: (value) {
+                                        companyNmrAttendanceController
+                                            .updateDBTables();
+                                      },
+                                      onTap: () {
+                                        final controller =
+                                        companyNmrAttendanceController
+                                            .oThrsText[index];
+
+                                        if (controller.text == "0.0" ||
+                                            controller.text == "0") {
+                                          controller.clear();
+                                        }
+                                      },
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+
+                            // MORNING OT + EVENING OT
+                            if (AppClient.isRishi) ...[
+                              const SizedBox(height: 12),
+
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: horizontalInput(
+                                      label: "Mrg OT\n(Hrs)",
+                                      field: inputField(
+                                        controller:
+                                        companyNmrAttendanceController
+                                            .mrgOThrsText[index],
+                                        numeric: true,
                                         onChanged: (value) {
                                           companyNmrAttendanceController
                                               .updateDBTables();
                                         },
-                                        onTap: (){
-                                          if(companyNmrAttendanceController.oThrsText[index].text=="0.0"||companyNmrAttendanceController.oThrsText[index].text=="0"){
-                                            companyNmrAttendanceController.oThrsText[index].text="";
+                                        onTap: () {
+                                          final controller =
+                                          companyNmrAttendanceController
+                                              .mrgOThrsText[index];
+
+                                          if (controller.text == "0.0" ||
+                                              controller.text == "0") {
+                                            controller.clear();
                                           }
                                         },
                                       ),
                                     ),
-                                  ],
-                                ),
-                              ),
-                              SizedBox(height: BaseUtitiles.getheightofPercentage(context, 1)),
-                              Container(
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: <Widget>[
-                                    Container(
-                                        margin: EdgeInsets.only(left: 5),
-                                        child: Text(
-                                          "Remarks",
-                                          style: TextStyle(
-                                            fontSize: RequestConstant.Dropdown_Font_SIZE,
-                                            color: Colors.black),
-                                        )),
-                                    Container(
-                                      margin: EdgeInsets.only(
-                                          top: 5, right: 5, bottom: 5),
-                                      height: BaseUtitiles.getheightofPercentage(
-                                          context, 4),
-                                      width: BaseUtitiles.getWidthtofPercentage(
-                                          context, 74),
-                                      child: TextField(
-                                        cursorColor: Theme.of(context).primaryColor,
-                                        textAlign: TextAlign.center,
-                                        controller: companyNmrAttendanceController
-                                            .remarksText[index],
-                                        keyboardType: TextInputType.multiline,
-                                        decoration: InputDecoration(
-                                          contentPadding:
-                                          EdgeInsets.fromLTRB(5.0, 0.0, 5.0, 0.0),
-                                          focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).primaryColor), borderRadius: const BorderRadius.all(Radius.circular(5))),
-                                          enabledBorder: const OutlineInputBorder(borderSide: BorderSide(color: Colors.grey), borderRadius: BorderRadius.all(Radius.circular(5))),
+                                  ),
 
-                                        ),
-                                        style: TextStyle(color: Colors.black,),
+                                  const SizedBox(width: 10),
+
+                                  Expanded(
+                                    child: horizontalInput(
+                                      label: "Evg OT\n(Hrs)",
+                                      field: inputField(
+                                        controller:
+                                        companyNmrAttendanceController
+                                            .evgOThrsText[index],
+                                        numeric: true,
                                         onChanged: (value) {
                                           companyNmrAttendanceController
                                               .updateDBTables();
                                         },
+                                        onTap: () {
+                                          final controller =
+                                          companyNmrAttendanceController
+                                              .evgOThrsText[index];
+
+                                          if (controller.text == "0.0" ||
+                                              controller.text == "0") {
+                                            controller.clear();
+                                          }
+                                        },
                                       ),
                                     ),
-                                  ],
-                                ),
+                                  ),
+                                ],
                               ),
-                              SizedBox(height: BaseUtitiles.getheightofPercentage(context, 1)),
                             ],
-                          ),
+
+                            const SizedBox(height: 12),
+
+                            // REMARKS
+                            horizontalInput(
+                              label: "Remarks",
+                              labelWidth: 65,
+                              field: inputField(
+                                controller: companyNmrAttendanceController
+                                    .remarksText[index],
+                                onChanged: (value) {
+                                  companyNmrAttendanceController
+                                      .updateDBTables();
+                                },
+                              ),
+                            ),
+
+                            const SizedBox(height: 3),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
                   );
                 },
-              )),
+              ),
             ),
-          ],
-        ));
+          ),
+        ],
+      ),
+    );
   }
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:vrindhavanacore/controller/nmrweeklybill_controller.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -32,6 +33,7 @@ import '../../controller/mrn_finalapproval_controller.dart';
 import '../../controller/mrn_preapproval_controller.dart';
 import '../../controller/mrn_request_indent_controller.dart';
 import '../../controller/mrnrequest_preIndent_controller.dart';
+import '../../controller/poQtyAmdController.dart';
 import '../../controller/preapproval_controller.dart';
 import '../../controller/repairWorkOrder_controller.dart';
 import '../../controller/reports_controller.dart';
@@ -8084,7 +8086,7 @@ class _PoVerificationState extends State<PoVerification> {
                           bool result =
                           await pendingListController.PO_Approval_DeleteApi(
                               pendingListController
-                                  .mainlist.value[index].PoId!);
+                                  .mainlist.value[index].PoId!,"PO Verification");
                           if (result) {
                             pendingListController.mainlist.removeAt(index);
                             Navigator.of(context).pop();
@@ -9083,7 +9085,530 @@ class _PoApprovalDesignState extends State<PoApprovalDesign> {
                           bool result =
                           await pendingListController.PO_Approval_DeleteApi(
                               pendingListController
-                                  .mainlist.value[index].PoId!);
+                                  .mainlist.value[index].PoId!,"PO Approval");
+                          if (result) {
+                            pendingListController.mainlist.removeAt(index);
+                            Navigator.of(context).pop();
+                            Navigator.of(context).pop();
+                            await pendingListController.getPendingList();
+                          } else {
+                            Navigator.of(context).pop();
+                          }
+                        },
+                        child: const Text("Delete",
+                            style: TextStyle(
+                                color: Colors.red,
+                                fontWeight: FontWeight.bold,
+                                fontSize: RequestConstant.Lable_Font_SIZE))),
+                  )
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+///---------------PO QTY AMENDMENT--------------
+
+class PoQtyAmdDesign extends StatefulWidget {
+  PoQtyAmdDesign(
+      {Key? key,
+        required this.onclickPendingListData,
+        required this.heading,
+        required this.checkheading})
+      : super(key: key);
+  List<OnClickListResult> onclickPendingListData;
+  String heading;
+  String checkheading;
+
+  @override
+  State<PoQtyAmdDesign> createState() => _PoQtyAmdDesignState();
+}
+
+class _PoQtyAmdDesignState extends State<PoQtyAmdDesign> {
+  PendingListController pendingListController =
+  Get.put(PendingListController());
+  TextEditingController editingController = TextEditingController();
+  PoQtyAmdController poQtyAmdController = Get.put(PoQtyAmdController());
+  late List<bool> _isChecked;
+
+  @override
+  void initState() {
+    pendingListController.pendingmainlist.value.clear();
+    pendingListController.pendingmainlist.value = widget.onclickPendingListData;
+    pendingListController.add_PoaprovalListvalue.value.clear();
+    _isChecked = List<bool>.filled(widget.onclickPendingListData.length, false);
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return WillPopScope(
+      onWillPop: () async {
+        await pendingListController.getPendingList();
+        return true;
+      },
+      child: SafeArea(
+        top: false,
+        child: Scaffold(
+          backgroundColor: Setmybackground,
+          body: GestureDetector(
+            onTap: () {
+              FocusScopeNode currentFocus = FocusScope.of(context);
+              if (!currentFocus.hasPrimaryFocus &&
+                  currentFocus.focusedChild != null) {
+                FocusManager.instance.primaryFocus?.unfocus();
+              }
+            },
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  SizedBox(height: 50),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Container(
+                        margin: EdgeInsets.only(left: 10),
+                        child: Text(
+                          widget.heading.toString(),
+                          style: TextStyle(
+                              fontSize: 14, fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
+                        flex: 4,
+                        child: Container(
+                          margin:
+                          EdgeInsets.only(top: 10, left: 15, bottom: 10),
+                          child: TextField(
+                            cursorColor: Theme.of(context).primaryColor,
+                            controller: editingController,
+                            decoration: InputDecoration(
+                              filled: true,
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(10),
+                                borderSide: BorderSide.none,
+                              ),
+                              prefixIcon: const Icon(
+                                Icons.search,
+                                color: Colors.black,
+                              ),
+                              hintText: "search..",
+                              hintStyle: TextStyle(color: Colors.black),
+                              isDense: true,
+                              fillColor: Setmybackground,
+                            ),
+                            onEditingComplete: () {
+                              FocusScope.of(context).unfocus();
+                            },
+                            textInputAction: TextInputAction.search,
+                            onChanged: (value) {
+                              setState(() {
+                                pendingListController.mainlist.value =
+                                    BaseUtitiles
+                                        .filterSearchResults_PendingList(
+                                        value,
+                                        pendingListController
+                                            .pendingmainlist);
+                              });
+                            },
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 2,
+                        child: TextButton(
+                            onPressed: () {
+                              Navigator.pop(context);
+                            },
+                            child: Text(
+                              "Back",
+                              style:
+                              TextStyle(color: Colors.grey, fontSize: 15),
+                            )),
+                      )
+                    ],
+                  ),
+                  Container(
+                    margin: EdgeInsets.only(left: 6, right: 6),
+                    height: BaseUtitiles.getheightofPercentage(context, 80),
+                    child: ListView.builder(
+                        padding: EdgeInsets.only(
+                            bottom: BaseUtitiles.getheightofPercentage(
+                                context, 10)),
+                        physics: BouncingScrollPhysics(),
+                        itemCount: pendingListController.mainlist.length,
+                        itemBuilder: (context, index) {
+                          return InkWell(
+                            onTap: () {
+                              poQtyAmdController.getPoQtyAmdMas(pendingListController
+                                  .mainlist
+                                  .value[index].id, widget.checkheading, context,pendingListController
+                                  .mainlist
+                                  .value[index].against);
+                            },
+                            child: Container(
+                              margin: EdgeInsets.only(left: 3, right: 3),
+                              child: Card(
+                                elevation: 5,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(20.0),
+                                ),
+                                child: Container(
+                                  margin: EdgeInsets.all(3),
+                                  child: Column(
+                                    mainAxisAlignment:
+                                    MainAxisAlignment.spaceAround,
+                                    crossAxisAlignment:
+                                    CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      Row(
+                                        mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                        children: <Widget>[
+                                          Container(
+                                            margin: EdgeInsets.only(left: 10),
+                                            child: Row(
+                                              children: [
+                                                ConstIcons.list_date,
+                                                Text(
+                                                  pendingListController
+                                                      .mainlist
+                                                      .value[index]
+                                                      .poAmdDate
+                                                      .toString(),
+                                                  style: TextStyle(
+                                                      color: Theme.of(context)
+                                                          .primaryColor,
+                                                      fontWeight:
+                                                      FontWeight.bold),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                          Container(
+                                            margin: EdgeInsets.only(right: 10),
+                                            child: Text(
+                                              pendingListController.mainlist
+                                                  .value[index].amdNo
+                                                  .toString(),
+                                              style: TextStyle(
+                                                  fontWeight: FontWeight.bold),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      SizedBox(height: 5),
+                                      Row(
+                                        children: <Widget>[
+                                          Container(
+                                            margin: EdgeInsets.only(
+                                                top: 5, left: 10),
+                                            child: Text(""),
+                                          ),
+                                          Expanded(
+                                              flex: 3,
+                                              child: Text(
+                                                "PO NO",
+                                                style: TextStyle(
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Colors.black,
+                                                ),
+                                              )),
+                                          Expanded(
+                                              flex: 8,
+                                              child: Text(
+                                                pendingListController.mainlist
+                                                    .value[index].PONo
+                                                    .toString(),
+                                                style: TextStyle(
+                                                  color: Colors.black,
+                                                ),
+                                              )),
+                                        ],
+                                      ),
+                                      SizedBox(height: 5),
+                                      Row(
+                                        children: <Widget>[
+                                          Container(
+                                            margin: EdgeInsets.only(
+                                                top: 5, left: 10),
+                                            child: Text(""),
+                                          ),
+                                          Expanded(
+                                              flex: 3,
+                                              child: Text(
+                                                "PO Date",
+                                                style: TextStyle(
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Colors.black,
+                                                ),
+                                              )),
+                                          Expanded(
+                                              flex: 8,
+                                              child: Text(
+                                                pendingListController.mainlist
+                                                    .value[index].date
+                                                    .toString(),
+                                                style: TextStyle(
+                                                  color: Colors.black,
+                                                ),
+                                              )),
+                                        ],
+                                      ),
+                                      SizedBox(height: 5),
+                                      Row(
+                                        children: <Widget>[
+                                          Container(
+                                            margin: EdgeInsets.only(
+                                                top: 5, left: 10),
+                                            child: Text(""),
+                                          ),
+                                          Expanded(
+                                              flex: 3,
+                                              child: Text(
+                                                "Project",
+                                                style: TextStyle(
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Colors.black,
+                                                ),
+                                              )),
+                                          Expanded(
+                                              flex: 8,
+                                              child: Text(
+                                                pendingListController.mainlist
+                                                    .value[index].ProjectName
+                                                    .toString(),
+                                                style: TextStyle(
+                                                  color: Colors.black,
+                                                ),
+                                              )),
+                                        ],
+                                      ),
+                                      SizedBox(height: 5),
+                                      Row(
+                                        children: <Widget>[
+                                          Container(
+                                            margin: EdgeInsets.only(
+                                                top: 5, left: 10),
+                                            child: Text(""),
+                                          ),
+                                          Expanded(
+                                              flex: 3,
+                                              child: Text(
+                                                "Site",
+                                                style: TextStyle(
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Colors.black,
+                                                ),
+                                              )),
+                                          Expanded(
+                                              flex: 8,
+                                              child: Text(
+                                                pendingListController.mainlist
+                                                    .value[index].SiteName
+                                                    .toString(),
+                                                style: TextStyle(
+                                                  color: Colors.black,
+                                                ),
+                                              )),
+                                        ],
+                                      ),
+                                      SizedBox(height: 5),
+                                      Row(
+                                        children: <Widget>[
+                                          Container(
+                                            margin: EdgeInsets.only(
+                                                top: 5, left: 10),
+                                            child: Text(""),
+                                          ),
+                                          Expanded(
+                                              flex: 3,
+                                              child: Text(
+                                                "Supplier",
+                                                style: TextStyle(
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Colors.black,
+                                                ),
+                                              )),
+                                          Expanded(
+                                              flex: 8,
+                                              child: Text(
+                                                pendingListController.mainlist
+                                                    .value[index].supplierName
+                                                    .toString(),
+                                                style: TextStyle(
+                                                  color: Colors.black,
+                                                ),
+                                              )),
+                                        ],
+                                      ),
+                                      SizedBox(height: 5),
+                                      Row(
+                                        children: <Widget>[
+                                          Container(
+                                            margin: EdgeInsets.only(
+                                                top: 5, left: 10),
+                                            child: Text(""),
+                                          ),
+                                          Expanded(
+                                              flex: 3,
+                                              child: Text(
+                                                "Against",
+                                                style: TextStyle(
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Colors.black,
+                                                ),
+                                              )),
+                                          Expanded(
+                                              flex: 8,
+                                              child: Text(
+                                                    pendingListController
+                                                        .mainlist
+                                                        .value[index]
+                                                        .against
+                                                        .toString(),
+                                                style: TextStyle(
+                                                  color: Colors.black,
+                                                ),
+                                              )),
+                                        ],
+                                      ),
+                                      SizedBox(height: 5),
+                                      Divider(thickness: 1),
+                                      Row(
+                                        children: <Widget>[
+                                          Container(
+                                            margin: EdgeInsets.only(
+                                                top: 5, left: 10, bottom: 10),
+                                            child: Text(""),
+                                          ),
+                                          Text(
+                                            "Prepared By       ",
+                                            style: TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.black,
+                                            ),
+                                          ),
+                                          Expanded(
+                                              flex: 7,
+                                              child: Text(
+                                                pendingListController.mainlist
+                                                    .value[index].preparebyname
+                                                    .toString(),
+                                                style: TextStyle(
+                                                  color: Colors.black,
+                                                ),
+                                              )),
+                                          Expanded(
+                                              flex: 5,
+                                              child: InkWell(
+                                                child: Row(
+                                                  mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                                  children: [
+                                                    Container(
+                                                        margin: EdgeInsets.only(
+                                                            left: 15),
+                                                        child: Text("Delete",
+                                                            style: TextStyle(
+                                                              fontWeight:
+                                                              FontWeight
+                                                                  .bold,
+                                                              color: Colors.red,
+                                                            ))),
+                                                  ],
+                                                ),
+                                                onTap: () {
+                                                  setState(() {
+                                                    deleteAlert(context, index);
+                                                  });
+                                                  // pendingListController.GetDetDetails("MRN VERIFICATION",pendingListController.mainlist.value[index].id!,pendingListController.mainlist.value[index].no.toString(),context);
+                                                },
+                                              )),
+                                          SizedBox(width: 5),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          );
+                        }),
+                  ),
+                  SizedBox(height: 20)
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future deleteAlert(BuildContext context, int index) async {
+    return await showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text('Alert!'),
+            Container(
+              child: Text(
+                pendingListController.mainlist.value[index].PurchaseOrdNo
+                    .toString(),
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 15,
+                  color: Theme.of(context).primaryColor,
+                ),
+              ),
+            ),
+          ],
+        ),
+        content: const Text('Do you want to Delete?'),
+        actions: [
+          Container(
+            margin: const EdgeInsets.only(left: 20, right: 20),
+            child: IntrinsicHeight(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: TextButton(
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
+                        child: const Text("Cancel",
+                            style: TextStyle(
+                                color: Colors.grey,
+                                fontWeight: FontWeight.bold,
+                                fontSize: RequestConstant.Lable_Font_SIZE))),
+                  ),
+                  VerticalDivider(
+                    color: Colors.grey.shade400,
+                    width: 5,
+                    thickness: 2,
+                    indent: 15,
+                    endIndent: 15,
+                  ),
+                  Expanded(
+                    child: TextButton(
+                        onPressed: () async {
+                          bool result =
+                          await pendingListController.PO_Approval_DeleteApi(
+                              pendingListController
+                                  .mainlist.value[index].PoId!,"PO QtyAmd");
                           if (result) {
                             pendingListController.mainlist.removeAt(index);
                             Navigator.of(context).pop();
@@ -15162,15 +15687,26 @@ class _StaffRequisitionVerifyState extends State<StaffRequisitionVerify> {
                         physics: BouncingScrollPhysics(),
                         itemCount: pendingListController.mainlist.length,
                         itemBuilder: (context, index) {
+
                           final isHalfDay = pendingListController
                               .mainlist.value[index].isHalfDay ??
                               false;
+
                           return InkWell(
                             onTap: () async {
                               requisitionSlipController.remarksValue.text = "";
+
+                              final int PaidLeaveVal = pendingListController.mainlist.value[index].paidLeave ?? 0;
+
+                              requisitionSlipController.PaidLeave.text =
+                                  PaidLeaveVal.toString();
+
+                              bool isPaidLeave = PaidLeaveVal > 0;
+
                               showDialog(
                                 context: context,
                                 builder: (BuildContext context) {
+
                                   return GestureDetector(
                                     onTap: () {
                                       FocusScopeNode currentFocus =
@@ -15197,13 +15733,15 @@ class _StaffRequisitionVerifyState extends State<StaffRequisitionVerify> {
                                             maxHeight: MediaQuery.of(context)
                                                 .size
                                                 .height *
-                                                0.8, // Set max height
+                                                0.9, // Set max height
                                             maxWidth: MediaQuery.of(context)
                                                 .size
                                                 .width *
                                                 0.8, // Set max width
                                           ),
-                                          child: IntrinsicHeight(
+                                          child: SingleChildScrollView(
+                                            keyboardDismissBehavior:
+                                            ScrollViewKeyboardDismissBehavior.onDrag,
                                             child: Container(
                                               child: Column(
                                                 crossAxisAlignment:
@@ -15739,77 +16277,220 @@ class _StaffRequisitionVerifyState extends State<StaffRequisitionVerify> {
                                                     ),
                                                   ),
                                                   const SizedBox(height: 15),
-                                                  Container(
-                                                    child: TextFormField(
-                                                      autovalidateMode:
-                                                      AutovalidateMode
-                                                          .onUserInteraction,
-                                                      cursorColor:
-                                                      Theme.of(context)
-                                                          .primaryColor,
-                                                      readOnly: false,
-                                                      style: const TextStyle(
-                                                        fontSize: 14,
-                                                      ),
-                                                      controller:
-                                                      requisitionSlipController
-                                                          .remarksValue,
-                                                      textAlign:
-                                                      TextAlign.center,
-                                                      decoration:
-                                                      InputDecoration(
-                                                        constraints:
-                                                        const BoxConstraints(
-                                                            maxHeight: 70,
-                                                            minHeight: 35),
-                                                        // contentPadding: EdgeInsets.symmetric(vertical: 13,horizontal: 18),
-                                                        contentPadding:
-                                                        EdgeInsets.fromLTRB(
-                                                            5.0,
-                                                            0.0,
-                                                            5.0,
-                                                            0.0),
-                                                        // isDense: false,
-                                                        labelText: widget
-                                                            .checkheading
-                                                            .toString() ==
-                                                            "STAFF L & P VERIFICATION"
-                                                            ? "Remarks"
-                                                            : widget.checkheading
-                                                            .toString() ==
-                                                            "STAFF L & P APPROVAL"
-                                                            ? "Remarks"
-                                                            : "",
-                                                        labelStyle: TextStyle(
-                                                            color:
-                                                            Colors.black),
-                                                        focusedBorder:
-                                                        OutlineInputBorder(
-                                                          borderSide: BorderSide(
-                                                              color: Theme.of(
-                                                                  context)
-                                                                  .primaryColor,
-                                                              width: 1.0),
-                                                        ),
-                                                        enabledBorder:
-                                                        OutlineInputBorder(
-                                                          borderSide: BorderSide(
-                                                              color: Theme.of(
-                                                                  context)
-                                                                  .primaryColor,
-                                                              width: 1.0),
-                                                        ),
-                                                        border:
-                                                        OutlineInputBorder(),
-                                                      ),
-                                                      validator: (value) {
-                                                        if (value!.isEmpty) {
-                                                          return '\u26A0 Please enter Remarks';
-                                                        }
-                                                        return null;
+                                                  Visibility(
+                                                    visible:pendingListController
+                                                        .mainlist
+                                                        .value[
+                                                    index]
+                                                        .requisitionType ==
+                                                        "LEAVE" ||
+                                                        widget
+                                                            .onclickPendingListData[
+                                                        index]
+                                                            .requisitionType ==
+                                                            "COMP OF LEAVE"
+                                                        ? true
+                                                        : false,
+                                                    child: StatefulBuilder(
+                                                      builder: (context, paidLeaveSetState) {
+                                                        return Container(
+                                                          width: double.infinity,
+                                                          padding: const EdgeInsets.fromLTRB(13, 4, 8, 4),
+                                                          decoration: BoxDecoration(
+                                                            color: const Color(0xFFF7F6FF),
+                                                            borderRadius: BorderRadius.circular(14),
+                                                            border: Border.all(
+                                                              color: const Color(0xFFE8E5FF),
+                                                              width: 1,
+                                                            ),
+                                                          ),
+                                                          child: Row(
+                                                            children: [
+                                                              // Paid Leave Icon
+                                                              Container(
+                                                                width: 32,
+                                                                height: 32,
+                                                                decoration: BoxDecoration(
+                                                                  color: const Color(0xFFEAE7FF),
+                                                                  borderRadius: BorderRadius.circular(9),
+                                                                ),
+                                                                child: const Icon(
+                                                                  Icons.event_busy_rounded,
+                                                                  size: 17,
+                                                                  color: Color(0xFF6355E8),
+                                                                ),
+                                                              ),
+
+                                                              const SizedBox(width: 10),
+
+                                                              // Paid Leave TextField
+                                                              Expanded(
+                                                                child: TextFormField(
+                                                                  controller:
+                                                                  requisitionSlipController.PaidLeave,
+
+                                                                  keyboardType: TextInputType.number,
+
+                                                                  inputFormatters: [
+                                                                    FilteringTextInputFormatter.digitsOnly,
+                                                                  ],
+
+                                                                  readOnly: !isPaidLeave,
+
+                                                                  autovalidateMode:
+                                                                  AutovalidateMode.onUserInteraction,
+
+                                                                  cursorColor: Theme.of(context).primaryColor,
+
+                                                                  style: const TextStyle(
+                                                                    fontSize: 13,
+                                                                    color: Color(0xFF252A35),
+                                                                  ),
+
+                                                                  decoration: const InputDecoration(
+                                                                    labelText: "Paid Leave",
+                                                                    // hintText: "Enter paid leave",
+                                                                    labelStyle: TextStyle(
+                                                                      fontSize: 11,
+                                                                      color: Color(0xFF756BE8),
+                                                                    ),
+                                                                    border: InputBorder.none,
+                                                                    isDense: true,
+                                                                    contentPadding: EdgeInsets.zero,
+                                                                  ),
+
+                                                                  validator: (value) {
+                                                                    if (isPaidLeave &&
+                                                                        (value == null || value.isEmpty)) {
+                                                                      return "Please enter Paid Leave";
+                                                                    }
+
+                                                                    return null;
+                                                                  },
+
+                                                                  onChanged: (value) {
+                                                                    final entered = int.tryParse(value) ?? 0;
+
+                                                                    final totalDays = double.tryParse(
+                                                                      pendingListController.mainlist.value[index].totalLeaveDays.toString(),
+                                                                    ) ??
+                                                                        0;
+
+                                                                    if (entered > totalDays) {
+                                                                      BaseUtitiles.showToast(
+                                                                        "Paid Leave cannot exceed Total Leave Days",
+                                                                      );
+
+                                                                      requisitionSlipController.PaidLeave.text = "0";
+
+                                                                    }
+                                                                  },
+                                                                ),
+                                                              ),
+
+                                                              const SizedBox(width: 8),
+
+                                                              // Checkbox
+                                                              Checkbox(
+                                                                value: isPaidLeave,
+                                                                activeColor: Theme.of(context).primaryColor,
+                                                                checkColor: Colors.white,
+                                                                shape: RoundedRectangleBorder(
+                                                                  borderRadius: BorderRadius.circular(4),
+                                                                ),
+                                                                visualDensity: VisualDensity.compact,
+
+                                                                onChanged: (value) {
+                                                                  paidLeaveSetState(() {
+                                                                    isPaidLeave = value ?? false;
+
+                                                                    if (!isPaidLeave) {
+                                                                      requisitionSlipController.PaidLeave.text = "0";
+                                                                    } else {
+                                                                      requisitionSlipController.PaidLeave.text =
+                                                                          PaidLeaveVal.toString();
+                                                                    }
+                                                                  });
+
+                                                                  pendingListController.mainlist.refresh();
+                                                                },
+                                                              ),
+                                                            ],
+                                                          ),
+                                                        );
                                                       },
                                                     ),
                                                   ),
+                                                  const SizedBox(height: 15,),
+                                                  Container(
+                                                    width: double.infinity,
+                                                    padding: const EdgeInsets.fromLTRB(13, 6, 8, 6),
+                                                    decoration: BoxDecoration(
+                                                      color: const Color(0xFFF5F5F5),
+                                                      borderRadius: BorderRadius.circular(14),
+                                                      border: Border.all(
+                                                        color: const Color(0xFFE0E0E0),
+                                                        width: 1,
+                                                      ),
+                                                    ),
+                                                    child: Row(
+                                                      children: [
+                                                        // Remarks Icon
+                                                        Container(
+                                                          width: 32,
+                                                          height: 32,
+                                                          decoration: BoxDecoration(
+                                                            color: const Color(0xFFE5E5E5),
+                                                            borderRadius: BorderRadius.circular(9),
+                                                          ),
+                                                          child: const Icon(
+                                                            Icons.edit_note_rounded,
+                                                            size: 19,
+                                                            color: Color(0xFF757575),
+                                                          ),
+                                                        ),
+
+                                                        const SizedBox(width: 10),
+
+                                                        // Remarks TextField
+                                                        Expanded(
+                                                          child: TextFormField(
+                                                            controller: requisitionSlipController.remarksValue,
+                                                            keyboardType: TextInputType.multiline,
+                                                            maxLines: 2,
+                                                            minLines: 1,
+                                                            autovalidateMode: AutovalidateMode.onUserInteraction,
+                                                            cursorColor: const Color(0xFF757575),
+                                                            style: const TextStyle(
+                                                              fontSize: 13,
+                                                              color: Color(0xFF252A35),
+                                                            ),
+                                                            decoration: const InputDecoration(
+                                                              labelText: "Remarks",
+                                                              // hintText: "Enter remarks",
+                                                              labelStyle: TextStyle(
+                                                                fontSize: 11,
+                                                                color: Color(0xFF757575),
+                                                              ),
+                                                              hintStyle: TextStyle(
+                                                                fontSize: 12,
+                                                                color: Color(0xFF9E9E9E),
+                                                              ),
+                                                              border: InputBorder.none,
+                                                              isDense: true,
+                                                              contentPadding: EdgeInsets.zero,
+                                                            ),
+                                                            validator: (value) {
+                                                              if (value == null || value.trim().isEmpty) {
+                                                                return "Please enter Remarks";
+                                                              }
+                                                              return null;
+                                                            },
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  )
                                                 ],
                                               ),
                                             ),
@@ -21620,7 +22301,7 @@ class _MachineryVerifyApprovalState extends State<MachineryVerifyApproval> {
                                             margin: EdgeInsets.only(right: 10),
                                             child: Text(
                                               pendingListController.mainlist
-                                                  .value[index].reqOrdNo ?? pendingListController.mainlist
+                                                  .value[index].reqOrdNo.trim() ?? pendingListController.mainlist
                                                   .value[index].workNo ?? pendingListController.mainlist
                                                   .value[index].entryNo,
                                               style: TextStyle(

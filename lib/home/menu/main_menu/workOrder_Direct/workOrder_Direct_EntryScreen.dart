@@ -10,10 +10,12 @@ import '../../../../controller/auto_yrwise_no_controller.dart';
 import '../../../../controller/bottomsheet_Controllers.dart';
 import '../../../../controller/logincontroller.dart';
 import '../../../../controller/projectcontroller.dart';
+import '../../../../controller/reports_controller.dart';
 import '../../../../controller/sitecontroller.dart';
 import '../../../../controller/subcontcontroller.dart';
 import '../../../../controller/workOrderBoq_Controller.dart';
 import '../../../../controller/workorderDirect_Controller.dart';
+import '../../../../utilities/apiconstant.dart';
 import '../../../../utilities/baseutitiles.dart';
 import '../../../../utilities/common_date_fields.dart';
 import '../../../../utilities/requestconstant.dart';
@@ -36,6 +38,7 @@ class _WorkOrdDirectEntryScreenState extends State<WorkOrdDirectEntryScreen> {
   BottomsheetControllers bottomsheetControllers = Get.put(BottomsheetControllers());
   LoginController loginController = Get.put(LoginController());
   WorkOrderBoqController workOrderBoqController = Get.put(WorkOrderBoqController());
+  ReportsController reportsController = Get.put(ReportsController());
 
 
   @override
@@ -54,6 +57,8 @@ class _WorkOrdDirectEntryScreenState extends State<WorkOrdDirectEntryScreen> {
           siteController.selectedsiteId.value = element.siteId;
           subcontractorController.Subcontractorname.text = element.subContractorName.toString();
           subcontractorController.selectedSubcontId.value = element.subContractorId;
+          reportsController.companyName.text = element.companyName;
+          reportsController.selectedCompanyId.value = element.companyId;
           workOrderDirectController.WorkStatusTypeText.text = element.workStatus == "C" ? "Completed" : "Pending";
           workOrderDirectController.WorkOrdActiveTypeText.text = element.active == "Y" ? "Active" : "Inactive";
           workOrderDirectController.PreparedByController.text = element.createdName.toString();
@@ -80,6 +85,8 @@ class _WorkOrdDirectEntryScreenState extends State<WorkOrdDirectEntryScreen> {
         workOrderDirectController.workOrdActTypeID.value = "0";
         workOrderDirectController.WorkStatusTypeText.text = "--SELECT--";
         workOrderDirectController.workOrdStsTypeId.value = "0";
+        reportsController.companyName.text = "--SELECT--";
+        reportsController.selectedCompanyId.value = 0;
         workOrderDirectController.PreparedByController.text = loginController.EmpName();
         workOrderDirectController.RemarksController.text = "";
         workOrderDirectController.createdById.value=0;
@@ -399,6 +406,55 @@ class _WorkOrdDirectEntryScreenState extends State<WorkOrdDirectEntryScreen> {
                                     return WorkOrderType_Alert();
                                   });}
 
+                          },
+                        ),
+                      ),
+                    ),
+                  ),
+                  if(AppClient.isVrindhavana) Container(
+                    margin: EdgeInsets.only(top: 5, left: 10, right: 10),
+                    child: Card(
+                      shape: RoundedRectangleBorder(
+                        side: BorderSide(color: Colors.white70, width: 1),
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      elevation: 3,
+                      child: Padding(
+                        padding:
+                        const EdgeInsets.only(top: 3, left: 10, bottom: 5),
+                        child: TextFormField(
+                          autovalidateMode: AutovalidateMode.always,
+                          readOnly: true,
+                          controller: reportsController.companyName,
+                          cursorColor: Colors.black,
+                          style: const TextStyle(color: Colors.black),
+                          decoration: const InputDecoration(
+                            contentPadding: EdgeInsets.zero,
+                            border: InputBorder.none,
+                            labelText: "Company Name",
+                            labelStyle: TextStyle(
+                                color: Colors.grey,
+                                fontSize: RequestConstant.Lable_Font_SIZE),
+                            prefixIconConstraints:
+                            BoxConstraints(minWidth: 0, minHeight: 0),
+                            prefixIcon: Padding(
+                                padding: EdgeInsets.symmetric(
+                                    vertical: 8, horizontal: 8),
+                                child: ConstIcons.billType
+
+                            ),
+                          ),
+                          validator: (value) {
+                            if (value!.isEmpty ||
+                                value == "--Select--" ||
+                                value == "--SELECT--") {
+                              return '\u26A0 ${RequestConstant.VALIDATE}';
+                            }
+                            return null;
+                          },
+                          onTap: () async {
+                            await reportsController.getCompanyReportList(type: "WorkOrder");
+                            bottomsheetControllers.CompanyName(context, reportsController.getCompanyDropDownvalue.value,type: "cashbook");
                           },
                         ),
                       ),

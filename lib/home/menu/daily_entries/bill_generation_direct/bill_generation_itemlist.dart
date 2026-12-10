@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 
 import '../../../../constants/ui_constant/icons_const.dart';
 import '../../../../controller/billgenerationdirect_controller.dart';
+import '../../../../controller/subcontcontroller.dart';
 import '../../../../utilities/requestconstant.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -21,6 +22,8 @@ class Bill_Generation_Itemlist extends StatefulWidget {
 class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
   BillGenerationDirectController billGenerationDirectController =
       Get.put(BillGenerationDirectController());
+  SubcontractorController subcontractorController =
+  Get.put(SubcontractorController());
 
   @override
   void initState() {
@@ -82,10 +85,10 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                       child: TextFormField(
                         controller: billGenerationDirectController.itemDescController,
                         cursorColor: Colors.black,
-                        // enabled: billGenerationDirectController
-                        //     .ItemGetTableListdata.value.isEmpty,
+                        readOnly: subcontractorController.selectedWorkOrderId.value!=0,
                         style: const TextStyle(color: Colors.black),
                         decoration: const InputDecoration(
+                          floatingLabelBehavior: FloatingLabelBehavior.always,
                           contentPadding: EdgeInsets.zero,
                           border: InputBorder.none,
                           labelText: "Description",
@@ -132,10 +135,10 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                                 controller: billGenerationDirectController
                                     .itemUnitController,
                                 cursorColor: Colors.black,
-                                // enabled: billGenerationDirectController
-                                //     .ItemGetTableListdata.value.isEmpty,
+                                readOnly: subcontractorController.selectedWorkOrderId.value!=0,
                                 style: const TextStyle(color: Colors.black),
                                 decoration: const InputDecoration(
+                                  floatingLabelBehavior: FloatingLabelBehavior.always,
                                   contentPadding: EdgeInsets.zero,
                                   border: InputBorder.none,
                                   labelText: "Unit",
@@ -196,10 +199,10 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                                 controller: billGenerationDirectController
                                     .itemQuantityController,
                                 cursorColor: Colors.black,
-                                // enabled: billGenerationDirectController
-                                //     .ItemGetTableListdata.value.isEmpty,
+                                readOnly: subcontractorController.selectedWorkOrderId.value!=0,
                                 style: const TextStyle(color: Colors.black),
                                 decoration: const InputDecoration(
+                                  floatingLabelBehavior: FloatingLabelBehavior.always,
                                   contentPadding: EdgeInsets.zero,
                                   border: InputBorder.none,
                                   labelText: "Quantity",
@@ -250,11 +253,10 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                                 ],
                                 controller: billGenerationDirectController
                                     .itemRateController,
-                                // enabled: billGenerationDirectController
-                                //     .ItemGetTableListdata.value.isEmpty,
-                                cursorColor: Colors.black,
+                                readOnly: subcontractorController.selectedWorkOrderId.value!=0,                                cursorColor: Colors.black,
                                 style: const TextStyle(color: Colors.black),
                                 decoration: const InputDecoration(
+                                  floatingLabelBehavior: FloatingLabelBehavior.always,
                                   contentPadding: EdgeInsets.zero,
                                   border: InputBorder.none,
                                   labelText: "Rate",
@@ -429,104 +431,124 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
             child: Column(
               children: <Widget>[
                 Container(
-                  margin: const EdgeInsets.only(top: 5, left: 5),
+                  margin: const EdgeInsets.only(top: 0, left: 0, right: 5),
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+                  // decoration: BoxDecoration(
+                  //   color: Theme.of(context).primaryColor.withOpacity(0.05),
+                  //   borderRadius: BorderRadius.circular(8),
+                  // ),
                   child: Row(
-                    children: <Widget>[
+                    children: [
                       Expanded(
-                        flex: 10,
                         child: Text(
-                          billGenerationDirectController.ItemGetTableListdata.value[index].Name.toString(),
+                          billGenerationDirectController
+                              .ItemGetTableListdata.value[index].Name
+                              .toString(),
                           style: TextStyle(
-                              color: Theme.of(context).primaryColor,
-                              fontWeight: FontWeight.bold,
+                            color: Theme.of(context).primaryColor,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 14,
                           ),
                         ),
                       ),
-                      Expanded(
-                        flex: 2,
-                        child: SizedBox(
-                          height: BaseUtitiles.getheightofPercentage(context, 2),
-                          width: BaseUtitiles.getWidthtofPercentage(context, 8),
-                          child: InkWell(
-                            onTap: () {
-                              showDialog(
-                                context: context,
-                                builder: (context) => AlertDialog(
-                                  title: const Text(RequestConstant.DO_YOU_WANT_DELETE),
-                                  actions: <Widget>[
-                                    Container(
-                                      margin: const EdgeInsets.only(left: 20, right: 20),
-                                      child: IntrinsicHeight(
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Expanded(
-                                              child: TextButton(
-                                                  onPressed: () {
-                                                    Navigator.pop(context);
-                                                  },
-                                                  child: const Text("Cancel",
-                                                      style: TextStyle(
-                                                          color: Colors.grey,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          fontSize: RequestConstant
-                                                              .Lable_Font_SIZE))),
-                                            ),
-                                            VerticalDivider(
-                                              color: Colors.grey.shade400,
-                                              //color of divider
-                                              width: 5,
-                                              //width space of divider
-                                              thickness: 2,
-                                              //thickness of divier line
-                                              indent: 15,
-                                              //Spacing at the top of divider.
-                                              endIndent:
-                                                  15, //Spacing at the bottom of divider.
-                                            ),
-                                            Expanded(
-                                              child: TextButton(
-                                                  onPressed: () async {
-                                                    billGenerationDirectController
-                                                        .deleteByIditemlistTableable(
-                                                            billGenerationDirectController
-                                                                .ItemGetTableListdata
-                                                                .value[index]);
-                                                    billGenerationDirectController
-                                                        .ItemGetTableListdata
-                                                        .value
-                                                        .removeAt(index);
-                                                    await billGenerationDirectController
-                                                        .getItemlistTablesDatas();
-                                                    Navigator.pop(context);
-                                                  },
-                                                  child: const Text("Delete",
-                                                      style: TextStyle(
-                                                          color: Colors.red,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          fontSize: RequestConstant
-                                                              .Lable_Font_SIZE))),
-                                            )
-                                          ],
-                                        ),
+
+                      const SizedBox(width: 10),
+
+                      if (subcontractorController.selectedWorkOrderId.value == 0)
+                        InkWell(
+                          borderRadius: BorderRadius.circular(20),
+                          onTap: () {
+                            showDialog(
+                              context: context,
+                              builder: (dialogContext) => AlertDialog(
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                title: const Text(
+                                  RequestConstant.DO_YOU_WANT_DELETE,
+                                  style: TextStyle(fontSize: 16),
+                                ),
+                                actions: [
+                                  TextButton(
+                                    onPressed: () {
+                                      Navigator.pop(dialogContext);
+                                    },
+                                    child: const Text(
+                                      "Cancel",
+                                      style: TextStyle(color: Colors.grey),
+                                    ),
+                                  ),
+                                  TextButton(
+                                    onPressed: () async {
+                                      billGenerationDirectController
+                                          .deleteByIditemlistTableable(
+                                        billGenerationDirectController
+                                            .ItemGetTableListdata.value[index],
+                                      );
+
+                                      billGenerationDirectController
+                                          .ItemGetTableListdata.value
+                                          .removeAt(index);
+
+                                      await billGenerationDirectController
+                                          .getItemlistTablesDatas();
+
+                                      Navigator.pop(dialogContext);
+                                    },
+                                    child: const Text(
+                                      "Delete",
+                                      style: TextStyle(
+                                        color: Colors.red,
+                                        fontWeight: FontWeight.bold,
                                       ),
                                     ),
-                                  ],
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.all(6),
+                            decoration: BoxDecoration(
+                              color: Colors.red.withOpacity(0.08),
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(
+                              Icons.delete_outline,
+                              color: Colors.red,
+                              size: 19,
+                            ),
+                          ),
+                        )
+                      else
+                        Expanded(
+                          child: Align(
+                            alignment: Alignment.centerRight,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 9,
+                                vertical: 5,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.red.withOpacity(0.10),
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                              child: Text(
+                                "Bal Bill Qty: ${billGenerationDirectController.ItemGetTableListdata.value[index].balanceBillQty}",
+                                style: const TextStyle(
+                                  color: Colors.red,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
                                 ),
-                              );
-                            },
-                            child: ConstIcons.cancle,
+                              ),
+                            ),
                           ),
                         ),
-                      ),
                     ],
                   ),
                 ),
                 Container(
-                  margin: const EdgeInsets.only(top: 10, left: 5, right: 5, bottom: 12),
+                  margin: const EdgeInsets.only(top: 0, left: 10, right: 10, bottom: 12),
                   child: Row(
                     children: <Widget>[
                       const Expanded(
@@ -541,11 +563,13 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                           child: SizedBox(
                             height: BaseUtitiles.getheightofPercentage(context, 4),
                             child: TextFormField(
+                                readOnly: subcontractorController.selectedWorkOrderId.value!=0,
                                 controller: billGenerationDirectController.itemlist_ListUnitsController[index],
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(color: Colors.black),
                                 cursorColor: Colors.black,
                                 decoration: InputDecoration(
+                                  floatingLabelBehavior: FloatingLabelBehavior.always,
                                   contentPadding: const EdgeInsets.fromLTRB(5.0, 0.0, 5.0, 0.0),
                                   focusedBorder: OutlineInputBorder(
                                       borderSide: BorderSide(color: Theme.of(context).primaryColor),
@@ -582,7 +606,6 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                                 style: const TextStyle(color: Colors.black),
                                 cursorColor: Colors.black,
                                 keyboardType: Platform.isAndroid ? TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
-
                                 inputFormatters: [
                                   TextInputFormatter.withFunction((oldValue, newValue) {
                                     return RegExp(r'^\d*\.?\d{0,2}$').hasMatch(newValue.text)
@@ -591,6 +614,7 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                                   }),
                                 ],
                                 decoration: InputDecoration(
+                                  floatingLabelBehavior: FloatingLabelBehavior.always,
                                   contentPadding: const EdgeInsets.fromLTRB(5.0, 0.0, 5.0, 0.0),
                                   focusedBorder: OutlineInputBorder(
                                       borderSide: BorderSide(
@@ -609,7 +633,7 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                   ),
                 ),
                 Container(
-                  margin: const EdgeInsets.only(top: 5, left: 5, right: 5, bottom: 12),
+                  margin: const EdgeInsets.only(top: 5, left: 10, right: 10, bottom: 12),
                   child: Row(
                     children: <Widget>[
                       const Expanded(
@@ -624,6 +648,7 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                           child: SizedBox(
                             height: BaseUtitiles.getheightofPercentage(context, 4),
                             child: TextFormField(
+                                readOnly: subcontractorController.selectedWorkOrderId.value!=0,
                                 onTap: (){
                                   if(billGenerationDirectController.itemlist_ListRateController[index].text != "" && billGenerationDirectController.itemlist_ListRateController[index].text != "0" && billGenerationDirectController.itemlist_ListRateController[index].text != "0.0"){
                                     return;
@@ -645,6 +670,7 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                                   }),
                                 ],
                                 decoration: InputDecoration(
+                                  floatingLabelBehavior: FloatingLabelBehavior.always,
                                   contentPadding: const EdgeInsets.fromLTRB(5.0, 0.0, 5.0, 0.0),
                                   focusedBorder: OutlineInputBorder(
                                       borderSide: BorderSide(color: Theme.of(context).primaryColor),
@@ -687,6 +713,7 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                                   }),
                                 ],
                                 decoration: InputDecoration(
+                                  floatingLabelBehavior: FloatingLabelBehavior.always,
                                   contentPadding: const EdgeInsets.fromLTRB(5.0, 0.0, 5.0, 0.0),
                                   focusedBorder: OutlineInputBorder(
                                       borderSide: BorderSide(

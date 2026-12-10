@@ -67,6 +67,8 @@ class Result {
   String? subContractorName;
   String? headItemName;
   String? subHeadItemName;
+  int? companyId;
+  String? companyName;
   String? level3ItemName;
   dynamic? entryTypeName;
   String? headName;
@@ -102,6 +104,8 @@ class Result {
     this.siteName,
     this.createdName,
     this.verifyName,
+    this.companyId,
+    this.companyName,
     this.approveName,
     this.subContractorName,
     this.headItemName,
@@ -138,6 +142,8 @@ class Result {
     approvedBy: json["approvedBy"],
     approveStatus: json["approveStatus"],
     approveDt: json["approveDt"],
+    companyId: json["companyId"],
+    companyName: json["companyName"],
     projectName: json["projectName"],
     siteName: json["siteName"],
     createdName: json["createdName"],
@@ -165,6 +171,8 @@ class Result {
     "workOrderAmount": workOrderAmount,
     "netAmount": netAmount,
     "remarks": remarks,
+    "companyName": companyName,
+    "companyId": companyId,
     "termsCondition": termsCondition,
     "workStatus": workStatus,
     "mailStatus": mailStatus,

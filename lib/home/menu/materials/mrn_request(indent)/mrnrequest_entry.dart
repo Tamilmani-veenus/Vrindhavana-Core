@@ -164,7 +164,8 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                   children: <Widget>[
                     Visibility(
                       visible:
-                      mrn_request_controller.saveButton.value != RequestConstant.VERIFY || mrn_request_controller.saveButton.value != RequestConstant.RESUBMIT
+                      mrn_request_controller.saveButton.value != RequestConstant.VERIFY
+                          || mrn_request_controller.saveButton.value != RequestConstant.RESUBMIT
                               ? true
                               : false,
                       child: Expanded(

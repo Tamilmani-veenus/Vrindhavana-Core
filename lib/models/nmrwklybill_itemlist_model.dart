@@ -40,10 +40,15 @@ class Result {
   int? categoryId;
   String? categoryName;
   double? nmrAmount;
-  double? totalNos;
+  dynamic totalNos;
   double? rate;
   double? totalOtAmount;
   double? netAmt;
+
+  double? morOthrs;
+  double? morOtaAmt;
+  double? eveOthrs;
+  double? eveOtaAmt;
 
   Result({
     this.projectName,
@@ -57,20 +62,29 @@ class Result {
     this.rate,
     this.totalOtAmount,
     this.netAmt,
+    this.morOthrs,
+    this.morOtaAmt,
+    this.eveOthrs,
+    this.eveOtaAmt,
   });
 
   factory Result.fromJson(Map<String, dynamic> json) => Result(
-    projectName: json["ProjectName"],
-    projectId: json["ProjectId"],
-    siteName: json["SiteName"],
-    siteId: json["SiteId"],
-    categoryId: json["CategoryId"],
-    categoryName: json["CategoryName"],
-    nmrAmount: json["NMRAMT"],
-    totalNos: json["totnos"],
-    rate: json["Rate"],
-    totalOtAmount: json["total_otamt"],
-    netAmt: json["NetAmt"],
+    projectName: json["ProjectName"] ?? json["projectName"],
+    projectId: json["ProjectId"] ?? json["projectid"],
+    siteName: json["SiteName"] ?? json["siteName"],
+    siteId: json["SiteId"] ?? json["siteid"],
+    categoryId: json["CategoryId"] ?? json["categoryId"],
+    categoryName: json["CategoryName"] ?? json["categoryName"],
+    nmrAmount: (json["NMRAMT"] ?? json["NMRAmount"])?.toDouble(),
+    totalNos: json["totnos"] ?? json["totalNos"],
+    rate: json["Rate"] ?? json["rate"],
+    totalOtAmount: (json["total_otamt"] ?? json["totalOTAmount"])?.toDouble(),
+    netAmt: (json["NetAmt"] ?? json["NetAmount"])?.toDouble(),
+
+    morOthrs: (json["MOROTHrs"])?.toDouble(),
+    morOtaAmt: (json["MOROTAmt"])?.toDouble(),
+    eveOthrs: (json["EVEOTHrs"])?.toDouble(),
+    eveOtaAmt: (json["EVEOTAmt"])?.toDouble(),
   );
 
   Map<String, dynamic> toJson() => {
@@ -85,5 +99,10 @@ class Result {
     "Rate": rate,
     "total_otamt": totalOtAmount,
     "NetAmt": netAmt,
+
+    "MOROTHrs": morOthrs,
+    "MOROTAmt": morOtaAmt,
+    "EVEOTHrs": eveOthrs,
+    "EVEOTAmt": eveOtaAmt,
   };
 }

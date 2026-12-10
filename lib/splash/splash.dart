@@ -107,31 +107,40 @@ class _SplashState extends State<Splash> {
     loginController.seassion_values = SessionStorage.readUser();
 
     if (loginController.seassion_values == null) {
-      if (!mounted) return true;
+      if (!mounted) return false;
+
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => SignInPage()),
       );
+
       return true;
     }
 
     await loginController.getLoginNew_seassionvalues(context);
 
-    if (!mounted) return true;
+    if (!mounted) return false;
 
     if (loginController.user.value.success == true) {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => loginController.user.value.userType == "A"
-              ? Dashboard_screen()
+          builder: (context) =>
+          loginController.user.value.userType == "A"
+              ? const Dashboard_screen()
               : DashboardScreen_OtherUser(),
         ),
       );
+
+      return true;
+    } else {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => SignInPage()),
+      );
+
       return true;
     }
-
-    return false;
   }
 
 

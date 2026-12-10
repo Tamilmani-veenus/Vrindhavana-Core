@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vrindhavanacore/controller/pendinglistcontroller.dart';
 import 'package:vrindhavanacore/controller/projectcontroller.dart';
+import 'package:vrindhavanacore/controller/reports_controller.dart';
 import 'package:vrindhavanacore/controller/sitecontroller.dart';
 import 'package:vrindhavanacore/controller/subcontcontroller.dart';
 import 'package:vrindhavanacore/home/menu/main_menu/workOrder_BOQ/workOrder_BOQ_entryScreen.dart';
@@ -15,6 +16,7 @@ import '../home/menu/main_menu/workOrder_BOQ/workOrder_Boq_Itemlist.dart';
 import '../models/termsAndConditionSave_model.dart';
 import '../models/termsandCondition_model.dart';
 import '../models/workOrderBoqheaditems_model.dart';
+import '../utilities/apiconstant.dart';
 import '../utilities/baseutitiles.dart';
 import '../utilities/requestconstant.dart';
 import '../models/workOrderDirectSave_model.dart';
@@ -28,6 +30,7 @@ class WorkOrderBoqController extends GetxController{
   SubcontractorController subcontractorController = Get.put(SubcontractorController());
   PendingListController pendingListController = Get.put(PendingListController());
   LoginController loginController = Get.put(LoginController());
+  ReportsController reportsController = Get.put(ReportsController());
 
   final EntrylistFrDate = TextEditingController();
   final EntrylistToDate = TextEditingController();
@@ -349,7 +352,7 @@ class WorkOrderBoqController extends GetxController{
   }
 
   Future SaveButton_DeductionScreen(
-      BuildContext context, int id, int workOrderId, status) async {
+       context, int id, int workOrderId, status) async {
     getDetList.value.clear();
     await Future.delayed(const Duration(seconds: 0));
     String termsConditionIds = selectedTerms
@@ -372,6 +375,7 @@ class WorkOrderBoqController extends GetxController{
       mailStatus: "N",
       downloadStatus: "N",
       remarks: RemarksController.text,
+      companyId: AppClient.isVrindhavana? reportsController.selectedCompanyId.value : null,
       createdBy: saveButton.value == RequestConstant.SUBMIT?int.parse(loginController.EmpId()):createdById.value,
       // createdDt: BaseUtitiles().convertToUtcIso(workOrdentryDateController.text),
       verifyStatus: saveButton.value == RequestConstant.VERIFY ||
@@ -400,11 +404,12 @@ class WorkOrderBoqController extends GetxController{
         if (saveButton.value == RequestConstant.VERIFY ||
             saveButton.value == RequestConstant.APPROVAL) {
           await pendingListController.getPendingList();
+          BaseUtitiles.popMultiple(context, count: 5);
         } else {
           await WorkOrdBoq_EntryList();
           delete_WorkOrderBoq_itemlist_Table();
+          BaseUtitiles.popMultiple(context, count: 3);
         }
-        BaseUtitiles.popMultiple(context, count: 5);
       } else {
         BaseUtitiles.showToast(list["message"] ?? 'Something went wrong..');
         BaseUtitiles.popMultiple(context, count: 2);

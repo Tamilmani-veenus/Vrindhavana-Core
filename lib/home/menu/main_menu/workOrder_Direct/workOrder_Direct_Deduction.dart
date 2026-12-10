@@ -1090,20 +1090,35 @@ class _WorkOrderDirectDeductionState extends State<WorkOrderDirectDeduction> {
                   Expanded(
                     child: TextButton(
                       onPressed: () async {
-                        // Generate new BOQ number
-                        await autoYearWiseNoController.AutoYearWiseNo("WORK ORDER DIRECT");
-
-                        workOrderDirectController.autoYearWiseNoController.text =
-                            autoYearWiseNoController.WorkOrdDirect_autoYrWise.value;
-
-                        // Current date
                         final currentDate = BaseUtitiles.initiateCurrentDateFormat();
 
-                        // -----------------------------
-                        // Reset Bill Header
-                        // -----------------------------
-                        workOrderDirectController.workOrdentryDateController.text = currentDate;
-                        workOrderDirectController.workid = 0;
+                        if(widget.heading == "Repair Work Order Deduction"){
+                          await autoYearWiseNoController.AutoYearWiseNo("REPAIR WORK ORDER");
+                          workOrderDirectController.autoYearWiseNoController.text =
+                              autoYearWiseNoController.RepairWorkOrder_autoYrWise.value;
+                          repairWorkOrderController.RepairworkOrdDateController.text = currentDate;
+                          repairWorkOrderController.workid = 0;
+
+                          subcontractorController.supplierName.text = "--SELECT--";
+                          subcontractorController.selectedSupplierId.value = 0;
+                          repairWorkOrderController.WorkStatusTypeText.text = "--SELECT--";
+                          repairWorkOrderController.workOrdStsTypeId.value = "0";
+                          repairWorkOrderController.RemarksController.clear();
+
+                        }else{
+                          await autoYearWiseNoController.AutoYearWiseNo("WORK ORDER DIRECT");
+                          workOrderDirectController.autoYearWiseNoController.text =
+                              autoYearWiseNoController.WorkOrdDirect_autoYrWise.value;
+                          workOrderDirectController.workOrdentryDateController.text = currentDate;
+                          workOrderDirectController.workid = 0;
+
+                          subcontractorController.Subcontractorname.text = "--SELECT--";
+                          subcontractorController.selectedSubcontId.value = 0;
+                          workOrderDirectController.WorkStatusTypeText.text = "--SELECT--";
+                          workOrderDirectController.workOrdStsTypeId.value = "0";
+                          workOrderDirectController.RemarksController.clear();
+                        }
+
 
                         // Project
                         projectController.projectname.text = "--SELECT--";
@@ -1114,8 +1129,52 @@ class _WorkOrderDirectDeductionState extends State<WorkOrderDirectDeduction> {
                         siteController.selectedsiteId.value = 0;
 
                         // Subcontractor
-                        subcontractorController.Subcontractorname.text = "--SELECT--";
-                        subcontractorController.selectedSubcontId.value = 0;
+
+
+                        // Work Order
+                        subcontractorController.WorkOrderNo.text = "--SELECT--";
+                        subcontractorController.selectedWorkOrderId.value = 0;
+                        workOrderDirectController.WorkOrdActiveTypeText.text = "--SELECT--";
+                        workOrderDirectController.workOrdActTypeID.value = "0";
+
+
+
+
+                        workOrderBoqController.termsAndCondition.clear();
+                        workOrderBoqController.filteredTermsAndCondition.clear();
+                        workOrderBoqController.selectedTerms.clear();
+
+                        await workOrderDirectController.workOrder_itemlistTable_Delete();
+
+                        workOrderDirectController.ItemGetTableListdata.clear();
+
+                        workOrderDirectController.workOrdamount.text = "0.0";
+
+                        workOrderDirectController.netpayamt.text = "0.0";
+
+
+                        workOrderDirectController.Roundoff.text = "0.0";
+                        for (final controller
+                        in workOrderDirectController.percentControllers) {
+                          controller.clear();
+                        }
+                        for (final item
+                        in workOrderDirectController.workOrder_ItemReadList) {
+                          item.percentValue = 0.0;
+                          item.amount = 0.0;
+                        }
+                        workOrderDirectController.workOrder_ItemReadList.refresh();
+                        await workOrderDirectController.deductionPaymentCalculation();
+
+
+                        // Project
+                        projectController.projectname.text = "--SELECT--";
+                        projectController.selectedProjectId.value = 0;
+
+                        // Site
+                        siteController.Sitename.text = "--SELECT--";
+                        siteController.selectedsiteId.value = 0;
+
 
                         // Work Order
                         subcontractorController.WorkOrderNo.text = "--SELECT--";
@@ -1126,7 +1185,6 @@ class _WorkOrderDirectDeductionState extends State<WorkOrderDirectDeduction> {
                         workOrderDirectController.workOrdStsTypeId.value = "0";
 
 
-                        workOrderDirectController.RemarksController.clear();
                         workOrderBoqController.termsAndCondition.clear();
                         workOrderBoqController.filteredTermsAndCondition.clear();
                         workOrderBoqController.selectedTerms.clear();

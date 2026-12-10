@@ -120,6 +120,8 @@ class NmrLbrDet {
   String? status;
   double? wages;
   double? otHrs;
+  double? morotHrs;
+  double? eveotHrs;
   double? advance;
   String? remarks;
   double? busFare;
@@ -138,6 +140,8 @@ class NmrLbrDet {
     this.status,
     this.wages,
     this.otHrs,
+    this.morotHrs,
+    this.eveotHrs,
     this.advance,
     this.remarks,
     this.busFare,
@@ -157,6 +161,8 @@ class NmrLbrDet {
     status: json["status"],
     wages: json["wages"],
     otHrs: json["otHrs"],
+    morotHrs: json["morotHrs"],
+    eveotHrs: json["eveotHrs"],
     advance: json["advance"],
     remarks: json["remarks"],
     busFare: json["busFare"],
@@ -176,6 +182,8 @@ class NmrLbrDet {
     "status": status,
     "wages": wages,
     "otHrs": otHrs,
+    "morotHrs": morotHrs,
+    "eveotHrs": eveotHrs,
     "advance": advance,
     "remarks": remarks,
     "busFare": busFare,

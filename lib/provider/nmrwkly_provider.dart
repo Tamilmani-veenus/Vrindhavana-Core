@@ -45,7 +45,8 @@ class NMRWklyprovider{
   static Future<NmrItemlist?> getSubcontNmrItem_List_Site(int? Subcontid, int? Projectid,int? Siteid, String frdate, String todate) async {
     try {
       var value = await ApiManager.getAPICall(
-          ApiConstant.GETSUBCONT_NMR_ITEM_LIST + "?ProjectId=$Projectid&subcontractorId=$Subcontid&SiteId=$Siteid&FromDate=$frdate&Todate=$todate");
+          !AppClient.isRishi ? ApiConstant.GETSUBCONT_NMR_ITEM_LIST + "?ProjectId=$Projectid&subcontractorId=$Subcontid&SiteId=$Siteid&FromDate=$frdate&Todate=$todate":
+          ApiConstant.GETCOMPANY_NMR_ITEM_LIST + "?ProjectId=$Projectid&subcontractorId=$Subcontid&SiteId=$Siteid&FromDate=$frdate&Todate=$todate");
       return nmrItemlistFromJson(value);
     } catch (error) {
       print(error);

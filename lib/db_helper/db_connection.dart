@@ -43,7 +43,7 @@ class DatabaseConnection {
     String dprLabourDetTable = "CREATE TABLE dprLabourDetTable (id INTEGER PRIMARY KEY UNIQUE,headItemId INTEGER,subItemId INTEGER,level3ItemId INTEGER,woDetId INTEGER,itemDesc TEXT,units TEXT,rate REAL,qty REAL,amt REAL,balQty REAL,boqCode Text)";
     await database.execute(dprLabourDetTable);
 
-    String directBillGenItemlistTable = "CREATE TABLE directBillGenItemlistTable (id INTEGER PRIMARY KEY UNIQUE,Name TEXT,unit TEXT,qty REAL,rate REAL,amount REAL,reqDetId INTEGER,isApi INTEGER)";
+    String directBillGenItemlistTable = "CREATE TABLE directBillGenItemlistTable (id INTEGER PRIMARY KEY UNIQUE,Name TEXT,unit TEXT,qty REAL,rate REAL,amount REAL,reqDetId INTEGER,isApi INTEGER,balanceBillQty REAL,workOrderDetId INTEGER)";
     await database.execute(directBillGenItemlistTable);
 
     String workOrdDirectItemlistTable = "CREATE TABLE workOrdDirectItemlistTable (id INTEGER PRIMARY KEY UNIQUE,Name TEXT,unit TEXT,qty REAL,rate REAL,amount REAL,reqDetId INTEGER)";
@@ -101,7 +101,7 @@ class DatabaseConnection {
     String transferAcknowDetTableTable = "CREATE TABLE transferAcknowDetTableTable (id INTEGER PRIMARY KEY UNIQUE,transferDetId INTEGER,materialName Text,materialId INTEGER,scale TEXT,transQty REAL,ackQty REAL,detRemarks TEXT)";
     await database.execute(transferAcknowDetTableTable);
 
-    String companyNMRDetTable = "CREATE TABLE companyNMRDetTable (id INTEGER PRIMARY KEY UNIQUE,labourId INTEGER,labourName Text,labourNo TEXT,categaryName TEXT,wages REAL,shift TEXT,status TEXT,busfare REAL,othrs REAL,advance REAL,detRemarks TEXT,categaryId INTEGER,statusKeyText TEXT,reqDetId INTEGER)";
+    String companyNMRDetTable = "CREATE TABLE companyNMRDetTable (id INTEGER PRIMARY KEY UNIQUE,labourId INTEGER,labourName Text,labourNo TEXT,categaryName TEXT,wages REAL,shift TEXT,status TEXT,busfare REAL,othrs REAL,advance REAL,detRemarks TEXT,categaryId INTEGER,statusKeyText TEXT,reqDetId INTEGER,mrgOthrs REAL,evgOthrs REAL)";
     await database.execute(companyNMRDetTable);
 
     String advReqVoucherSitewisePayTable = "CREATE TABLE advReqVoucherSitewisePayTable (id INTEGER PRIMARY KEY UNIQUE,PurOrdMasId  INTEGER,OrderNo Text,Project TEXT,ProjectId INTEGER,SiteName TEXT,SiteId INTEGER,DPRAmt REAL,AdvanceAmt REAL,BAmount REAL,Amount REAL,paymentType TEXT,reqDetId INTEGER)";

@@ -673,7 +673,6 @@ class _TransferAcknow_EntryScreenState extends State<TransferAcknow_EntryScreen>
                       ),
                     ),
                   ),
-
                 ],
               ),
             ),

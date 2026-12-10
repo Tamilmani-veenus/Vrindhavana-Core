@@ -14,7 +14,7 @@ import 'Animations/FadeAnimation.dart';
 class SignInPage extends StatefulWidget {
   const SignInPage({Key? key}) : super(key: key);
 
-  static Future<void> checkVersion(BuildContext context) async {
+  static Future<void> checkVersion(context) async {
     final newVersion = NewVersionPlus(
       androidId: 'com.veenus.vrindhavana',
     );
@@ -107,7 +107,7 @@ class _SignInPageState extends State<SignInPage> {
                               ),
                               child: Center(
                                 child: SizedBox(
-                                  height: 120,
+                                  height: 130,
                                   child: ClipRRect(
                                     borderRadius: BorderRadius.circular(15),
                                     child: Image.asset(

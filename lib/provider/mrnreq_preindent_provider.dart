@@ -44,34 +44,6 @@ class MRNRequest_PreIndent_Provider{
     }
   }
 
-  static SaveMaterialPreIndentEntryAPI(String body, int reqId) async {
-    var ratingRes = null;
-    if(reqId!=0){
-      await ApiManager.putUpdateAPIButton(ApiConstant.PUT_MATERIALREQUEST_PREINDENT_UPDATE_API, body).then((value) {
-        var response = saveDeduction_SaveResponseFromJson(value);
-        if (response.RetString != null) {
-          ratingRes = response.RetString;
-          return ratingRes;
-        }
-      }, onError: (error) {
-        print(error);
-        BaseUtitiles.showToast(RequestConstant.SOMETHINGWENT_WRONG);
-      });
-    }
-    else{
-      await ApiManager.postAPICall(ApiConstant.MATERIALREQUEST_PREINDENT_SAVE, body).then((value) {
-        var response = saveDeduction_SaveResponseFromJson(value);
-        if (response.RetString != null) {
-          ratingRes = response.RetString;
-          return ratingRes;
-        }
-      }, onError: (error) {
-        print(error);
-        BaseUtitiles.showToast(RequestConstant.SOMETHINGWENT_WRONG);
-      });
-    }
-    return ratingRes;
-  }
 
 //----Edit---
   static Future<MaterialeditResponse?> Material_PreIntentList_editAPI(int reqId) async {

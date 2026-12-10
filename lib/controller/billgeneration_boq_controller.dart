@@ -540,7 +540,7 @@ class BillGenerationBoqController extends GetxController {
         qtysClosed: "0",
         totalQty: element.qty,
         workType: workType,
-        dbrWorkDetId: 0,
+        workOrderDetId: 0,
         siteId: siteController.selectedsiteId.value,
         boqCode: "0",
       );

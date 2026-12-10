@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vrindhavanacore/controller/pendinglistcontroller.dart';
 import 'package:vrindhavanacore/controller/projectcontroller.dart';
+import 'package:vrindhavanacore/controller/reports_controller.dart';
 import 'package:vrindhavanacore/controller/sitecontroller.dart';
 import 'package:vrindhavanacore/controller/subcontcontroller.dart';
 import 'package:vrindhavanacore/controller/workOrderBoq_Controller.dart';
@@ -14,6 +15,7 @@ import '../db_services/workOrdDirect_itemlist_service.dart';
 import '../home/menu/main_menu/workOrder_Direct/workOrder_Direct_EntryScreen.dart';
 import '../models/workOrderDirectSave_model.dart';
 import '../provider/workOrderDirectProvider.dart';
+import '../utilities/apiconstant.dart';
 import '../utilities/baseutitiles.dart';
 import '../utilities/requestconstant.dart';
 import 'logincontroller.dart';
@@ -26,6 +28,7 @@ class WorkOrderDirectController extends GetxController{
   PendingListController pendingListController = Get.put(PendingListController());
   LoginController loginController = Get.put(LoginController());
   WorkOrderBoqController workOrderBoqController = Get.put(WorkOrderBoqController());
+  ReportsController reportsController = Get.put(ReportsController());
 
 
   final EntrylistFrDate = TextEditingController();
@@ -270,8 +273,7 @@ class WorkOrderDirectController extends GetxController{
   }
 
 
-  Future SaveButton_DeductionScreen(
-      BuildContext context, int id, int workOrderId, status) async {
+  Future SaveButton_DeductionScreen(context, int id, int workOrderId, status) async {
     getDetList.value.clear();
     await Future.delayed(const Duration(seconds: 0));
     await Future.delayed(const Duration(seconds: 0));
@@ -292,7 +294,7 @@ class WorkOrderDirectController extends GetxController{
       workOrderAmount: double.tryParse(workOrdamount.text)?? 0.0,
       netAmount: double.tryParse(netpayamt.text)?? 0.0,
       termsCondition:termsConditionIds,
-
+      companyId: AppClient.isVrindhavana? reportsController.selectedCompanyId.value : null,
       remarks: RemarksController.text,
       createdBy: saveButton.value == RequestConstant.SUBMIT?int.parse(loginController.EmpId()):createdById.value,
       // createdDt: BaseUtitiles().convertToUtcIso(workOrdentryDateController.text),

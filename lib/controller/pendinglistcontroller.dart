@@ -201,8 +201,8 @@ class PendingListController extends GetxController {
     return getPoAprovalDetList.value;
   }
 
-  Future<bool> PO_Approval_DeleteApi(int reqId) async {
-    return PendingListProvider.PO_Approval_deleteAPI(reqId);
+  Future<bool> PO_Approval_DeleteApi(int reqId,String type) async {
+    return PendingListProvider.PO_Approval_deleteAPI(reqId,type);
   }
 
   List<ApprovalDet> getmrnfinalDet(int id) {
@@ -1177,6 +1177,10 @@ class PendingListController extends GetxController {
                                                                                 ? Navigator.push(
                                                                                     context,
                                                                                     MaterialPageRoute(builder: (context) => PoApprovalDesign(onclickPendingListData: onclickPendingListData, heading: entryTypeName!, checkheading: name)),
+                                                                                  ): name == "PO QTY AMENDMENT APPROVAL"
+                                                                                      ? Navigator.push(
+                                                                                    context,
+                                                                                    MaterialPageRoute(builder: (context) => PoQtyAmdDesign(onclickPendingListData: onclickPendingListData, heading: entryTypeName!, checkheading: name)),
                                                                                   )
                                                                                 : name == "WORK ORDER VERIFICATION PENDING - DIRECT" || name == "WORK ORDER VERIFICATION PENDING - BOQ" || name == "REPAIR WORK ORDER VERIFICATION PENDING" || name == "REPAIR WORK ORDER APPROVAL PENDING"
                                                                                     ? Navigator.push(

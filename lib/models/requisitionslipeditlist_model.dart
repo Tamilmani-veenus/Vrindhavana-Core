@@ -66,6 +66,7 @@ class Result {
   String? leaveType;
   bool? isHalfDay;
   String? halfDaySession;
+  int? paidLeave;
 
   Result({
     this.id,
@@ -100,7 +101,8 @@ class Result {
     this.hrRemarks,
     this.leaveType,
     this.isHalfDay,
-    this.halfDaySession
+    this.halfDaySession,
+    this.paidLeave
   });
 
   factory Result.fromJson(Map<String, dynamic> json) => Result(
@@ -136,7 +138,8 @@ class Result {
     hrRemarks: json["hrRemarks"],
     leaveType: json["leaveType"],
     isHalfDay: json["isHalfDay"],
-    halfDaySession: json["halfDaySession"]
+    halfDaySession: json["halfDaySession"],
+      paidLeave: json["paidLeave"]
   );
 
   Map<String, dynamic> toJson() => {
@@ -172,6 +175,7 @@ class Result {
     "hrRemarks": hrRemarks,
     "leaveType": leaveType,
     "isHalfDay": isHalfDay,
-    "halfDaySession": halfDaySession
+    "halfDaySession": halfDaySession,
+    "paidLeave": paidLeave
   };
 }

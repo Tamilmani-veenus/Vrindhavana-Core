@@ -1,5 +1,3 @@
-
-
 import 'dart:convert';
 
 OnclickPendingListResponse onclickPendingListResponseFromJson(String str) => OnclickPendingListResponse.fromJson(json.decode(str));
@@ -243,6 +241,10 @@ class OnClickListResult {
   String? HalfDaySession;
   String? transNo;
   String? transdate;
+  int? paidLeave;
+  String? amdNo;
+  String? poAmdDate;
+  String? against;
 
   OnClickListResult({
     this.id,
@@ -452,6 +454,10 @@ class OnClickListResult {
     this.isHalfDay,
     this.transNo,
     this.transdate,
+    this.paidLeave,
+    this.amdNo,
+    this.poAmdDate,
+    this.against,
   });
 
   factory OnClickListResult.fromJson(Map<String, dynamic> json) => OnClickListResult(
@@ -661,6 +667,10 @@ class OnClickListResult {
     HalfDaySession: json["HalfDaySession"],
     transNo: json["Transfer_No"],
     transdate: json["Transdate"],
+      paidLeave: json["Paidleave"],
+    amdNo: json["AmdNo"],
+    poAmdDate: json["POAmdDate"],
+    against: json["Against"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -869,5 +879,9 @@ class OnClickListResult {
     "HalfDaySession": HalfDaySession,
     "Transfer_No": transNo,
     "Transdate": transdate,
+    "Paidleave": paidLeave,
+    "AmdNo": amdNo,
+    "POAmdDate": poAmdDate,
+    "Against": against,
   };
 }

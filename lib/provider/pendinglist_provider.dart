@@ -8,6 +8,9 @@ import '../models/mrnpreapproval_detlistmodel.dart';
 import '../models/onclick_pendinglist_model.dart';
 import '../models/onclickpendingdet_model.dart';
 import '../models/pendinglist_model.dart';
+import '../models/poQtyAmdDetModel.dart';
+import '../models/poQtyAmdInwListModel.dart';
+import '../models/poQtyAmdMasRes.dart';
 import '../models/poapprovalsupplierlist_model.dart';
 import '../models/quotesupplierlist_model.dart';
 import '../models/transferackmateriallist_model.dart';
@@ -117,6 +120,42 @@ class PendingListProvider {
     }
   }
 
+  static Future<PoQtyAmdModel?> getPoQtyAmdApproval(
+      int ReqMasId) async {
+    try {
+      final response = await ApiManager.getAPICall(
+          ApiConstant.GET_POQTYAMDMAS_API + "?PoAmdId=$ReqMasId");
+      return poQtyAmdModelFromJson(response);
+    } catch (error) {
+      print("Error == $error");
+      return null;
+    }
+  }
+
+  static Future<PoQtyAmdDetModel?> getPoQtyAmdDetApproval(
+      int ReqMasId) async {
+    try {
+      final response = await ApiManager.getAPICall(ApiConstant.GET_POQTYAMDDET_API + "?PoAmdId=$ReqMasId");
+      return poQtyAmdDetModelFromJson(response);
+    } catch (error,e) {
+      print("Error == $error");
+      print("eeeeeeeee...${e}");
+      return null;
+    }
+  }
+
+  static Future<PoQtyAmdInwListModel?> getPoQtyAmdInwList(
+      int ReqMasId, int poDetId, int mId) async {
+    try {
+      final response = await ApiManager.getAPICall(ApiConstant.GET_POQTYAMD_INW_API + "?PoMasId=$ReqMasId&PoDetId=$poDetId&MaterialId=$mId");
+      return poQtyAmdInwListModelFromJson(response);
+    } catch (error,e) {
+      print("Error == $error");
+      print("eeeeeeeee...${e}");
+      return null;
+    }
+  }
+
   static Future<OnclickPendingListResponse?> getOnclickPendingListProvider(
       String formName) async {
     var response;
@@ -148,7 +187,9 @@ class PendingListProvider {
             ApiConstant.GET_POVERIFICATION_PENDINGLIST);
       } else if (formName == "PO APPROVAL") {
         response = await ApiManager.getAPICall(ApiConstant.GET_POAPPROVAL_PENDINGLIST);
-      } else if (formName == "INWARD PENDING") {
+      } else if (formName == "PO QTY AMENDMENT APPROVAL") {
+        response = await ApiManager.getAPICall(ApiConstant.GET_POQTYAMD_PENDINGLIST);
+      }else if (formName == "INWARD PENDING") {
         response = await ApiManager.getAPICall(ApiConstant.GET_INWARD_PENDINGLIST);
       } else if (formName == "INWARD PENDING - WO") {
         response = await ApiManager.getAPICall(ApiConstant.GET_INWARDWO_PENDINGLIST);
@@ -403,10 +444,10 @@ class PendingListProvider {
     }
   }
 
-  static Future<bool> PO_Approval_deleteAPI(int reqId) async {
+  static Future<bool> PO_Approval_deleteAPI(int reqId,String type) async {
     try {
       final response = await ApiManager.deleteAPICall(
-          "${ApiConstant.PO_APPROVE_DELETE}?id=$reqId");
+          "${type == "PO QtyAmd" ? ApiConstant.PO_QTYAMD_DELETE : ApiConstant.PO_APPROVE_DELETE}?id=$reqId");
 
       final Map<String, dynamic> decoded = jsonDecode(response);
 
@@ -521,6 +562,19 @@ class PendingListProvider {
       final response = await ApiManager.postAPICall(
         ApiConstant.TRANSFER_ACKNOW_ENTRYSAVE,
         body,
+      );
+
+      return jsonDecode(response);
+    } catch (error) {
+      print("Error == $error");
+      return null;
+    }
+  }
+
+  static poQtyAmd_SaveApi(int poId,String body) async {
+    try {
+      final response = await ApiManager.putUpdateAPIButton(
+        "${ApiConstant.POQTYAMD_ENTRYSAVE}?id=$poId",body
       );
 
       return jsonDecode(response);

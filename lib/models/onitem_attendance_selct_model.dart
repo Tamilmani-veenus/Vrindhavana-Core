@@ -20,9 +20,9 @@ class OnItemSelectAttendanceList {
   });
 
   factory OnItemSelectAttendanceList.fromJson(Map<String, dynamic> json) => OnItemSelectAttendanceList(
-    success: json["success"],
-    result: List<Result>.from(json["result"].map((x) => Result.fromJson(x))),
-    message: json["message"]
+      success: json["success"],
+      result: List<Result>.from(json["result"].map((x) => Result.fromJson(x))),
+      message: json["message"]
   );
 
   Map<String, dynamic> toJson() => {
@@ -39,6 +39,7 @@ class Result {
   double? Wages;
   double? extra;
   double? nos;
+  double? OTHrs;
   double? morotHrs;
   double? morotAmt;
   double? eveotHrs;
@@ -47,6 +48,7 @@ class Result {
   int? siteId;
   String? siteName;
   String? remarks;
+  String? statusName;
   double? totalAmount;
 
   Result({
@@ -55,6 +57,7 @@ class Result {
     this.categoryName,
     this.Wages,
     this.extra,
+    this.OTHrs,
     this.nos,
     this.morotHrs,
     this.morotAmt,
@@ -64,6 +67,7 @@ class Result {
     this.siteId,
     this.siteName,
     this.remarks,
+    this.statusName,
     this.totalAmount,
   });
 
@@ -71,18 +75,20 @@ class Result {
     subContLabourMasId: json["SubContLabourMasId"],
     labourCategoryId: json["LabourCategoryId"],
     categoryName: json["CategoryName"],
-    Wages: json["Rate"],
+    OTHrs: json["OTHrs"],
+    Wages: json["Rate"] ?? json["Wages"],
     extra: json["Extra"],
     nos: json["Nos"],
     morotHrs: json["MOROTHrs"],
-    morotAmt: json["MOROTAmt"].toDouble(),
+    morotAmt: json["MOROTAmt"],
     eveotHrs: json["EVEOTHrs"],
-    eveotAmt: json["EVEOTAmt"].toDouble(),
+    eveotAmt: json["EVEOTAmt"],
     extraAmt: json["ExtraAmt"],
     siteId: json["SiteId"],
     siteName: json["SiteName"],
     remarks: json["Remarks"],
-    totalAmount: json["TotalAmount"].toDouble(),
+    statusName: json["StatusName"],
+    totalAmount: json["TotalAmount"] ?? json["TotalPayAmount"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -91,6 +97,7 @@ class Result {
     "CategoryName": categoryName,
     "Rate": Wages,
     "Extra": extra,
+    "OTHrs": OTHrs,
     "Nos": nos,
     "MOROTHrs": morotHrs,
     "MOROTAmt": morotAmt,
@@ -100,6 +107,7 @@ class Result {
     "SiteId": siteId,
     "SiteName": siteName,
     "Remarks": remarks,
+    "StatusName": statusName,
     "TotalAmount": totalAmount,
   };
 }
