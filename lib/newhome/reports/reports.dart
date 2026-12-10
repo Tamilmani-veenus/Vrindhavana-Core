@@ -29,13 +29,13 @@ class _Reports_screenState extends State<Reports_screen> {
   LoginController loginController = Get.put(LoginController());
   PunchInController punchInController = Get.put(PunchInController());
   final AttendanceController attendanceController =
-      Get.put(AttendanceController());
+  Get.put(AttendanceController());
   final StockSiteController stockSiteController =
-      Get.put(StockSiteController());
+  Get.put(StockSiteController());
   StaffController staffController = Get.put(StaffController());
   Menu_Controller menuController = Get.put(Menu_Controller());
   static const IconData fingerprintOutlined =
-      IconData(0xf075, fontFamily: 'MaterialIcons');
+  IconData(0xf075, fontFamily: 'MaterialIcons');
 
   @override
   void initState() {
@@ -58,185 +58,191 @@ class _Reports_screenState extends State<Reports_screen> {
             children: [
               Obx(() => menuController.reportListDatas.value.length != 0
                   ? GridView.builder(
-                      padding: const EdgeInsets.only(
-                          top: 10, left: 10, right: 10, bottom: 12),
-                      physics: NeverScrollableScrollPhysics(),
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        crossAxisSpacing: 15,
-                        mainAxisSpacing: 15,
-                        childAspectRatio: 1.4,
-                      ),
-                      shrinkWrap: true,
-                      itemCount: menuController.reportListDatas.value.length,
-                      itemBuilder: (context, index) {
-                        return Card(
-                          elevation: 5,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(15.0),
-                          ),
-                          child: InkWell(
-                            child: Container(
-                                alignment: Alignment.center,
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.center,
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceEvenly,
-                                  children: [
-                                    CircleAvatar(
-                                        radius: 30,
-                                        backgroundColor:
-                                            Colors.indigo.shade50,
-                                        child: Icon(
-                                          menuController
-                                                      .reportListDatas
-                                                      .value[index]
-                                                      .mobileMenuName ==
-                                                  'MRN Report'
-                                              ? Icons.add_card
-                                              : menuController
-                                                          .reportListDatas
-                                                          .value[index]
-                                                          .mobileMenuName ==
-                                                      'Attendance Report'
-                                                  ? Icons.read_more
-                                                  : menuController
-                                                              .reportListDatas
-                                                              .value[index]
-                                                              .mobileMenuName ==
-                                                          'Stock at site'
-                                                      ? Icons
-                                                          .compare_arrows_rounded
-                                                      : menuController
-                                                                  .reportListDatas
-                                                                  .value[
-                                                                      index]
-                                                                  .mobileMenuName ==
-                                                              'Inward Report'
-                                                          ? Icons.add_chart
-                                                          : menuController
-                                                                      .reportListDatas
-                                                                      .value[
-                                                                          index]
-                                                                      .mobileMenuName ==
-                                                                  'DPR Report'
-                                                              ? Icons
-                                                                  .add_business
-                                                              : menuController
-                                                                          .reportListDatas
-                                                                          .value[
-                                                                              index]
-                                                                          .mobileMenuName ==
-                                                                      'Punch Report'
-                                                                  ? fingerprintOutlined
-                                                                  : menuController.reportListDatas.value[index].mobileMenuName ==
-                                                                          'MRN - Request Tracker'
-                                                                      ? Icons.track_changes
-                                              : null,
-                                          size: 30,
-                                          color:
-                                              Theme.of(context).primaryColor,
-                                        )),
-                                    Text( menuController.reportListDatas
-                                                                .value[index]
-                                                                .menuName,textAlign: TextAlign.center,),
-                                  ],
-                                )),
-                            onTap: () async {
+                padding: const EdgeInsets.only(
+                    top: 10, left: 10, right: 10, bottom: 12),
+                physics: NeverScrollableScrollPhysics(),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 15,
+                  mainAxisSpacing: 15,
+                  childAspectRatio: 1.4,
+                ),
+                shrinkWrap: true,
+                itemCount: menuController.reportListDatas.value.length,
+                itemBuilder: (context, index) {
+                  return Card(
+                    elevation: 5,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(15.0),
+                    ),
+                    child: InkWell(
+                      child: Container(
+                          padding: EdgeInsets.all(5),
+                          alignment: Alignment.center,
+                          child: Column(
+                            crossAxisAlignment:
+                            CrossAxisAlignment.center,
+                            mainAxisAlignment:
+                            MainAxisAlignment.spaceEvenly,
+                            children: [
+                              CircleAvatar(
+                                  radius: 27,
+                                  backgroundColor:
+                                  Colors.indigo.shade50,
+                                  child: Icon(
+                                    menuController
+                                        .reportListDatas
+                                        .value[index]
+                                        .mobileMenuName ==
+                                        'MRN Report'
+                                        ? Icons.add_card
+                                        : menuController
+                                        .reportListDatas
+                                        .value[index]
+                                        .mobileMenuName ==
+                                        'Attendance Report'
+                                        ? Icons.read_more
+                                        : menuController
+                                        .reportListDatas
+                                        .value[index]
+                                        .mobileMenuName ==
+                                        'Company Attendance Report'
+                                        ? Icons.fact_check_outlined
+                                        : menuController
+                                        .reportListDatas
+                                        .value[index]
+                                        .mobileMenuName ==
+                                        'Stock at site'
+                                        ? Icons
+                                        .compare_arrows_rounded
+                                        : menuController
+                                        .reportListDatas
+                                        .value[
+                                    index]
+                                        .mobileMenuName ==
+                                        'Inward Report'
+                                        ? Icons.add_chart
+                                        : menuController
+                                        .reportListDatas
+                                        .value[
+                                    index]
+                                        .mobileMenuName ==
+                                        'DPR Report'
+                                        ? Icons
+                                        .add_business
+                                        : menuController
+                                        .reportListDatas
+                                        .value[
+                                    index]
+                                        .mobileMenuName ==
+                                        'Punch Report'
+                                        ? fingerprintOutlined
+                                        : menuController.reportListDatas.value[index].mobileMenuName ==
+                                        'MRN - Request Tracker'
+                                        ? Icons.track_changes
+                                        : null,
+                                    size: 28,
+                                    color:
+                                    Theme.of(context).primaryColor,
+                                  )),
+                              Text( menuController.reportListDatas
+                                  .value[index]
+                                  .menuName,textAlign: TextAlign.center,
+                                style: TextStyle(fontSize: 13),),
+                            ],
+                          )),
+                      onTap: () async {
 
-                              if (menuController.reportListDatas.value[index]
-                                  .mobileMenuName ==
-                                  'MRN - Request Tracker') {
-                                Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (BuildContext context) =>
-                                            MRN_ReqTracker_Report()));
-                              }
+                        if (menuController.reportListDatas.value[index]
+                            .mobileMenuName ==
+                            'MRN - Request Tracker') {
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (BuildContext context) =>
+                                      MRN_ReqTracker_Report()));
+                        }
 
-                              if (menuController.reportListDatas.value[index]
-                                      .mobileMenuName ==
-                                  'MRN Report') {
-                                Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (BuildContext context) =>
-                                            MRNReport(heading: menuController.reportListDatas.value[index].menuName,)));
-                              }
+                        if (menuController.reportListDatas.value[index]
+                            .mobileMenuName ==
+                            'MRN Report') {
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (BuildContext context) =>
+                                      MRNReport(heading: menuController.reportListDatas.value[index].menuName,)));
+                        }
 
-                              if (menuController.reportListDatas.value[index]
-                                      .mobileMenuName ==
-                                  'Attendance Report') {
-                                attendanceController.attendanceDatas.value
-                                    .clear();
-                                Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (BuildContext context) =>
-                                            AttendanceReport(heading: menuController.reportListDatas.value[index].menuName)));
-                              }
+                        if (menuController.reportListDatas.value[index].mobileMenuName == 'Attendance Report' || menuController.reportListDatas.value[index].mobileMenuName == 'Company Attendance Report') {
+                          attendanceController.attendanceDatas.value
+                              .clear();
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (BuildContext context) =>
+                                      AttendanceReport(heading: menuController.reportListDatas.value[index].menuName, checkHeading: menuController.reportListDatas.value[index].mobileMenuName)));
+                        }
 
-                              if (menuController.reportListDatas.value[index]
-                                      .mobileMenuName ==
-                                  'Stock at site') {
-                                Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (BuildContext context) =>
-                                            StockSite(heading: menuController.reportListDatas.value[index].menuName)));
-                              }
+                        if (menuController.reportListDatas.value[index]
+                            .mobileMenuName ==
+                            'Stock at site') {
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (BuildContext context) =>
+                                      StockSite(heading: menuController.reportListDatas.value[index].menuName)));
+                        }
 
-                              if (menuController.reportListDatas.value[index]
-                                      .mobileMenuName ==
-                                  'Inward Report') {
-                                Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (BuildContext context) =>
-                                            InwardReport(heading: menuController.reportListDatas.value[index].menuName)));
-                              }
+                        if (menuController.reportListDatas.value[index]
+                            .mobileMenuName ==
+                            'Inward Report') {
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (BuildContext context) =>
+                                      InwardReport(heading: menuController.reportListDatas.value[index].menuName)));
+                        }
 
-                              if (menuController.reportListDatas.value[index]
-                                      .mobileMenuName ==
-                                  'DPR Report') {
-                                Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (BuildContext context) =>
-                                            DPRReport(heading: menuController.reportListDatas.value[index].menuName)));
-                              }
-                              if (menuController.reportListDatas.value[index]
-                                      .mobileMenuName ==
-                                  'Punch Report') {
-                                punchInController.todayDate.text =
-                                    BaseUtitiles.initiateCurrentDateFormat();
-                                punchInController.fromDate.text =
-                                    BaseUtitiles.initiateCurrentDateFormat();
-                                punchInController.toDate.text =
-                                    BaseUtitiles.initiateCurrentDateFormat();
-                                punchInController.filteredList.value = [];
-                                punchInController.punchFilterRxList.value =
-                                    [];
-                                if (loginController.user.value.userType ==
-                                    "A") {
-                                  staffController.Staffname.text =
-                                      "--SELECT--";
-                                  staffController.selectedstaffId.value = 0;
-                                } else {
-                                  staffController.Staffname.text =
-                                      loginController.user.value.empName
-                                          .toString();
-                                  staffController.selectedstaffId.value =
-                                      loginController.user.value.empId!;
-                                }
-                                Get.to(() => PunchInOutReports(heading: menuController.reportListDatas.value[index].menuName));
-                              }
-                            },
-                          ),
-                        );
+                        if (menuController.reportListDatas.value[index]
+                            .mobileMenuName ==
+                            'DPR Report') {
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (BuildContext context) =>
+                                      DPRReport(heading: menuController.reportListDatas.value[index].menuName)));
+                        }
+                        if (menuController.reportListDatas.value[index]
+                            .mobileMenuName ==
+                            'Punch Report') {
+                          punchInController.todayDate.text =
+                              BaseUtitiles.initiateCurrentDateFormat();
+                          punchInController.fromDate.text =
+                              BaseUtitiles.initiateCurrentDateFormat();
+                          punchInController.toDate.text =
+                              BaseUtitiles.initiateCurrentDateFormat();
+                          punchInController.filteredList.value = [];
+                          punchInController.punchFilterRxList.value =
+                          [];
+                          if (loginController.user.value.userType ==
+                              "A") {
+                            staffController.Staffname.text =
+                            "--SELECT--";
+                            staffController.selectedstaffId.value = 0;
+                          } else {
+                            staffController.Staffname.text =
+                                loginController.user.value.empName
+                                    .toString();
+                            staffController.selectedstaffId.value =
+                            loginController.user.value.empId!;
+                          }
+                          Get.to(() => PunchInOutReports(heading: menuController.reportListDatas.value[index].menuName));
+                        }
                       },
-                    )
+                    ),
+                  );
+                },
+              )
                   : SizedBox()),
             ],
           ),

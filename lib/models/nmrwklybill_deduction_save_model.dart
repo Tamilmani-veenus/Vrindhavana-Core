@@ -175,9 +175,16 @@ class SubContractorNmrBillDet {
   int? siteId;
   int? subContractorId;
   int? categoryId;
+
   double? nmrAmount;
   double? totalNos;
   double? totalOtAmount;
+  double? wages;
+
+  double? morotHrs;
+  double? morotAmt;
+  double? eveotHrs;
+  double? eveotAmt;
 
   SubContractorNmrBillDet({
     this.id,
@@ -189,19 +196,30 @@ class SubContractorNmrBillDet {
     this.nmrAmount,
     this.totalNos,
     this.totalOtAmount,
+    this.wages,
+    this.morotHrs,
+    this.morotAmt,
+    this.eveotHrs,
+    this.eveotAmt,
   });
 
-  factory SubContractorNmrBillDet.fromJson(Map<String, dynamic> json) => SubContractorNmrBillDet(
-    id: json["id"],
-    subContractorNmrBillMasId: json["subContractorNMRBillMasId"],
-    projectId: json["projectId"],
-    siteId: json["siteId"],
-    subContractorId: json["subContractorId"],
-    categoryId: json["categoryId"],
-    nmrAmount: json["nmrAmount"],
-    totalNos: json["totalNos"],
-    totalOtAmount: json["totalOTAmount"],
-  );
+  factory SubContractorNmrBillDet.fromJson(Map<String, dynamic> json) =>
+      SubContractorNmrBillDet(
+        id: json["id"],
+        subContractorNmrBillMasId: json["subContractorNMRBillMasId"],
+        projectId: json["projectId"],
+        siteId: json["siteId"],
+        subContractorId: json["subContractorId"],
+        categoryId: json["categoryId"],
+        nmrAmount: (json["nmrAmount"] as num?)?.toDouble(),
+        totalNos: (json["totalNos"] as num?)?.toDouble(),
+        totalOtAmount: (json["totalOTAmount"] as num?)?.toDouble(),
+        wages: (json["wages"] as num?)?.toDouble(),
+        morotHrs: (json["morotHrs"] as num?)?.toDouble(),
+        morotAmt: (json["morotAmt"] as num?)?.toDouble(),
+        eveotHrs: (json["eveotHrs"] as num?)?.toDouble(),
+        eveotAmt: (json["eveotAmt"] as num?)?.toDouble(),
+      );
 
   Map<String, dynamic> toJson() => {
     "id": id,
@@ -213,26 +231,11 @@ class SubContractorNmrBillDet {
     "nmrAmount": nmrAmount,
     "totalNos": totalNos,
     "totalOTAmount": totalOtAmount,
+    "wages": wages,
+    "morotHrs": morotHrs,
+    "morotAmt": morotAmt,
+    "eveotHrs": eveotHrs,
+    "eveotAmt": eveotAmt,
   };
 }
 
-
-NMR_SaveDeduction_SaveResponse saveDeduction_SaveResponseFromJson(String str) => NMR_SaveDeduction_SaveResponse.fromJson(json.decode(str));
-
-String saveDeduction_SaveResponseToJson(NMR_SaveDeduction_SaveResponse data) => json.encode(data.toJson());
-
-class NMR_SaveDeduction_SaveResponse {
-  NMR_SaveDeduction_SaveResponse({
-    this.RetString,
-  });
-
-  String? RetString;
-
-  factory NMR_SaveDeduction_SaveResponse.fromJson(Map<String, dynamic> json) => NMR_SaveDeduction_SaveResponse(
-    RetString: json["RetString"],
-  );
-
-  Map<String, dynamic> toJson() => {
-    "RetString": RetString,
-  };
-}

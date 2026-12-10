@@ -115,7 +115,7 @@ class _AccountSettingsState extends State<AccountSettings> {
                                   ),
                                   child: Center(
                                     child: SizedBox(
-                                      height: 120,
+                                      height: 130,
                                       child: ClipRRect(
                                         borderRadius: BorderRadius.circular(15),
                                         child: Image.asset(

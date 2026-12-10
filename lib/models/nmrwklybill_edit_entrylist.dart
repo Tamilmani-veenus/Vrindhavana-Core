@@ -215,12 +215,20 @@ class SubContractorNmrBillDet {
   int? siteId;
   int? subContractorId;
   int? categoryId;
+
   double? nmrAmount;
   double? totalNos;
   double? totalOtAmount;
+
   String? siteName;
   String? categoryName;
   String? subContractorName;
+
+  double? rate;
+  double? morotHrs;
+  double? morotAmt;
+  double? eveotHrs;
+  double? eveotAmt;
 
   SubContractorNmrBillDet({
     this.id,
@@ -235,22 +243,33 @@ class SubContractorNmrBillDet {
     this.siteName,
     this.categoryName,
     this.subContractorName,
+    this.rate,
+    this.morotHrs,
+    this.morotAmt,
+    this.eveotHrs,
+    this.eveotAmt,
   });
 
-  factory SubContractorNmrBillDet.fromJson(Map<String, dynamic> json) => SubContractorNmrBillDet(
-    id: json["id"],
-    subContractorNmrBillMasId: json["subContractorNMRBillMasId"],
-    projectId: json["projectId"],
-    siteId: json["siteId"],
-    subContractorId: json["subContractorId"],
-    categoryId: json["categoryId"],
-    nmrAmount: json["nmrAmount"],
-    totalNos: json["totalNos"],
-    totalOtAmount: json["totalOTAmount"],
-    siteName: json["siteName"],
-    categoryName: json["categoryName"],
-    subContractorName: json["subContractorName"],
-  );
+  factory SubContractorNmrBillDet.fromJson(Map<String, dynamic> json) =>
+      SubContractorNmrBillDet(
+        id: json["id"],
+        subContractorNmrBillMasId: json["subContractorNMRBillMasId"],
+        projectId: json["projectId"],
+        siteId: json["siteId"],
+        subContractorId: json["subContractorId"],
+        categoryId: json["categoryId"],
+        nmrAmount: (json["nmrAmount"] as num?)?.toDouble(),
+        totalNos: (json["totalNos"] as num?)?.toDouble(),
+        totalOtAmount: (json["totalOTAmount"] as num?)?.toDouble(),
+        siteName: json["siteName"],
+        categoryName: json["categoryName"],
+        subContractorName: json["subContractorName"],
+        rate: (json["wages"] as num?)?.toDouble(),
+        morotHrs: (json["morotHrs"] as num?)?.toDouble(),
+        morotAmt: (json["morotAmt"] as num?)?.toDouble(),
+        eveotHrs: (json["eveotHrs"] as num?)?.toDouble(),
+        eveotAmt: (json["eveotAmt"] as num?)?.toDouble(),
+      );
 
   Map<String, dynamic> toJson() => {
     "id": id,
@@ -265,5 +284,10 @@ class SubContractorNmrBillDet {
     "siteName": siteName,
     "categoryName": categoryName,
     "subContractorName": subContractorName,
+    "wages": rate,
+    "morotHrs": morotHrs,
+    "morotAmt": morotAmt,
+    "eveotHrs": eveotHrs,
+    "eveotAmt": eveotAmt,
   };
 }

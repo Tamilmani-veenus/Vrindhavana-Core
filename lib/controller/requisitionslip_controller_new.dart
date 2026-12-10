@@ -30,6 +30,8 @@ class  RequisitionSlipControllerNew extends GetxController{
   final TotalHrs=TextEditingController();
   final RequiredHrs=TextEditingController();
   final RequiredMins=TextEditingController();
+  final PaidLeave = TextEditingController();
+
 
   ///------report-------
   final reportFromDate = TextEditingController();
@@ -41,6 +43,7 @@ class  RequisitionSlipControllerNew extends GetxController{
   var yearofPerHrs = ''.obs;
   RxBool isHalfDay = false.obs;
   RxString halfDayType = "FN".obs;
+  RxBool isPaidLeave = false.obs;
 
   final ondutyDate=TextEditingController();
   final perDate=TextEditingController();
@@ -124,14 +127,13 @@ class  RequisitionSlipControllerNew extends GetxController{
           leaveTaken.value = data["LeaveTaken"] ?? 0;
           permissionHoursTaken.value = data["PermissionHoursTaken"]?.toString() ?? "0.00";
         }
+      }else {
+          BaseUtitiles.showToast(response["message"] ?? "Something Went Wrong..");
+        }
       }
-      // else {
-      //     // BaseUtitiles.showToast(response["message"] ?? "Something Went Wrong..");
-      //   }
+      else {
+        BaseUtitiles.showToast("Something Went Wrong..");
       }
-      // else {
-      //   BaseUtitiles.showToast("Something Went Wrong..");
-      // }
   }
 
   Future<void> leaveInfo() async {
@@ -172,7 +174,8 @@ class  RequisitionSlipControllerNew extends GetxController{
       approveRemarks: "-",
       leaveType: leaveTypeValue.value,
       isHalfDay: isHalfDay.value,
-      halfDaySession: isHalfDay.value==false? "-": halfDayType.value
+      halfDaySession: isHalfDay.value==false? "-": halfDayType.value,
+        paidLeave: int.tryParse(PaidLeave.text) ?? 0
     ));
     final list = await RequisitionslipProvider.SaveReqslipScreenEntryAPI(body, reqId);
     if (list != null ) {
@@ -220,7 +223,8 @@ class  RequisitionSlipControllerNew extends GetxController{
       approveStatus: type=="Approve-Reject"?"R":type=="Approve"?"Y":"N",
       leaveType: data.LeaveType,
       isHalfDay: data.isHalfDay,
-      halfDaySession: data.HalfDaySession
+      halfDaySession: data.HalfDaySession,
+        paidLeave: int.tryParse(PaidLeave.text) ?? 0
     ));
     final list = await RequisitionslipProvider.SaveReqslipScreenEntryAPI(body, data.id);
     if (list != null ) {
@@ -315,6 +319,22 @@ class  RequisitionSlipControllerNew extends GetxController{
     }
 
     Totaldays.text = totalDays.toString();
+    double paidLeave = double.tryParse(PaidLeave.text) ?? 0;
+
+    if (!isPaidLeave.value || paidLeave > totalDays) {
+      PaidLeave.text = "0";
+    }
+
+  }
+
+  void validatePaidLeave(String value) {
+    double paidLeave = double.tryParse(value) ?? 0;
+    double totalDays = double.tryParse(Totaldays.text) ?? 0;
+
+    if (paidLeave > totalDays) {
+      PaidLeave.text = "0";
+      BaseUtitiles.showToast("Paid Leave cannot exceed Total Days ($totalDays)");
+    }
   }
 
   // void calculateTimeDifference() {

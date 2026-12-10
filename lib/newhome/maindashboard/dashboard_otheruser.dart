@@ -367,10 +367,6 @@ class _HomeScreenOtherUserState extends State<HomeScreenOtherUser> {
               else{
                 showExitPopup(context);
               }
-              // Navigator.pushReplacement(
-              //   context,
-              //   MaterialPageRoute(builder: (_) => const Dashboard_screen()),
-              // );
             },
             // onWillPop: () async {
             //   if(widget.Url == "Admin"){
@@ -416,7 +412,7 @@ class _HomeScreenOtherUserState extends State<HomeScreenOtherUser> {
                                   ),
                                   child: Center(
                                     child: SizedBox(
-                                      height: 120,
+                                      height: 130,
                                       child: ClipRRect(
                                         borderRadius: BorderRadius.circular(15),
                                         child: Image.asset(

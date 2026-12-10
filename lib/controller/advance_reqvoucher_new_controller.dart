@@ -336,7 +336,7 @@ class AdvanceReqVoucherController_new extends GetxController {
     if (list != null ) {
       if(list["success"] == true){
         BaseUtitiles.showToast(list["message"]);
-        if(saveButton.value == RequestConstant.APPROVAL){
+        if(saveButton.value == RequestConstant.VERIFY || saveButton.value == RequestConstant.APPROVAL){
           await pendingListController.getPendingList();
         }else {
           await getEntryList();

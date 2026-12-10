@@ -38,6 +38,7 @@ class Result {
   String? attenNo;
   String? appStatus;
   String? projectName;
+  String? SiteName;
   String? subContName;
   String? WorkType;
   String? ShiftName;
@@ -48,6 +49,7 @@ class Result {
     this.attenNo,
     this.appStatus,
     this.projectName,
+    this.SiteName,
     this.subContName,
     this.WorkType,
     this.ShiftName,
@@ -55,11 +57,12 @@ class Result {
 
   factory Result.fromJson(Map<String, dynamic> json) => Result(
     attenId: json["id"],
-    attenDate: json["AttendanceDate"],
-    attenNo: json["LabrAttn_No"],
-    appStatus: json["ApproveStatus"],
-    projectName: json["Project"],
-    subContName:  json["Subcon_name"],
+    attenDate: json["AttendanceDate"] ?? json["NMRLabourAttendanceDate1"],
+    attenNo: json["LabrAttn_No"] ?? json["NMRLabourAttendanceNo"],
+    appStatus: json["ApproveStatus"] ?? json["AppStatus"],
+    projectName: json["Project"] ?? json["ProjectName"],
+    SiteName: json["SiteName"],
+    subContName:  json["Subcon_name"] ?? json["SubcontractName"],
     WorkType: json["WorkType"],
     ShiftName: json["WorkShiftName"],
   );

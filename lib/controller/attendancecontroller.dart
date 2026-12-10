@@ -28,13 +28,13 @@ class AttendanceController extends GetxController {
   RxList selctListDatas = [].obs;
 
 
-  Future getAttendance_rptList(workType) async {
+  Future getAttendance_rptList(workType,type) async {
     attendanceDatas.value=[];
     final value = await ReportsProvider.getAttendancereportList(
         reportsController.selectedProjectId.value,
         reportsController.selectedsiteId.value,
         subcontcontroller.selectedSubcontId.value,
-        FromdateController.text,TodateController.text,workType);
+        FromdateController.text,TodateController.text,workType,type);
     if (value != null) {
       if(value.success == true){
         if(value.result!.isNotEmpty) {
@@ -53,8 +53,8 @@ class AttendanceController extends GetxController {
     }
   }
 
-  Future OnItemsSelected(int slectid,String attenNo,BuildContext context) async {
-    final value = await ReportsProvider.onItemSelctAttendanceList(slectid);
+  Future OnItemsSelected(int slectid,String attenNo,BuildContext context,type) async {
+    final value = await ReportsProvider.onItemSelctAttendanceList(slectid,type);
     if (value != null) {
       if(value.success == true){
         if(value.result!.isNotEmpty) {
@@ -62,7 +62,7 @@ class AttendanceController extends GetxController {
           return showDialog(
               context: context,
               builder: (BuildContext context) {
-                return AttendancePopup(list:selctListDatas.value, attendNo:attenNo,);
+                return AttendancePopup(list:selctListDatas.value, attendNo:attenNo,type: type);
               });
         }
         else {

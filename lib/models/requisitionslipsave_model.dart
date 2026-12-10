@@ -36,6 +36,7 @@ class RequisitonSlipsaveRequest {
   String? leaveType;
   bool? isHalfDay;
   String? halfDaySession;
+  int? paidLeave;
 
   RequisitonSlipsaveRequest({
     this.id,
@@ -64,7 +65,8 @@ class RequisitonSlipsaveRequest {
     this.approveRemarks,
     this.leaveType,
     this.isHalfDay,
-    this.halfDaySession
+    this.halfDaySession,
+    this.paidLeave
   });
 
   factory RequisitonSlipsaveRequest.fromJson(Map<String, dynamic> json) => RequisitonSlipsaveRequest(
@@ -94,7 +96,8 @@ class RequisitonSlipsaveRequest {
     approveRemarks: json["approveRemarks"],
     leaveType: json["leaveType"],
     isHalfDay: json["isHalfDay"],
-    halfDaySession: json["halfDaySession"]
+    halfDaySession: json["halfDaySession"],
+      paidLeave: json["paidLeave"]
   );
 
   Map<String, dynamic> toJson() => {
@@ -125,5 +128,6 @@ class RequisitonSlipsaveRequest {
     "leaveType": leaveType,
     "isHalfDay": isHalfDay,
     "halfDaySession": halfDaySession,
+    "paidLeave": paidLeave
   };
 }

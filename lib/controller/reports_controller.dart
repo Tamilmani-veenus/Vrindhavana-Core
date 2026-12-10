@@ -181,6 +181,9 @@ class ReportsController extends GetxController{
             "companyName": "--ALL--",
           });
         }
+        else if(type=="WorkOrder"){
+
+        }
         else{
           getCompanyDropDownvalue.insert(0, {
             "id": 0,

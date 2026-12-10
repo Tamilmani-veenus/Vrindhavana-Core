@@ -16,7 +16,6 @@ import '../../home/dashboard/site_locations_view.dart';
 import '../../login/animation_signinpage/signin_page.dart';
 import '../../models/admin_dashboard_response.dart';
 import '../../utilities/baseutitiles.dart';
-import 'dashboard_otheruser.dart';
 
 class _AdminHomeScreenState extends State<AdminHomeScreen> {
   AdminDashboardController adminDashboardController = Get.put(AdminDashboardController());
@@ -277,7 +276,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                           _pinSiteLocationCard(context),
 
                           if(AppClient.isNicon)
-                          punchAttendanceCard(context),
+                            punchAttendanceCard(context),
 
                           Obx(() => GridView.builder(
                             padding: EdgeInsets.only(top: 8),

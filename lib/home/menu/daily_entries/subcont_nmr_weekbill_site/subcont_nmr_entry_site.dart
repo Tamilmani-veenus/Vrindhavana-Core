@@ -11,6 +11,7 @@ import '../../../../controller/nmrweeklybill_controller.dart';
 import '../../../../controller/projectcontroller.dart';
 import '../../../../controller/sitecontroller.dart';
 import '../../../../controller/subcontcontroller.dart';
+import '../../../../utilities/apiconstant.dart';
 import '../../../../utilities/baseutitiles.dart';
 import '../../../../utilities/common_date_fields.dart';
 import '../../../../utilities/requestconstant.dart';
@@ -498,18 +499,20 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Subcont_Nmr_EntryScreen_S
                                   if(projectController.selectedProjectId.value!=0
                                       && siteController.selectedsiteId.value !=0
                                       &&  subcontractorController.selectedSubcontId.value!=0){
-                                    await nmrWklyController.getNmrcheckstatusCount(
-                                        projectController.selectedProjectId.value,
-                                        subcontractorController.selectedSubcontId.value.toString(),
-                                        siteController.selectedsiteId.value,
-                                        nmrWklyController.FromdateController.text,
-                                        nmrWklyController.TodateController.text);
-                                    await nmrWklyController.getNmrcheckstatus(
-                                        projectController.selectedProjectId.value,
-                                        subcontractorController.selectedSubcontId.value.toString(),
-                                        siteController.selectedsiteId.value,
-                                        nmrWklyController.FromdateController.text,
-                                        nmrWklyController.TodateController.text,context);
+                                    // await nmrWklyController.getNmrcheckstatusCount(
+                                    //     projectController.selectedProjectId.value,
+                                    //     subcontractorController.selectedSubcontId.value.toString(),
+                                    //     siteController.selectedsiteId.value,
+                                    //     nmrWklyController.FromdateController.text,
+                                    //     nmrWklyController.TodateController.text);
+                                    // await nmrWklyController.getNmrcheckstatus(
+                                    //     projectController.selectedProjectId.value,
+                                    //     subcontractorController.selectedSubcontId.value.toString(),
+                                    //     siteController.selectedsiteId.value,
+                                    //     nmrWklyController.FromdateController.text,
+                                    //     nmrWklyController.TodateController.text,context);
+                                    await nmrWklyController.submit_getNmrItemList_Site();
+
                                   }
                                 }
                               }
@@ -600,7 +603,7 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Subcont_Nmr_EntryScreen_S
                 // Visibility(
                 //   visible: dailyEntriesController.screenCheck == "PendingScreen" ? false : true,
                 //   child:
-                Expanded(
+                if(nmrWklyController.saveButton.value == RequestConstant.SUBMIT)     Expanded(
                   child: InkWell(
                     child: Container(
                       margin: EdgeInsets.only(left: 20, right: 20),
@@ -772,278 +775,276 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Subcont_Nmr_EntryScreen_S
                       child: Column(
                         children: <Widget>[
                           Container(
-                            margin: EdgeInsets.only(top: 0, left: 5),
+                            margin: const EdgeInsets.only(left: 5, bottom: 5),
                             child: Row(
-                              children: <Widget>[
-                                Expanded(flex:6,
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      RichText(
-                                        text: TextSpan(
+                                      Flexible(
+                                        child: Text(
+                                          nmrWklyController.NmritemList.value[index].siteName.toString(),
                                           style: TextStyle(
-                                              color: Colors.black,
-                                              fontSize:
-                                              RequestConstant.Lable_Font_SIZE),
-                                          children: <TextSpan>[
-                                            TextSpan(
-                                              text: nmrWklyController.NmritemList
-                                                  .value[index].siteName.toString() +
-                                                  "  ",
-                                              style: TextStyle(
-                                                  color: Theme.of(context).primaryColor,
-                                                  fontWeight: FontWeight.bold),
-                                            ),
-                                            // TextSpan(
-                                            //   text: "( " + RequestConstant.CURRENCY_SYMBOL +
-                                            //       dailyEntriesController.readListdata.value[index].wages.toString() + " )",
-                                            //   style: TextStyle(
-                                            //       color: Colors.red,
-                                            //       fontWeight: FontWeight.bold),
-                                            // ),
-                                          ],
+                                            color: Theme.of(context).primaryColor,
+                                            fontSize: RequestConstant.Lable_Font_SIZE,
+                                            fontWeight: FontWeight.bold,
+                                          ),
                                         ),
                                       ),
-                                      SizedBox(height: 12,),
-                                      RichText(
-                                        text: TextSpan(
+                                      const SizedBox(width: 8),
+                                      Flexible(
+                                        child: Text(
+                                          "( ${nmrWklyController.NmritemList.value[index].categoryName} )",
                                           style: TextStyle(
-                                              color: Colors.black,
-                                              fontSize:
-                                              RequestConstant.Lable_Font_SIZE),
-                                          children: <TextSpan>[
-                                            TextSpan(
-                                              text: nmrWklyController.NmritemList
-                                                  .value[index].categoryName.toString() +
-                                                  "  ",
-                                              style: TextStyle(
-                                                  color: Colors.red,
-                                                  fontWeight: FontWeight.bold),
-                                            ),
-                                            // TextSpan(
-                                            //   text: "( " + RequestConstant.CURRENCY_SYMBOL +
-                                            //       dailyEntriesController.readListdata.value[index].wages.toString() + " )",
-                                            //   style: TextStyle(
-                                            //       color: Colors.red,
-                                            //       fontWeight: FontWeight.bold),
-                                            // ),
-                                          ],
+                                            color: Colors.red,
+                                            fontSize: RequestConstant.Lable_Font_SIZE,
+                                            fontWeight: FontWeight.bold,
+                                          ),
                                         ),
                                       ),
                                     ],
                                   ),
                                 ),
+                                if (AppClient.isRKCPL)
+                                  Text(
+                                    "₹ ${nmrWklyController.NmritemList.value[index].rate}",
+                                    style: TextStyle(
+                                      color: Colors.green,
+                                      fontSize: RequestConstant.Lable_Font_SIZE,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
                               ],
                             ),
                           ),
-                          Container(
-                            margin: EdgeInsets.only(top: 5, left: 5, right: 3),
-                            child: Row(
-                              children: <Widget>[
-                                Expanded(
-                                  flex: 2,
-                                  child: Text(
-                                    "Total Nos",
-                                    style: TextStyle(color: Colors.black,fontSize: 12.0,),
-                                  ),
-                                ),
-                                Expanded(
-                                    flex: 4,
-                                    child: Container(
-                                      margin: EdgeInsets.only(right: 11),
-                                      height: BaseUtitiles.getheightofPercentage(
-                                          context, 4),
-                                      child: TextField(
-                                        style: TextStyle(color: Colors.black),
-                                        controller: nmrWklyController
-                                            .TotalNosController[index],
-                                        readOnly: true,
-                                        cursorColor: Colors.black,
-                                        keyboardType: Platform.isAndroid ? TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
+                          AppClient.isRKCPL ? Column(
+                            children: [
+                              // ROW 1 - Total Nos, Total Nos Amt
+                              Row(
+                                children: [
+                                  Expanded(child: horizontalInput(
+                                    label: "Total Nos",
+                                    controller: nmrWklyController.TotalNosController[index],
+                                  )),
+                                  Expanded(child: horizontalInput(
+                                    label: "Total Nos Amt",
+                                    controller: nmrWklyController.TotalNosAmtController[index],
+                                  )),
+                                ],
+                              ),
 
-                                        inputFormatters: [
-                                          TextInputFormatter.withFunction((oldValue, newValue) {
-                                            return RegExp(r'^\d*\.?\d{0,2}$').hasMatch(newValue.text)
-                                                ? newValue
-                                                : oldValue;
-                                          }),
-                                        ],
-                                        textAlign: TextAlign.center,
-                                        decoration: InputDecoration(
-                                          contentPadding: EdgeInsets.fromLTRB(
-                                              8.0, 0.0, 8.0, 0.0),
-                                          focusedBorder: OutlineInputBorder(
-                                              borderSide: BorderSide(
-                                                  color: Theme.of(context)
-                                                      .primaryColor),
-                                              borderRadius: BorderRadius.all(
-                                                  Radius.circular(10))),
-                                          enabledBorder: OutlineInputBorder(
-                                              borderSide: BorderSide(
-                                                  color: Theme.of(context)
-                                                      .primaryColor),
-                                              borderRadius: BorderRadius.all(
-                                                  Radius.circular(10))),
-                                        ),
-                                        // onChanged: (value) {
-                                        //   nmrWklyController
-                                        //       .clickEdit(value);
-                                        // }
+                              // ROW 2 - MOR OT Hrs, MOR OT Amt
+                              Row(
+                                children: [
+                                  Expanded(child: horizontalInput(
+                                    label: "MOR OT Hrs",
+                                    controller: nmrWklyController.MOROTHrsController[index],
+                                  )),
+                                  Expanded(child: horizontalInput(
+                                    label: "MOR OT Amt",
+                                    controller: nmrWklyController.MOROTAmtController[index],
+                                  )),
+                                ],
+                              ),
+
+                              // ROW 3 - EVE OT Hrs, EVE OT Amt
+                              Row(
+                                children: [
+                                  Expanded(child: horizontalInput(
+                                    label: "EVE OT Hrs",
+                                    controller: nmrWklyController.EVEOTHrsController[index],
+                                  )),
+                                  Expanded(child: horizontalInput(
+                                    label: "EVE OT Amt",
+                                    controller: nmrWklyController.EVEOTAmtController[index],
+                                  )),
+                                ],
+                              ),
+
+                              // ROW 4 - Total OT Amt, Net Amt
+                              Row(
+                                children: [
+                                  Expanded(child: horizontalInput(
+                                    label: "Total OT Amt",
+                                    controller: nmrWklyController.TotalOTController[index],
+                                  )),
+                                  Expanded(child: horizontalInput(
+                                    label: "Net Amt",
+                                    controller: nmrWklyController.NetAmtController[index],
+                                  )),
+                                ],
+                              ),
+                            ],
+                          ): Column(
+                            children: [
+                              Container(
+                                margin: EdgeInsets.only(top: 5, left: 5, right: 3),
+                                child: Row(
+                                  children: <Widget>[
+                                    Expanded(
+                                      flex: 2,
+                                      child: Text(
+                                        "Total Nos",
+                                        style: TextStyle(color: Colors.black,fontSize: 12.0,),
                                       ),
-                                    )),
-                                // Expanded(
-                                //   flex: 2,
-                                //   child: Text(
-                                //     "Wages",
-                                //     style: TextStyle(color: Colors.black,fontSize: 12.0,),
-                                //   ),
-                                // ),
-                                // Expanded(
-                                //   flex: 4,
-                                //   child: Container(
-                                //       margin: EdgeInsets.only(left: 8),
-                                //       height: BaseUtitiles.getheightofPercentage(
-                                //           context, 4),
-                                //       child: TextField(
-                                //         style: TextStyle(color: Colors.black),
-                                //         controller: nmrWklyController
-                                //             .WagesController[index],
-                                //         cursorColor: Colors.black,
-                                //         readOnly: true,
-                                //         keyboardType: TextInputType.number,
-                                //         textAlign: TextAlign.center,
-                                //         decoration: InputDecoration(
-                                //           contentPadding: EdgeInsets.fromLTRB(
-                                //               8.0, 0.0, 8.0, 0.0),
-                                //           focusedBorder: OutlineInputBorder(
-                                //               borderSide: BorderSide(
-                                //                   color: Theme.of(context)
-                                //                       .primaryColor),
-                                //               borderRadius: BorderRadius.all(
-                                //                   Radius.circular(10))),
-                                //           enabledBorder: OutlineInputBorder(
-                                //               borderSide: BorderSide(
-                                //                   color: Theme.of(context)
-                                //                       .primaryColor),
-                                //               borderRadius: BorderRadius.all(
-                                //                   Radius.circular(10))),
-                                //         ),
-                                //         // onChanged: (value) {
-                                //         //   dailyEntriesController
-                                //         //       .clickEdit(value);
-                                //         // }
-                                //       )),
-                                // )
-                                Expanded(
-                                  flex: 2,
-                                  child: Text(
-                                    "Total OT Amt",
-                                    style: TextStyle(color: Colors.black,fontSize: 12.0,),
-                                  ),
-                                ),
-                                Expanded(
-                                    flex: 4,
-                                    child: Container(
-                                      margin: EdgeInsets.only(right: 11),
-                                      height: BaseUtitiles.getheightofPercentage(context, 4),
-                                      child: TextField(
-                                        readOnly: true,
-                                        controller: nmrWklyController.TotalOTController[index],
-                                        style: TextStyle(color: Colors.black),
-                                        cursorColor: Colors.black,
-                                        keyboardType: Platform.isAndroid ? TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
+                                    ),
+                                    Expanded(
+                                        flex: 4,
+                                        child: Container(
+                                          margin: EdgeInsets.only(right: 11),
+                                          height: BaseUtitiles.getheightofPercentage(
+                                              context, 4),
+                                          child: TextField(
+                                            style: TextStyle(color: Colors.black),
+                                            controller: nmrWklyController
+                                                .TotalNosController[index],
+                                            readOnly: true,
+                                            cursorColor: Colors.black,
+                                            keyboardType: Platform.isAndroid ? TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
 
-                                        inputFormatters: [
-                                          TextInputFormatter.withFunction((oldValue, newValue) {
-                                            return RegExp(r'^\d*\.?\d{0,2}$').hasMatch(newValue.text)
-                                                ? newValue
-                                                : oldValue;
-                                          }),
-                                        ],
-                                        textAlign: TextAlign.center,
-                                        decoration: InputDecoration(
-                                          contentPadding: EdgeInsets.fromLTRB(
-                                              8.0, 0.0, 8.0, 0.0),
-                                          focusedBorder: OutlineInputBorder(
-                                              borderSide: BorderSide(
-                                                  color: Theme.of(context)
-                                                      .primaryColor),
-                                              borderRadius: BorderRadius.all(
-                                                  Radius.circular(10))),
-                                          enabledBorder: OutlineInputBorder(
-                                              borderSide: BorderSide(
-                                                  color: Theme.of(context)
-                                                      .primaryColor),
-                                              borderRadius: BorderRadius.all(
-                                                  Radius.circular(10))),
-                                        ),
+                                            inputFormatters: [
+                                              TextInputFormatter.withFunction((oldValue, newValue) {
+                                                return RegExp(r'^\d*\.?\d{0,2}$').hasMatch(newValue.text)
+                                                    ? newValue
+                                                    : oldValue;
+                                              }),
+                                            ],
+                                            textAlign: TextAlign.center,
+                                            decoration: InputDecoration(
+                                              contentPadding: EdgeInsets.fromLTRB(
+                                                  8.0, 0.0, 8.0, 0.0),
+                                              focusedBorder: OutlineInputBorder(
+                                                  borderSide: BorderSide(
+                                                      color: Theme.of(context)
+                                                          .primaryColor),
+                                                  borderRadius: BorderRadius.all(
+                                                      Radius.circular(10))),
+                                              enabledBorder: OutlineInputBorder(
+                                                  borderSide: BorderSide(
+                                                      color: Theme.of(context)
+                                                          .primaryColor),
+                                                  borderRadius: BorderRadius.all(
+                                                      Radius.circular(10))),
+                                            ),
+                                            // onChanged: (value) {
+                                            //   nmrWklyController
+                                            //       .clickEdit(value);
+                                            // }
+                                          ),
+                                        )),
+                                    Expanded(
+                                      flex: 2,
+                                      child: Text(
+                                        "Total OT Amt",
+                                        style: TextStyle(color: Colors.black,fontSize: 12.0,),
                                       ),
-                                    )),
-                              ],
-                            ),
-                          ),
+                                    ),
+                                    Expanded(
+                                        flex: 4,
+                                        child: Container(
+                                          margin: EdgeInsets.only(right: 11),
+                                          height: BaseUtitiles.getheightofPercentage(context, 4),
+                                          child: TextField(
+                                            readOnly: true,
+                                            controller: nmrWklyController.TotalOTController[index],
+                                            style: TextStyle(color: Colors.black),
+                                            cursorColor: Colors.black,
+                                            keyboardType: Platform.isAndroid ? TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
 
-                          Container(
-                            margin: EdgeInsets.only(top: 10, left: 5, right: 3),
-                            child: Row(crossAxisAlignment: CrossAxisAlignment.center,
-                              children: <Widget>[
-                                Expanded(
-                                  flex: 3,
-                                  child: Text(
-                                    "",
-                                    style: TextStyle(color: Colors.black,fontSize: 12.0,),
-                                  ),
+                                            inputFormatters: [
+                                              TextInputFormatter.withFunction((oldValue, newValue) {
+                                                return RegExp(r'^\d*\.?\d{0,2}$').hasMatch(newValue.text)
+                                                    ? newValue
+                                                    : oldValue;
+                                              }),
+                                            ],
+                                            textAlign: TextAlign.center,
+                                            decoration: InputDecoration(
+                                              contentPadding: EdgeInsets.fromLTRB(
+                                                  8.0, 0.0, 8.0, 0.0),
+                                              focusedBorder: OutlineInputBorder(
+                                                  borderSide: BorderSide(
+                                                      color: Theme.of(context)
+                                                          .primaryColor),
+                                                  borderRadius: BorderRadius.all(
+                                                      Radius.circular(10))),
+                                              enabledBorder: OutlineInputBorder(
+                                                  borderSide: BorderSide(
+                                                      color: Theme.of(context)
+                                                          .primaryColor),
+                                                  borderRadius: BorderRadius.all(
+                                                      Radius.circular(10))),
+                                            ),
+                                          ),
+                                        )),
+                                  ],
                                 ),
-                                Expanded(
-                                  flex: 2,
-                                  child: Text(
-                                    "NetAmt",
-                                    style: TextStyle(color: Colors.black,fontSize: 12.0,),
-                                  ),
-                                ),
-                                Expanded(
-                                    flex: 4,
-                                    child: Container(
-                                      margin: EdgeInsets.only(left: 8),
-                                      height: BaseUtitiles.getheightofPercentage(context, 4),
-                                      child: TextField(
-                                        readOnly: true,
-                                        controller: nmrWklyController.NetAmtController[index],
-                                        style: TextStyle(color: Colors.black),
-                                        cursorColor: Colors.black,
-                                        keyboardType: Platform.isAndroid ? TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
-
-                                        inputFormatters: [
-                                          TextInputFormatter.withFunction((oldValue, newValue) {
-                                            return RegExp(r'^\d*\.?\d{0,2}$').hasMatch(newValue.text)
-                                                ? newValue
-                                                : oldValue;
-                                          }),
-                                        ],
-                                        textAlign: TextAlign.center,
-                                        decoration: InputDecoration(
-                                          contentPadding: EdgeInsets.fromLTRB(
-                                              8.0, 0.0, 8.0, 0.0),
-                                          focusedBorder: OutlineInputBorder(
-                                              borderSide: BorderSide(
-                                                  color: Theme.of(context)
-                                                      .primaryColor),
-                                              borderRadius: BorderRadius.all(
-                                                  Radius.circular(10))),
-                                          enabledBorder: OutlineInputBorder(
-                                              borderSide: BorderSide(
-                                                  color: Theme.of(context)
-                                                      .primaryColor),
-                                              borderRadius: BorderRadius.all(
-                                                  Radius.circular(10))),
-                                        ),
+                              ),
+                              Container(
+                                margin: EdgeInsets.only(top: 10, left: 5, right: 3),
+                                child: Row(crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: <Widget>[
+                                    Expanded(
+                                      flex: 3,
+                                      child: Text(
+                                        "",
+                                        style: TextStyle(color: Colors.black,fontSize: 12.0,),
                                       ),
-                                    )),
-                                Expanded(
-                                    flex: 4,
-                                    child: SizedBox()),
-                              ],
-                            ),
+                                    ),
+                                    Expanded(
+                                      flex: 2,
+                                      child: Text(
+                                        "NetAmt",
+                                        style: TextStyle(color: Colors.black,fontSize: 12.0,),
+                                      ),
+                                    ),
+                                    Expanded(
+                                        flex: 4,
+                                        child: Container(
+                                          margin: EdgeInsets.only(left: 8),
+                                          height: BaseUtitiles.getheightofPercentage(context, 4),
+                                          child: TextField(
+                                            readOnly: true,
+                                            controller: nmrWklyController.NetAmtController[index],
+                                            style: TextStyle(color: Colors.black),
+                                            cursorColor: Colors.black,
+                                            keyboardType: Platform.isAndroid ? TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
+
+                                            inputFormatters: [
+                                              TextInputFormatter.withFunction((oldValue, newValue) {
+                                                return RegExp(r'^\d*\.?\d{0,2}$').hasMatch(newValue.text)
+                                                    ? newValue
+                                                    : oldValue;
+                                              }),
+                                            ],
+                                            textAlign: TextAlign.center,
+                                            decoration: InputDecoration(
+                                              contentPadding: EdgeInsets.fromLTRB(
+                                                  8.0, 0.0, 8.0, 0.0),
+                                              focusedBorder: OutlineInputBorder(
+                                                  borderSide: BorderSide(
+                                                      color: Theme.of(context)
+                                                          .primaryColor),
+                                                  borderRadius: BorderRadius.all(
+                                                      Radius.circular(10))),
+                                              enabledBorder: OutlineInputBorder(
+                                                  borderSide: BorderSide(
+                                                      color: Theme.of(context)
+                                                          .primaryColor),
+                                                  borderRadius: BorderRadius.all(
+                                                      Radius.circular(10))),
+                                            ),
+                                          ),
+                                        )),
+                                    Expanded(
+                                        flex: 4,
+                                        child: SizedBox()),
+                                  ],
+                                ),
+                              ),
+                            ],
                           ),
 
                         ],
@@ -1059,7 +1060,62 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Subcont_Nmr_EntryScreen_S
       ),
     );
   }
-
+  Widget horizontalInput({
+    required String label,
+    required TextEditingController controller,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 5, right: 5, top: 6),
+      child: Row(
+        children: [
+          Expanded(
+            flex: 5,
+            child: Text(
+              label,
+              style: const TextStyle(
+                color: Colors.black,
+                fontSize: 11,
+              ),
+            ),
+          ),
+          Expanded(
+            flex: 5,
+            child: SizedBox(
+              height: BaseUtitiles.getheightofPercentage(context, 4),
+              child: TextField(
+                controller: controller,
+                readOnly: true,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: Colors.black,
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w500
+                ),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                decoration: InputDecoration(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 5),
+                  enabledBorder: OutlineInputBorder(
+                    borderSide: BorderSide(
+                      color: Theme.of(context).primaryColor,
+                    ),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderSide: BorderSide(
+                      color: Theme.of(context).primaryColor,
+                    ),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
 
 }

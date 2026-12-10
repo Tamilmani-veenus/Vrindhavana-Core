@@ -9,6 +9,8 @@ class CompanyNMRDetTableModel{
   String? status;
   String? statusKeyText;
   double? othrs;
+  double? mrgOthrs;
+  double? evgOthrs;
   String? detRemarks;
 
   CompanyNMRDetTableMap(){
@@ -23,8 +25,10 @@ class CompanyNMRDetTableModel{
     mapping['status'] = status != null ? status : null;
     mapping['statusKeyText'] = statusKeyText != null ? statusKeyText : null;
     mapping['othrs'] = othrs != null ? othrs : null;
+    mapping['mrgOthrs'] = mrgOthrs != null ? mrgOthrs : null;
+    mapping['evgOthrs'] = evgOthrs != null ? evgOthrs : null;
     mapping['detRemarks'] = detRemarks != null ? detRemarks : null;
-   return mapping;
+    return mapping;
   }
 
 }

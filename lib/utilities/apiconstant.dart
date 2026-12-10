@@ -51,6 +51,7 @@ class ApiConfig {
   }
 }
 
+
 class AppClient {
   static late String packageName;
 
@@ -66,6 +67,7 @@ class AppClient {
   static bool get isNicon => packageName == "com.veenus.nicon";
   static bool get isKc => packageName == "com.veenus.karthickcont";
   static bool get isNeoHeights => packageName == "com.veenus.neoheightserp";
+  static bool get isRishi => packageName == "com.veenus.rishi";
 
 }
 
@@ -103,6 +105,9 @@ class ApiConstant {
   static String get DIRECTLISTAPPROVEAPI => BASE_URL_CORE + "api/SubContractorWorkQty/VerifyOrApproveBillDirect";
   static String get WOLISTAPPROVEAPI => BASE_URL_CORE + "api/SubcontractWorkOrderMas/VerifyOrApproveWOBill";
   static String get REQNORENTALWORKLISTAPI => BASE_URL_CORE + "api/MaterialRentalWork/GetReqMasByWoId";
+  static String get GET_POQTYAMDMAS_API => BASE_URL_CORE + "api/MaterialPurOrdAmd/GetAmendmentMas";
+  static String get GET_POQTYAMDDET_API => BASE_URL_CORE + "api/MaterialPurOrdAmd/GetAmendmentDet";
+  static String get GET_POQTYAMD_INW_API => BASE_URL_CORE + "api/MaterialPurOrdAmd/GetAmdInwardDetailsByPO";
 
   static String get GETMRNFINALAPROVALAPI => BASE_URL_CORE + "api/MaterialPreApprovalRequest/GetFinalApproveMasById";
   static String get GETMRPREAPROVALAPI => BASE_URL_CORE + "api/MaterialPreApprovalRequest/GetTobeApprovalByIDS";
@@ -164,6 +169,7 @@ class ApiConstant {
   static String get EDIT_SUBCONT_ENTRYLIST_API => BASE_URL_CORE + "api/SubContLabourAttendance/GetSubContLabAttById";
   static String get GETSUBCONT_NMR_ENTRY_LIST => BASE_URL_CORE + "api/SubContractorNMRBill/GetAllNMRBill";
   static String get GETSUBCONT_NMR_ITEM_LIST => BASE_URL_CORE + "api/SubContractorNMRBill/GetSubContNMRPaymentGeneration";
+  static String get GETCOMPANY_NMR_ITEM_LIST => BASE_URL_CORE + "api/SubContractorNMRBill/GetSubcontractorCompanyNMRSubmitLoad";
   static String get GETSUBCONT_NMR_CHECKSTATUS => BASE_URL_CORE + "api/SubContractorNMRBill/GetDetailsNmrBill";
   static String get GETSUBCONT_NMR_COUNT_CHECKSTATUS => BASE_URL_CORE + "api/SubContractorNMRBill/GetNMRBillCount";
   static String get EDIT_NMR_DEDUCTION => BASE_URL_CORE + "api/SubContractorNMRBill/GetNMRBillById";
@@ -288,6 +294,7 @@ class ApiConstant {
   static String get GET_MRNAPPROVAL_PENDINGLIST => BASE_URL_CORE + "api/MaterialPreApprovalRequest/GetAllFinalApprovalMas";
   static String get GET_PO_PENDINGLIST => BASE_URL_CORE + "api/MaterialPurOrdMas/GetAllPendingPO";
   static String get GET_POVERIFICATION_PENDINGLIST => BASE_URL_CORE + "api/MaterialPurOrdMas/GetPurOrdVerificationList";
+  static String get GET_POQTYAMD_PENDINGLIST => BASE_URL_CORE + "api/MaterialPurOrdAmd/GetPendingMatPOQtyAmendment";
   static String get GET_POAPPROVAL_PENDINGLIST => BASE_URL_CORE + "api/MaterialPurOrdMas/GetAllPoAppPending";
   static String get GET_INWARD_PENDINGLIST => BASE_URL_CORE + "api/MaterialInward/GetAllInwardPending";
   static String get GET_INWARDWO_PENDINGLIST => BASE_URL_CORE + "api/MaterialInward/GetInwardPendingWo";
@@ -306,6 +313,7 @@ class ApiConstant {
   static String get GET_SUP_BILL_INWARDNO_API => BASE_URL_CORE + "api/MaterialPurOrdBill/GetGRNDd";
   static String get GET_SUP_BILL_INWIMAGE_API => BASE_URL_CORE + "api/MaterialInward/GetInwardImageList";
   static String get GET_SUP_BILL_POIMAGE_API => BASE_URL_CORE + "api/MaterialPurOrdBillDirect/GetPurOrdBillImageList";
+  static String get GETNMRATTENREPORTLIST => BASE_URL_CORE + "api/DLRRepots/CompanyNMRAttendanceMobileReportMas";
 
   static String get GET_PENDING_QUOTE_LIST => BASE_URL_CORE + "api/MaterialQuote/GetPendingQuote";
   static String get GET_VERIFY_QUOTE_LIST => BASE_URL_CORE + "api/MaterialQuote/GetQuoteVerificationPending";
@@ -325,6 +333,7 @@ class ApiConstant {
   static String get GETSITEVOUCHERAPPROLIST => BASE_URL_CORE + "api/SiteVoucher/GetAccountSiteVoucherToBeApproved";
   static String get GETADVREQAPPROLIST => BASE_URL_CORE + "api/AdvanceReqVoucher/GetAdvanceReqToBeApproved";
   static String get GETSITEPETTY_ADVREQAPPROLIST => BASE_URL_CORE + "api/AdvanceReqVoucher/GetAdvanceReqSitePettyCashApp";
+  static String get NMRATTENDANCEONITEMSELCT => BASE_URL_CORE + "api/DLRRepots/CompanyNMRAttendanceMobileReportDet";
 
   static String get GETCOMPANYNMRAPPROLIST => BASE_URL_CORE + "api/NMRLabourAttendance/GetApprovalPendingNMRAttendance";
   static String get GETPO_SUPTRADERSAGEN_PENDLIST => BASE_URL_CORE + "api/MaterialPurOrdMas/GetAllPendingPOBySupplierCategory";
@@ -462,6 +471,8 @@ class ApiConstant {
   static String get TOKEN_SAVE => BASE_URL_CORE + "api/Login/AddUserTokenMas";
   static String get ADVREQ_SAVE => BASE_URL_CORE + "api/AdvanceReqVoucher/AddAdvanceReqVoucher";
   static String get TRANSFER_ACKNOW_ENTRYSAVE => BASE_URL_CORE + "api/MaterialAckMas/AddOrUpdateAck";
+  static String get POQTYAMD_ENTRYSAVE => BASE_URL_CORE + "api/MaterialPurOrdAmd/UpdateAmendmentDetails";
+
   static String get SITEVOUCHER_SAVE => BASE_URL_CORE + "api/SiteVoucher/AddAccountSiteVoucher";
   static String get STAFFVOUCHER_SAVE => BASE_URL_CORE + "api/StaffVoucher/AddStaffVoc";
   static String get MATERIALREQUEST_SAVE => BASE_URL_CORE + "api/MaterialReqOrdMas/AddReqOrdMas";
@@ -493,6 +504,8 @@ class ApiConstant {
 
   /// ----- Delete API's -----
   static String get PO_APPROVE_DELETE => BASE_URL_CORE + "api/MaterialPurOrdMas/DeletePOVerification";
+  static String get PO_QTYAMD_DELETE => BASE_URL_CORE + "api/MaterialPurOrdAmd/DeleteAmd";
+
   static String get TRANSFER_VERIFICATION_DELETE => BASE_URL_CORE + "api/MaterialTransferRequestVerify/DeleteVerify";
   static String get TRANSFERREQ_PENDAPPROVAL_DELETE => BASE_URL_CORE + "api/MaterialTransferRequestApproval/DeleteMTRApproval";
   static String get DELETE_SUBCONT_ENTRYLIST_API => BASE_URL_CORE + "api/SubContLabourAttendance/DeleteSubContLabAtt";

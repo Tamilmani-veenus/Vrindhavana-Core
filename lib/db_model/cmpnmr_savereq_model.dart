@@ -93,6 +93,10 @@ class NmrLbrattendDetLink {
   double? busFare;
   String? shift;
   double? otAmount;
+  double? morotHrs;
+  double? morotAmt;
+  double? eveotHrs;
+  double? eveotAmt;
   int? nmrLabourCategoryId;
 
   NmrLbrattendDetLink({
@@ -108,6 +112,10 @@ class NmrLbrattendDetLink {
     this.busFare,
     this.shift,
     this.otAmount,
+    this.morotHrs,
+    this.morotAmt,
+    this.eveotHrs,
+    this.eveotAmt,
     this.nmrLabourCategoryId,
   });
 
@@ -124,6 +132,10 @@ class NmrLbrattendDetLink {
     busFare: json["busFare"],
     shift: json["shift"],
     otAmount: json["otAmount"],
+    morotAmt: json["morotAmt"],
+    morotHrs: json["morotHrs"],
+    eveotHrs: json["eveotHrs"],
+    eveotAmt: json["eveotAmt"],
     nmrLabourCategoryId: json["nmrLabourCategoryId"],
   );
 
@@ -140,6 +152,10 @@ class NmrLbrattendDetLink {
     "busFare": busFare,
     "shift": shift,
     "otAmount": otAmount,
+    "morotHrs": morotHrs,
+    "morotAmt": morotAmt,
+    "eveotHrs": eveotHrs,
+    "eveotAmt": eveotAmt,
     "nmrLabourCategoryId": nmrLabourCategoryId,
   };
 }

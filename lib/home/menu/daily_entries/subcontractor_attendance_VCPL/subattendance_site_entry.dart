@@ -224,14 +224,10 @@ class _SubAttendanceSiteEntryState extends State<SubattendanceSiteEntry> {
                           firstDate: AppClient.isKc
                               ? (loginController.user.value.userType == "S"
                               ? DateTime.now().subtract(const Duration(days: 8))
-                              : DateTime(2000))
-                              : AppClient.isNicon
-                              ? (loginController.user.value.userType == "S"
+                              : DateTime(2000)):
+                               (loginController.user.value.userType == "S"
                               ? DateTime.now().subtract(const Duration(days: 1))
-                              : DateTime(2000))
-                              : loginController.user.value.userType == "S"
-                              ? DateTime.now().subtract(const Duration(days: 2))
-                              : DateTime(2000),
+                              : DateTime(2000)),
 
                           lastDate: DateTime.now(),
 

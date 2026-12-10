@@ -182,7 +182,7 @@ class _Subcont_NMR_DeductionState_Site
                               decoration: InputDecoration(
                                 contentPadding: EdgeInsets.zero,
                                 border: InputBorder.none,
-                                labelText: "Food Deduction",
+                                labelText: AppClient.isRishi?"PF Deduction":"Food Deduction",
                                 labelStyle: TextStyle(
                                     color: Colors.grey,
                                     fontSize: RequestConstant.Lable_Font_SIZE),
@@ -1110,7 +1110,7 @@ class _Subcont_NMR_DeductionState_Site
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: <Widget>[
-                    Expanded(
+                    if(nmrWklyController.saveButton.value == RequestConstant.SUBMIT)   Expanded(
                       child: InkWell(
                         child: Container(
                           margin: EdgeInsets.only(left: 20, right: 20),

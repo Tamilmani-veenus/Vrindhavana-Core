@@ -301,7 +301,7 @@ class SubContractorWorkQtyDet {
   int? headItemid;
   int? subItemid;
   int? level3ItemId;
-  int? dbrWorkDetId;
+  int? workOrderDetId;
   int? refWorkDetId;
   String? unit;
   double? rate;
@@ -327,7 +327,7 @@ class SubContractorWorkQtyDet {
     this.headItemid,
     this.subItemid,
     this.level3ItemId,
-    this.dbrWorkDetId,
+    this.workOrderDetId,
     this.refWorkDetId,
     this.unit,
     this.rate,
@@ -354,7 +354,7 @@ class SubContractorWorkQtyDet {
     headItemid: json["headItemid"],
     subItemid: json["subItemid"],
     level3ItemId: json["level3ItemId"],
-    dbrWorkDetId: json["dbrWorkDetId"],
+    workOrderDetId: json["workOrderDetId"],
     refWorkDetId: json["refWorkDetId"],
     unit: json["unit"],
     rate: json["rate"],
@@ -381,7 +381,7 @@ class SubContractorWorkQtyDet {
     "headItemid": headItemid,
     "subItemid": subItemid,
     "level3ItemId": level3ItemId,
-    "dbrWorkDetId": dbrWorkDetId,
+    "workOrderDetId": workOrderDetId,
     "refWorkDetId": refWorkDetId,
     "unit": unit,
     "rate": rate,
