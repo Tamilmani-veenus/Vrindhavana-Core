@@ -875,26 +875,30 @@ class _SubAttendanceSiteEntryState extends State<SubattendanceSiteEntry> {
                                   "NO WORK") {
                             Fluttertoast.showToast(
                                 msg: "Please add labour details");
-                          } else {
+                          }
+                          else {
                             bool hasInvalid = false;
                             bool isWageNotSet = false;
                             bool hasInvalidHrs = false;
+                            bool hasInvalidNos = false;
 
-                            for (int i = 0; i < dailyEntriesController.readListdata.length; i++) {
-                              final nosText =
-                              dailyEntriesController.EntrySCreenNosControllers[i].text.trim();
+                            for (int i = 0;
+                            i < dailyEntriesController.readListdata.length;
+                            i++) {
+                              final nosText = dailyEntriesController
+                                  .EntrySCreenNosControllers[i].text.trim();
 
-                              final morOtText =
-                              dailyEntriesController.MrngOtHrsControllers[i].text.trim();
+                              final morOtText = dailyEntriesController
+                                  .MrngOtHrsControllers[i].text.trim();
 
-                              final eveOtText =
-                              dailyEntriesController.EvgOtHrsControllers[i].text.trim();
+                              final eveOtText = dailyEntriesController
+                                  .EvgOtHrsControllers[i].text.trim();
 
-                              final amtText =
-                              dailyEntriesController.NetAmtController[i].text.trim();
+                              final amtText = dailyEntriesController
+                                  .NetAmtController[i].text.trim();
 
-                              final hrsText =
-                              dailyEntriesController.hrsControllers[i].text.trim();
+                              final hrsText = dailyEntriesController
+                                  .hrsControllers[i].text.trim();
 
                               final double nosValue = double.tryParse(nosText) ?? 0;
                               final double morOtValue = double.tryParse(morOtText) ?? 0;
@@ -902,27 +906,38 @@ class _SubAttendanceSiteEntryState extends State<SubattendanceSiteEntry> {
                               final double amtValue = double.tryParse(amtText) ?? 0;
                               final double hrsValue = double.tryParse(hrsText) ?? 0;
 
+                              // Validate Net Amount
                               if (amtValue <= 0) {
                                 isWageNotSet = true;
                               }
 
-                              if (AppClient.isVrindhavana && hrsValue <= 0) {
-                                hasInvalidHrs = true;
-                              }
+                              if (AppClient.isVrindhavana) {
+                                // Vrindhavana validation
+                                if (nosValue <= 0) {
+                                  hasInvalidNos = true;
+                                }
 
-                              // if (nosValue <= 0) {
-                              //   hasInvalid = true;
-                              //   break;
-                              // }
-                              if (nosValue <= 0 && morOtValue <= 0 && eveOtValue <= 0) {
-                                hasInvalid = true;
-                                break;
+                                if (hrsValue <= 0) {
+                                  hasInvalidHrs = true;
+                                }
+                              } else {
+                                // Other clients validation
+                                if (nosValue <= 0 &&
+                                    morOtValue <= 0 &&
+                                    eveOtValue <= 0) {
+                                  hasInvalid = true;
+                                  break;
+                                }
                               }
                             }
 
                             if (hasInvalid) {
                               BaseUtitiles.showToast(
                                 "Please enter either Nos, MOR OT Hrs, or EVE OT Hrs.",
+                              );
+                            } else if (hasInvalidNos) {
+                              BaseUtitiles.showToast(
+                                "Please enter Nos.",
                               );
                             } else if (hasInvalidHrs) {
                               BaseUtitiles.showToast(
@@ -932,7 +947,7 @@ class _SubAttendanceSiteEntryState extends State<SubattendanceSiteEntry> {
                               BaseUtitiles.showToast(
                                 "Please set the wages for the subcontractor category.",
                               );
-                            }  else {
+                            } else {
                               SubmitAlert(context);
                             }
                           }
