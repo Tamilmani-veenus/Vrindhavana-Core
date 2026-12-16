@@ -394,8 +394,6 @@ class DailyEntriesController extends GetxController {
   }
 
   void clickEdit() {
-    // textControllersInitiate();
-
     for (var index = 0; index < readListdata.length; index++) {
       final wages = readListdata[index].wages;
 
@@ -417,11 +415,22 @@ class DailyEntriesController extends GetxController {
       final hrs =
           double.tryParse(hrsControllers[index].text) ?? 0;
 
-      final mrngOtAmt = (wages / 8) * mrngOtHrs;
-      final evgOtAmt = (wages / 8) * evgOtHrs;
+      double mrngOtAmt;
+      double evgOtAmt;
 
-      MrngOtAmtControllers[index].text = mrngOtAmt.toStringAsFixed(2);
-      EvgOtAmtControllers[index].text = evgOtAmt.toStringAsFixed(2);
+      if (AppClient.isVrindhavana) {
+        mrngOtAmt = (wages / 8) * mrngOtHrs * nos;
+        evgOtAmt = (wages / 8) * evgOtHrs * nos;
+      } else {
+        mrngOtAmt = (wages / 8) * mrngOtHrs;
+        evgOtAmt = (wages / 8) * evgOtHrs;
+      }
+
+      MrngOtAmtControllers[index].text =
+          mrngOtAmt.toStringAsFixed(2);
+
+      EvgOtAmtControllers[index].text =
+          evgOtAmt.toStringAsFixed(2);
 
       double netAmt;
 
@@ -432,7 +441,7 @@ class DailyEntriesController extends GetxController {
             mrngOtAmt +
             evgOtAmt;
       } else {
-        netAmt = (nos * wages ) +
+        netAmt = (nos * wages) +
             (extras * nos) +
             evgExtraAmt +
             mrngOtAmt +
