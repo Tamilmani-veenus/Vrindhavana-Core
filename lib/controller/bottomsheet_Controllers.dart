@@ -3510,7 +3510,7 @@ class BottomsheetControllers {
                     onChanged: (value) {
                         list = BaseUtitiles.companyPopupAlert(
                           value,
-                          companycontroller.getdropDownvalue.value,
+                          type=="mrnReqTracker" || type=="cashbook"?reportsController.getCompanyDropDownvalue.value: companycontroller.getdropDownvalue.value,
                         );
                         },
                   ),
