@@ -21,7 +21,7 @@ class Bill_Generation_Itemlist extends StatefulWidget {
 
 class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
   BillGenerationDirectController billGenerationDirectController =
-      Get.put(BillGenerationDirectController());
+  Get.put(BillGenerationDirectController());
   SubcontractorController subcontractorController =
   Get.put(SubcontractorController());
 
@@ -81,7 +81,7 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                     elevation: 3,
                     child: Padding(
                       padding:
-                          const EdgeInsets.only(top: 3, left: 10, bottom: 5),
+                      const EdgeInsets.only(top: 3, left: 10, bottom: 5),
                       child: TextFormField(
                         controller: billGenerationDirectController.itemDescController,
                         cursorColor: Colors.black,
@@ -96,7 +96,7 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                               color: Colors.grey,
                               fontSize: RequestConstant.Lable_Font_SIZE),
                           prefixIconConstraints:
-                              BoxConstraints(minWidth: 0, minHeight: 0),
+                          BoxConstraints(minWidth: 0, minHeight: 0),
                           prefixIcon: Padding(
                               padding: EdgeInsets.symmetric(
                                   vertical: 8, horizontal: 8),
@@ -145,9 +145,9 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                                   labelStyle: TextStyle(
                                       color: Colors.grey,
                                       fontSize:
-                                          RequestConstant.Lable_Font_SIZE),
+                                      RequestConstant.Lable_Font_SIZE),
                                   prefixIconConstraints:
-                                      BoxConstraints(minWidth: 0, minHeight: 0),
+                                  BoxConstraints(minWidth: 0, minHeight: 0),
                                   prefixIcon: Padding(
                                       padding: EdgeInsets.symmetric(
                                           vertical: 8, horizontal: 8),
@@ -209,9 +209,9 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                                   labelStyle: TextStyle(
                                       color: Colors.grey,
                                       fontSize:
-                                          RequestConstant.Lable_Font_SIZE),
+                                      RequestConstant.Lable_Font_SIZE),
                                   prefixIconConstraints:
-                                      BoxConstraints(minWidth: 0, minHeight: 0),
+                                  BoxConstraints(minWidth: 0, minHeight: 0),
                                   prefixIcon: Padding(
                                       padding: EdgeInsets.symmetric(
                                           vertical: 8, horizontal: 8),
@@ -263,9 +263,9 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                                   labelStyle: TextStyle(
                                       color: Colors.grey,
                                       fontSize:
-                                          RequestConstant.Lable_Font_SIZE),
+                                      RequestConstant.Lable_Font_SIZE),
                                   prefixIconConstraints:
-                                      BoxConstraints(minWidth: 0, minHeight: 0),
+                                  BoxConstraints(minWidth: 0, minHeight: 0),
                                   prefixIcon: Padding(
                                       padding: EdgeInsets.symmetric(
                                           vertical: 8, horizontal: 8),
@@ -295,8 +295,8 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                         height: BaseUtitiles.getheightofPercentage(context, 4),
                         width: BaseUtitiles.getWidthtofPercentage(context, 15),
                         decoration: BoxDecoration(
-                          borderRadius: const BorderRadius.all(Radius.circular(10)),
-                          color:  Theme.of(context).primaryColor
+                            borderRadius: const BorderRadius.all(Radius.circular(10)),
+                            color:  Theme.of(context).primaryColor
                         ),
                         alignment: Alignment.center,
                         child: Text(
@@ -318,22 +318,22 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                               billGenerationDirectController.itemUnitController.text ==
                                   "0" ||
                               billGenerationDirectController
-                                      .itemQuantityController.text ==
+                                  .itemQuantityController.text ==
                                   "" ||
                               billGenerationDirectController
-                                      .itemQuantityController.text ==
+                                  .itemQuantityController.text ==
                                   "0.0" ||
                               billGenerationDirectController
-                                      .itemQuantityController.text ==
+                                  .itemQuantityController.text ==
                                   "0" ||
                               billGenerationDirectController
-                                      .itemRateController.text ==
+                                  .itemRateController.text ==
                                   "" ||
                               billGenerationDirectController
-                                      .itemRateController.text ==
+                                  .itemRateController.text ==
                                   "0.0" ||
                               billGenerationDirectController
-                                      .itemRateController.text ==
+                                  .itemRateController.text ==
                                   "0") {
                           } else {
                             billGenerationDirectController
@@ -378,8 +378,8 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                     width: BaseUtitiles.getWidthtofPercentage(context, 25),
                     height: BaseUtitiles.getheightofPercentage(context, 4),
                     decoration: BoxDecoration(
-                      borderRadius: const BorderRadius.all(Radius.circular(10)),
-                      color:  Theme.of(context).primaryColor
+                        borderRadius: const BorderRadius.all(Radius.circular(10)),
+                        color:  Theme.of(context).primaryColor
                     ),
                     alignment: Alignment.center,
                     child: Text(
@@ -388,7 +388,7 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                           fontWeight: FontWeight.bold,
                           fontSize: RequestConstant.Lable_Font_SIZE,
                           color:  Colors.white
-                             ),
+                      ),
                     ),
                   ),
                   onTap: () {
@@ -598,7 +598,7 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                                   if(billGenerationDirectController.itemlist_ListQtyController[index].text != "" && billGenerationDirectController.itemlist_ListQtyController[index].text != "0" && billGenerationDirectController.itemlist_ListQtyController[index].text != "0.0"){
                                     return;
                                   } else {
-                                      billGenerationDirectController.itemlist_ListQtyController[index].text = "";
+                                    billGenerationDirectController.itemlist_ListQtyController[index].text = "";
                                   }
                                 },
                                 controller: billGenerationDirectController.itemlist_ListQtyController[index],
@@ -625,9 +625,9 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                                           color: Theme.of(context).primaryColor),
                                       borderRadius: const BorderRadius.all(Radius.circular(10))),
                                 ),
-                              onChanged: (value) async {
-                                await billGenerationDirectController.itemListclickChanged();
-                              }),
+                                onChanged: (value) async {
+                                  await billGenerationDirectController.itemListclickChanged();
+                                }),
                           )),
                     ],
                   ),
@@ -653,7 +653,7 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                                   if(billGenerationDirectController.itemlist_ListRateController[index].text != "" && billGenerationDirectController.itemlist_ListRateController[index].text != "0" && billGenerationDirectController.itemlist_ListRateController[index].text != "0.0"){
                                     return;
                                   } else {
-                                      billGenerationDirectController.itemlist_ListRateController[index].text = "";
+                                    billGenerationDirectController.itemlist_ListRateController[index].text = "";
                                   }
                                 },
                                 controller: billGenerationDirectController.itemlist_ListRateController[index],
@@ -679,9 +679,9 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                                       borderSide: BorderSide(color: Theme.of(context).primaryColor),
                                       borderRadius: const BorderRadius.all(Radius.circular(10))),
                                 ),
-                              onChanged: (value) async {
-                                await billGenerationDirectController.itemListclickChanged();
-                              }),
+                                onChanged: (value) async {
+                                  await billGenerationDirectController.itemListclickChanged();
+                                }),
                           )),
                       const Expanded(
                         flex: 6,
@@ -696,7 +696,7 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                           flex: 6,
                           child: SizedBox(
                             height:
-                                BaseUtitiles.getheightofPercentage(context, 4),
+                            BaseUtitiles.getheightofPercentage(context, 4),
                             child: TextField(
                                 readOnly: true,
                                 controller: billGenerationDirectController.itemlist_ListAmtController[index],

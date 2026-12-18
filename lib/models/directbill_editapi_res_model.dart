@@ -30,9 +30,9 @@ class DirectbillEditApiResModel {
   });
 
   factory DirectbillEditApiResModel.fromJson(Map<String, dynamic> json) => DirectbillEditApiResModel(
-    success: json["success"],
+      success: json["success"],
       result: json["result"]==null?null:Result.fromJson(json["result"]),
-    message: json["message"]
+      message: json["message"]
   );
 
   Map<String, dynamic> toJson() => {
@@ -92,6 +92,8 @@ class Result {
   String? billTypeDesc;
   String? entryTypeDesc;
   String? workOrderNo;
+  int? companyId;
+  String? companyName;
   List<SubContractorWorkQtyDet>? subContractorWorkQtyDetS;
   List<SubContractorBillAddLessSetup>? subContractorBillAddLessSetupS;
 
@@ -134,6 +136,8 @@ class Result {
     this.verifyDt,
     this.approvedBy,
     this.approveStatus,
+    this.companyId,
+    this.companyName,
     this.approveDt,
     this.projectName,
     this.siteName,
@@ -175,6 +179,8 @@ class Result {
     creditAmount: json["creditAmount"],
     creditRemarks: json["creditRemarks"],
     debitAmount: json["debitAmount"],
+    companyId: json["companyId"],
+    companyName: json["companyName"],
     debitRemarks: json["debitRemarks"],
     materialDebitAmount: json["materialDebitAmount"],
     materialDebitRemarks: json["materialDebitRemarks"],
@@ -209,6 +215,8 @@ class Result {
     "workDate": workDate,
     "entryType": entryType,
     "billType": billType,
+    "companyId": companyId,
+    "companyName": companyName,
     "projectId": projectId,
     "siteId": siteId,
     "subContractorId": subContId,

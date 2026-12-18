@@ -462,41 +462,60 @@ class BottomsheetControllers {
                                   fontWeight: FontWeight.bold),
                             ),
                           ),
+
                           onTap: () async {
-                            if(type == "MachineryBill"){
-                              machineryBillGenController.wrkOrderNoController.text = list[index].workOrderNo.toString();
-                              machineryBillGenController.workOrderId.value = list[index].workOrderId;
+                            if (type == "MachineryBill") {
+                              machineryBillGenController
+                                ..wrkOrderNoController.text = list[index].workOrderNo.toString()
+                                ..workOrderId.value = list[index].workOrderId;
+
                               await machineryBillGenController.deleteDetTableDatas();
-                              await machineryBillGenController.getMacBillDetList(machineryBillGenController.workOrderId.value);
+                              await machineryBillGenController.getMacBillDetList(
+                                machineryBillGenController.workOrderId.value,
+                              );
                               await machineryBillGenController.getBillAddLessList();
-                            }else {
-                              subcontractorController.WorkOrderNo.text =
-                              type == "BILL BOQ"
-                                  ? list[index].workOrderNoBoq.toString()
-                                  : list[index].workOrderNo.toString();
-                              subcontractorController.selectedWorkOrderId
-                                  .value =
-                                  list[index].workOrderId;
+                            } else {
+                              subcontractorController
+                                ..WorkOrderNo.text = type == "BILL BOQ"
+                                    ? list[index].workOrderNoBoq.toString()
+                                    : list[index].workOrderNo.toString()
+                                ..selectedWorkOrderId.value = list[index].workOrderId;
+
+                              if (AppClient.isVrindhavana &&
+                                  (type == "BILL DIRECT" || type == "BILL BOQ")) {
+                                reportsController
+                                  ..companyName.text = list[index].companyName.toString()
+                                  ..selectedCompanyId.value = list[index].companyId;
+                              }
+
                               if (type == "BILL DIRECT") {
-                                await billGenerationDirectController
-                                    .getWorkOrderList(
-                                    "ItemListDet", type, todate);
-                                await billGenerationDirectController
-                                    .DirectBill_CalculationList(
-                                    type: "WorkOrder");
+                                await billGenerationDirectController.getWorkOrderList(
+                                  "ItemListDet",
+                                  type,
+                                  todate,
+                                );
+
+                                await billGenerationDirectController.DirectBill_CalculationList(
+                                  type: "WorkOrder",
+                                );
                               } else if (type == "BILL BOQ") {
-                                await billGenerationBoqController
-                                    .getWorkOrderList("ItemListDet", todate);
-                                await billGenerationBoqController
-                                    .getNmrAdvance();
-                                await billGenerationBoqController
-                                    .DirectBill_CalculationList(
-                                    type: "WorkOrder");
+                                await billGenerationBoqController.getWorkOrderList(
+                                  "ItemListDet",
+                                  todate,
+                                );
+
+                                await billGenerationBoqController.getNmrAdvance();
+
+                                await billGenerationBoqController.DirectBill_CalculationList(
+                                  type: "WorkOrder",
+                                );
                               }
                             }
-                            searchcontroller.text = "";
+
+                            searchcontroller.clear();
                             Navigator.pop(context);
                           },
+
                         ),
                         Divider(),
                       ],

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:vrindhavanacore/controller/pendinglistcontroller.dart';
+import 'package:vrindhavanacore/controller/reports_controller.dart';
 import '../controller/logincontroller.dart';
 import '../controller/projectcontroller.dart';
 import '../controller/sitecontroller.dart';
@@ -12,6 +13,7 @@ import '../db_services/bill_boq_itemlist_service.dart';
 import '../home/menu/daily_entries/bill_generation/bill_generation_boq_entry.dart';
 import '../models/directbill_gener_saveapireq_model.dart';
 import '../provider/billgeneration_boq_provider.dart';
+import '../utilities/apiconstant.dart';
 import '../utilities/baseutitiles.dart';
 import '../utilities/requestconstant.dart';
 import 'package:flutter/cupertino.dart';
@@ -89,6 +91,7 @@ class BillGenerationBoqController extends GetxController {
   PendingListController pendingListController = Get.put(PendingListController());
   DailyWrkDone_DPR_Controller dailyWrkDone_DPR_Controller =
   Get.put(DailyWrkDone_DPR_Controller());
+  ReportsController reportsController = Get.put(ReportsController());
 
   String to_be_dection_advance = "0";
 
@@ -458,6 +461,7 @@ class BillGenerationBoqController extends GetxController {
       fromDate: FromdateController.text,
       toDate: TodateController.text,
       billno: subcontractorController.InvoiceNo.text,
+      companyId: AppClient.isVrindhavana? reportsController.selectedCompanyId.value : null,
       remarks: RemarksController.text,
       rndOff: double.tryParse(Roundoff.text) ?? 0.0,
       billAmount: double.tryParse(billamount.text)?? 0.0,
@@ -539,7 +543,7 @@ class BillGenerationBoqController extends GetxController {
         partRateStatus: 0,
         qtysClosed: "0",
         totalQty: element.qty,
-        workType: workType,
+        // workType: workType,
         workOrderDetId: 0,
         siteId: siteController.selectedsiteId.value,
         boqCode: "0",
