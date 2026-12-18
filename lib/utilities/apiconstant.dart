@@ -3,7 +3,6 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 class ApiConfig {
 
-  // static const String LIVE_ENDPOINT_CORE = "http://192.168.0.250:8080/";
   static const String LIVE_ENDPOINT_CORE = "http://106.51.153.153:8080/";
 
   static const String DEFAULT_BASE_URL_CORE = LIVE_ENDPOINT_CORE + "VrindhavanaAPI/";
@@ -75,7 +74,6 @@ class ApiConstant {
 
   static String BASE_URL_CORE = "";
   static String Web_URL = "";
-
 
 
   /// ---- Get API's ----

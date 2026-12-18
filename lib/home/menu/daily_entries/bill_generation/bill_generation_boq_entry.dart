@@ -9,8 +9,10 @@ import '../../../../controller/bottomsheet_Controllers.dart';
 import '../../../../controller/dailywrk_done_dpr_controller.dart';
 import '../../../../controller/logincontroller.dart';
 import '../../../../controller/projectcontroller.dart';
+import '../../../../controller/reports_controller.dart';
 import '../../../../controller/sitecontroller.dart';
 import '../../../../controller/subcontcontroller.dart';
+import '../../../../utilities/apiconstant.dart';
 import '../../../../utilities/baseutitiles.dart';
 import '../../../../utilities/common_date_fields.dart';
 import '../../../../utilities/requestconstant.dart';
@@ -38,6 +40,7 @@ class _Bill_Generation_Boq_EntryScreenState_Site
   Get.put(AutoYearWiseNoController());
   BillGenerationBoqController billGenerationBoqController=Get.put(BillGenerationBoqController());
   LoginController loginController = Get.put(LoginController());
+  ReportsController reportsController = Get.put(ReportsController());
 
   BottomsheetControllers bottomsheetControllers =
   Get.put(BottomsheetControllers());
@@ -75,6 +78,8 @@ class _Bill_Generation_Boq_EntryScreenState_Site
           billGenerationBoqController.TodateController.text = element.toWorkDate.toString();
           billGenerationBoqController.RemarksController.text = element.remarks.toString();
           billGenerationBoqController.createdById.value = element.createdBy;
+          reportsController.companyName.text = element.companyName;
+          reportsController.selectedCompanyId.value = element.companyId;
         });
       }
       await billGenerationBoqController.DirectBill_CalculationList();
@@ -97,6 +102,8 @@ class _Bill_Generation_Boq_EntryScreenState_Site
         billGenerationBoqController.entryTypeController.text = "BOQ";
         billGenerationBoqController.entryType.value = "B";
         subcontractorController.WorkOrderNo.text = "--SELECT--";
+        reportsController.companyName.text = "--SELECT--";
+        reportsController.selectedCompanyId.value = 0;
         billGenerationBoqController.FromdateController.text = BaseUtitiles.initiateCurrentDateFormat();
         billGenerationBoqController.TodateController.text = BaseUtitiles.initiateCurrentDateFormat();
         billGenerationBoqController.billInvoiceDateController.text = BaseUtitiles.initiateCurrentDateFormat();
@@ -264,11 +271,11 @@ class _Bill_Generation_Boq_EntryScreenState_Site
                             }
                             else{
                               await projectController.getProjectList();
-                            if(mounted) {
-                              bottomsheetControllers.ProjectName(context,
-                                  projectController.getdropDownvalue.value);
-                            }}
-                            },
+                              if(mounted) {
+                                bottomsheetControllers.ProjectName(context,
+                                    projectController.getdropDownvalue.value);
+                              }}
+                          },
                           validator: (value) {
                             if (value!.isEmpty || value == "--Select--" || value == "--SELECT--") {
                               return '\u26A0 ${RequestConstant.VALIDATE}';
@@ -364,7 +371,7 @@ class _Bill_Generation_Boq_EntryScreenState_Site
                             }
                             else {
                               await dailyWrkDone_DPR_Controller.dpr_getSubcotType();
-                            dailyWrkDone_DPR_Controller.SubcontractorName(context, dailyWrkDone_DPR_Controller.dpr_subcontractorList.value);}
+                              dailyWrkDone_DPR_Controller.SubcontractorName(context, dailyWrkDone_DPR_Controller.dpr_subcontractorList.value);}
 
                           },
                           validator: (value) {
@@ -602,12 +609,57 @@ class _Bill_Generation_Boq_EntryScreenState_Site
                           validator: (value)
                           {
                             if(value == "--SELECT--" || value == "--Select--")
-                              {
-                                return '\u26A0 ${RequestConstant.VALIDATE}';
-                              }
+                            {
+                              return '\u26A0 ${RequestConstant.VALIDATE}';
+                            }
                             return null;
                           },
 
+                        ),
+                      ),
+                    ),
+                  ),
+                  if(AppClient.isVrindhavana) Container(
+                    margin: EdgeInsets.only(top: 5, left: 10, right: 10),
+                    child: Card(
+                      shape: RoundedRectangleBorder(
+                        side: BorderSide(color: Colors.white70, width: 1),
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      elevation: 3,
+                      child: Padding(
+                        padding:
+                        const EdgeInsets.only(top: 3, left: 10, bottom: 5),
+                        child: TextFormField(
+                          autovalidateMode: AutovalidateMode.always,
+                          readOnly: true,
+                          controller: reportsController.companyName,
+                          cursorColor: Colors.black,
+                          style: const TextStyle(color: Colors.black),
+                          decoration: const InputDecoration(
+                            contentPadding: EdgeInsets.zero,
+                            border: InputBorder.none,
+                            labelText: "Company Name",
+                            labelStyle: TextStyle(
+                                color: Colors.grey,
+                                fontSize: RequestConstant.Lable_Font_SIZE),
+                            prefixIconConstraints:
+                            BoxConstraints(minWidth: 0, minHeight: 0),
+                            prefixIcon: Padding(
+                                padding: EdgeInsets.symmetric(
+                                    vertical: 8, horizontal: 8),
+                                child: ConstIcons.billType
+
+                            ),
+                          ),
+                          validator: (value) {
+                            if (value!.isEmpty ||
+                                value == "--Select--" ||
+                                value == "--SELECT--") {
+                              return '\u26A0 ${RequestConstant.VALIDATE}';
+                            }
+                            return null;
+                          },
                         ),
                       ),
                     ),
@@ -691,11 +743,11 @@ class _Bill_Generation_Boq_EntryScreenState_Site
                           billGenerationBoqController.tobededadv.addListener(() {
                             billGenerationBoqController.updateAdvanceReadOnly();
                           });
-                              Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) => Bill_Generation_Boq_Itemlist()));
-                            // }
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => Bill_Generation_Boq_Itemlist()));
+                          // }
                         }
                       });
                     },

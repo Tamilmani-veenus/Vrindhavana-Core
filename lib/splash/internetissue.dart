@@ -28,25 +28,48 @@ class _InternetLostConnectionState extends State<InternetLostConnection> {
 
 
   @override
-  initState() {
+  void initState() {
     super.initState();
-    var duration = const Duration(seconds: 2);
-    Future.delayed(duration,() async {
-      SignInPage.checkVersion(context);
-      final ConnectivityResult result = await Connectivity().checkConnectivity();
-      _connectivitySubscription = Connectivity().onConnectivityChanged.listen((ConnectivityResult result) {
-        print('Current connectivity status: $result');
-        setState(() {
-          _connectivityResult = result;
+
+    initConnectivity();
+  }
+
+  Future<void> initConnectivity() async {
+    await Future.delayed(const Duration(seconds: 2));
+
+    if (!mounted) return;
+
+    SignInPage.checkVersion(context);
+
+    // Listen for connectivity changes
+    _connectivitySubscription =
+        Connectivity().onConnectivityChanged.listen((ConnectivityResult result) {
+          debugPrint('Current connectivity status: $result');
+
+          if (mounted) {
+            setState(() {
+              _connectivityResult = result;
+            });
+          }
         });
+
+    // Get current connectivity status
+    final ConnectivityResult result =
+    await Connectivity().checkConnectivity();
+
+    if (mounted) {
+      setState(() {
+        _connectivityResult = result;
       });
-    });
+    }
+
+    debugPrint("Initial Connectivity: $_connectivityResult");
   }
 
   @override
-  dispose() {
-    super.dispose();
+  void dispose() {
     _connectivitySubscription.cancel();
+    super.dispose();
   }
 
   @override
@@ -85,14 +108,35 @@ class _InternetLostConnectionState extends State<InternetLostConnection> {
             SizedBox(height:50.h,),
             // const Spacer(),
             ElevatedButton(
-              onPressed: () {
-                if( _connectivityResult == ConnectivityResult.wifi || _connectivityResult == ConnectivityResult.mobile){
-                  Navigator.push(context, MaterialPageRoute(builder: (context)=> const Splash()));
-                }else{
-                  BaseUtitiles.showToast(
-                      "Still no internet connection");
+              onPressed: () async {
+                // Refresh connectivity before checking
+                final ConnectivityResult result =
+                await Connectivity().checkConnectivity();
+
+                if (!mounted) return;
+
+                setState(() {
+                  _connectivityResult = result;
+                });
+
+                debugPrint("Button Connectivity: $_connectivityResult");
+
+                if (_connectivityResult == ConnectivityResult.wifi ||
+                    _connectivityResult == ConnectivityResult.mobile) {
+
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const Splash(),
+                    ),
+                  );
+
+                } else {
+                  BaseUtitiles.showToast("Still no internet connection");
                 }
               },
+              // Keep your existing style and child
+
               style: ElevatedButton.styleFrom(
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(32.0),

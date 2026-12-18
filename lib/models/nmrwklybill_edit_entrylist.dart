@@ -61,6 +61,8 @@ class Result {
   String? subContractorName;
   String? createdName;
   int? createdBy;
+  int? companyId;
+  String? companyName;
   String? status;
   dynamic appSts;
   dynamic verSts;
@@ -91,6 +93,8 @@ class Result {
     this.netPayAmount,
     this.balanceAmount,
     this.remarks,
+    this.companyId,
+    this.companyName,
     this.projectName,
     this.siteName,
     this.subContractorName,
@@ -127,6 +131,8 @@ class Result {
     netPayAmount: json["netPayAmount"].toDouble(),
     balanceAmount: json["balanceAmount"],
     remarks: json["remarks"],
+    companyId: json["companyId"],
+    companyName: json["companyName"],
     projectName: json["projectName"],
     siteName: json["siteName"],
     subContractorName: json["subContractorName"],
@@ -162,6 +168,8 @@ class Result {
     "roundOff": roundOff,
     "netPayAmount": netPayAmount,
     "balanceAmount": balanceAmount,
+    "companyId": companyId,
+    "companyName": companyName,
     "remarks": remarks,
     "projectName": projectName,
     "siteName": siteName,

@@ -24,13 +24,13 @@ class Bill_Generation_direct_deduction extends StatefulWidget {
 class _Bill_Generation_direct_deductionState
     extends State<Bill_Generation_direct_deduction> {
   BillGenerationDirectController billGenerationDirectController =
-      Get.put(BillGenerationDirectController());
+  Get.put(BillGenerationDirectController());
   ProjectController projectController = Get.put(ProjectController());
   SubcontractorController subcontractorController =
-      Get.put(SubcontractorController());
+  Get.put(SubcontractorController());
   SiteController siteController = Get.put(SiteController());
   AutoYearWiseNoController autoYearWiseNoController =
-      Get.put(AutoYearWiseNoController());
+  Get.put(AutoYearWiseNoController());
 
   @override
   void initState() {
@@ -130,7 +130,7 @@ class _Bill_Generation_direct_deductionState
                       elevation: 3,
                       child: Padding(
                         padding:
-                            const EdgeInsets.only(top: 3, left: 10, bottom: 5),
+                        const EdgeInsets.only(top: 3, left: 10, bottom: 5),
                         child: TextFormField(
                           autovalidateMode: AutovalidateMode.always,
                           readOnly: true,
@@ -146,7 +146,7 @@ class _Bill_Generation_direct_deductionState
                               fontSize: RequestConstant.Lable_Font_SIZE,
                             ),
                             prefixIconConstraints:
-                                BoxConstraints(minWidth: 0, minHeight: 0),
+                            BoxConstraints(minWidth: 0, minHeight: 0),
                             prefixIcon: Padding(
                               padding: EdgeInsets.symmetric(
                                   vertical: 8, horizontal: 8),
@@ -319,7 +319,7 @@ class _Bill_Generation_direct_deductionState
                         flex: 1,
                         child: Container(
                           margin:
-                              const EdgeInsets.only(top: 10, left: 10, right: 10),
+                          const EdgeInsets.only(top: 10, left: 10, right: 10),
                           child: Card(
                             shape: RoundedRectangleBorder(
                               side: const BorderSide(
@@ -332,16 +332,16 @@ class _Bill_Generation_direct_deductionState
                                   top: 3, left: 10, bottom: 5),
                               child: TextFormField(
                                 autovalidateMode:
-                                    AutovalidateMode.always,
+                                AutovalidateMode.always,
                                 onTap: () {
                                   if (billGenerationDirectController
-                                              .Creditamt.text !=
-                                          "" &&
+                                      .Creditamt.text !=
+                                      "" &&
                                       billGenerationDirectController
-                                              .Creditamt.text !=
+                                          .Creditamt.text !=
                                           "0" &&
                                       billGenerationDirectController
-                                              .Creditamt.text !=
+                                          .Creditamt.text !=
                                           "0.0") {
                                     return;
                                   } else {
@@ -374,7 +374,7 @@ class _Bill_Generation_direct_deductionState
                                     fontSize: RequestConstant.Lable_Font_SIZE,
                                   ),
                                   prefixIconConstraints:
-                                      BoxConstraints(minWidth: 0, minHeight: 0),
+                                  BoxConstraints(minWidth: 0, minHeight: 0),
                                   prefixIcon: Padding(
                                     padding: EdgeInsets.symmetric(
                                         vertical: 8, horizontal: 8),
@@ -438,7 +438,7 @@ class _Bill_Generation_direct_deductionState
                         flex: 1,
                         child: Container(
                           margin:
-                              const EdgeInsets.only(top: 10, left: 10, right: 10),
+                          const EdgeInsets.only(top: 10, left: 10, right: 10),
                           child: Card(
                             shape: RoundedRectangleBorder(
                               side: const BorderSide(
@@ -463,7 +463,7 @@ class _Bill_Generation_direct_deductionState
                                     fontSize: RequestConstant.Lable_Font_SIZE,
                                   ),
                                   prefixIconConstraints:
-                                      BoxConstraints(minWidth: 0, minHeight: 0),
+                                  BoxConstraints(minWidth: 0, minHeight: 0),
                                   prefixIcon: Padding(
                                       padding: EdgeInsets.symmetric(
                                           vertical: 8, horizontal: 8),
@@ -482,7 +482,7 @@ class _Bill_Generation_direct_deductionState
                         flex: 1,
                         child: Container(
                           margin:
-                              const EdgeInsets.only(top: 10, left: 10, right: 10),
+                          const EdgeInsets.only(top: 10, left: 10, right: 10),
                           child: Card(
                             shape: RoundedRectangleBorder(
                               side: const BorderSide(
@@ -495,16 +495,16 @@ class _Bill_Generation_direct_deductionState
                                   top: 3, left: 10, bottom: 5),
                               child: TextFormField(
                                 autovalidateMode:
-                                    AutovalidateMode.always,
+                                AutovalidateMode.always,
                                 onTap: () {
                                   if (billGenerationDirectController
-                                              .Debitamt.text !=
-                                          "" &&
+                                      .Debitamt.text !=
+                                      "" &&
                                       billGenerationDirectController
-                                              .Debitamt.text !=
+                                          .Debitamt.text !=
                                           "0" &&
                                       billGenerationDirectController
-                                              .Debitamt.text !=
+                                          .Debitamt.text !=
                                           "0.0") {
                                     return;
                                   } else {
@@ -526,7 +526,7 @@ class _Bill_Generation_direct_deductionState
                                   }),
                                 ],
                                 controller:
-                                    billGenerationDirectController.Debitamt,
+                                billGenerationDirectController.Debitamt,
                                 cursorColor: Colors.black,
                                 style: const TextStyle(color: Colors.black),
                                 decoration: const InputDecoration(
@@ -538,7 +538,7 @@ class _Bill_Generation_direct_deductionState
                                     fontSize: RequestConstant.Lable_Font_SIZE,
                                   ),
                                   prefixIconConstraints:
-                                      BoxConstraints(minWidth: 0, minHeight: 0),
+                                  BoxConstraints(minWidth: 0, minHeight: 0),
                                   prefixIcon: Padding(
                                       padding: EdgeInsets.symmetric(
                                           vertical: 8, horizontal: 8),
@@ -599,7 +599,7 @@ class _Bill_Generation_direct_deductionState
                         flex: 1,
                         child: Container(
                           margin:
-                              const EdgeInsets.only(top: 10, left: 10, right: 10),
+                          const EdgeInsets.only(top: 10, left: 10, right: 10),
                           child: Card(
                             shape: RoundedRectangleBorder(
                               side: const BorderSide(
@@ -623,7 +623,7 @@ class _Bill_Generation_direct_deductionState
                                       color: Colors.grey,
                                       fontSize: RequestConstant.Lable_Font_SIZE),
                                   prefixIconConstraints:
-                                      BoxConstraints(minWidth: 0, minHeight: 0),
+                                  BoxConstraints(minWidth: 0, minHeight: 0),
                                   prefixIcon: Padding(
                                     padding: EdgeInsets.symmetric(
                                         vertical: 8, horizontal: 8),
@@ -697,75 +697,75 @@ class _Bill_Generation_direct_deductionState
                               padding: const EdgeInsets.only(
                                   top: 3, left: 10, bottom: 5),
                               child: Obx(()=>
-                                TextFormField(
-                                  keyboardType: Platform.isAndroid ? TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
+                                  TextFormField(
+                                    keyboardType: Platform.isAndroid ? TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
 
-                                  inputFormatters: [
-                                    TextInputFormatter.withFunction((oldValue, newValue) {
-                                      return RegExp(r'^\d*\.?\d{0,2}$').hasMatch(newValue.text)
-                                          ? newValue
-                                          : oldValue;
-                                    }),
-                                  ],
-                                  readOnly: billGenerationDirectController.isAdvanceReadOnly.value,
-                                  controller: billGenerationDirectController.Advded,
-                                  cursorColor: Colors.black,
-                                  style: const TextStyle(color: Colors.black),
-                                  decoration: const InputDecoration(
-                                    contentPadding: EdgeInsets.zero,
-                                    border: InputBorder.none,
-                                    labelText: "Advance Deduction Amt",
-                                    labelStyle: TextStyle(
-                                      color: Colors.grey,
-                                      fontSize: RequestConstant.Lable_Font_SIZE,
+                                    inputFormatters: [
+                                      TextInputFormatter.withFunction((oldValue, newValue) {
+                                        return RegExp(r'^\d*\.?\d{0,2}$').hasMatch(newValue.text)
+                                            ? newValue
+                                            : oldValue;
+                                      }),
+                                    ],
+                                    readOnly: billGenerationDirectController.isAdvanceReadOnly.value,
+                                    controller: billGenerationDirectController.Advded,
+                                    cursorColor: Colors.black,
+                                    style: const TextStyle(color: Colors.black),
+                                    decoration: const InputDecoration(
+                                      contentPadding: EdgeInsets.zero,
+                                      border: InputBorder.none,
+                                      labelText: "Advance Deduction Amt",
+                                      labelStyle: TextStyle(
+                                        color: Colors.grey,
+                                        fontSize: RequestConstant.Lable_Font_SIZE,
+                                      ),
+                                      prefixIconConstraints:
+                                      BoxConstraints(minWidth: 0, minHeight: 0),
+                                      prefixIcon: Padding(
+                                        padding: EdgeInsets.symmetric(
+                                            vertical: 8, horizontal: 8),
+                                        child: ConstIcons.advancededuction,
+                                      ),
                                     ),
-                                    prefixIconConstraints:
-                                    BoxConstraints(minWidth: 0, minHeight: 0),
-                                    prefixIcon: Padding(
-                                      padding: EdgeInsets.symmetric(
-                                          vertical: 8, horizontal: 8),
-                                      child: ConstIcons.advancededuction,
-                                    ),
-                                  ),
-                                  onChanged: (value) async {
-                                    double advDed = double.tryParse(value) ?? 0;
-                                    double advLimit =
-                                        double.tryParse(billGenerationDirectController.tobededadv.text) ?? 0;
+                                    onChanged: (value) async {
+                                      double advDed = double.tryParse(value) ?? 0;
+                                      double advLimit =
+                                          double.tryParse(billGenerationDirectController.tobededadv.text) ?? 0;
 
-                                    if (advDed > advLimit) {
-                                      BaseUtitiles.showToast(
-                                          "Advance deduction should not exceed advance limit.");
+                                      if (advDed > advLimit) {
+                                        BaseUtitiles.showToast(
+                                            "Advance deduction should not exceed advance limit.");
 
-                                      billGenerationDirectController.Advded.text = "0.0";
-                                      billGenerationDirectController.Advded.selection = TextSelection.fromPosition(
-                                        TextPosition(offset: billGenerationDirectController.Advded.text.length),
-                                      );
+                                        billGenerationDirectController.Advded.text = "0.0";
+                                        billGenerationDirectController.Advded.selection = TextSelection.fromPosition(
+                                          TextPosition(offset: billGenerationDirectController.Advded.text.length),
+                                        );
 
-                                      await billGenerationDirectController.deductionPaymentCalculation();
-                                      return;
-                                    }
-
-                                    bool success =
-                                    await billGenerationDirectController.deductionPaymentCalculation();
-
-                                    if (!success) {
-                                      billGenerationDirectController.Advded.text = "0.0";
-                                      billGenerationDirectController.Advded.selection = TextSelection.fromPosition(
-                                        TextPosition(offset: billGenerationDirectController.Advded.text.length),
-                                      );
-
-                                      await billGenerationDirectController.deductionPaymentCalculation();
-                                    }
-                                  },
-                                  onTap: (){
-                                    if(billGenerationDirectController.isAdvanceReadOnly.value==false) {
-                                      if (billGenerationDirectController.Advded.text == "0.0" ||
-                                          billGenerationDirectController.Advded.text == "0") {
-                                        billGenerationDirectController.Advded.text = "";
+                                        await billGenerationDirectController.deductionPaymentCalculation();
+                                        return;
                                       }
-                                    }
-                                  },
-                                ),
+
+                                      bool success =
+                                      await billGenerationDirectController.deductionPaymentCalculation();
+
+                                      if (!success) {
+                                        billGenerationDirectController.Advded.text = "0.0";
+                                        billGenerationDirectController.Advded.selection = TextSelection.fromPosition(
+                                          TextPosition(offset: billGenerationDirectController.Advded.text.length),
+                                        );
+
+                                        await billGenerationDirectController.deductionPaymentCalculation();
+                                      }
+                                    },
+                                    onTap: (){
+                                      if(billGenerationDirectController.isAdvanceReadOnly.value==false) {
+                                        if (billGenerationDirectController.Advded.text == "0.0" ||
+                                            billGenerationDirectController.Advded.text == "0") {
+                                          billGenerationDirectController.Advded.text = "";
+                                        }
+                                      }
+                                    },
+                                  ),
                               ),
                             ),
                           ),
@@ -1116,7 +1116,7 @@ class _Bill_Generation_direct_deductionState
                       ],
                     ),
                     child: Obx((){
-                       return Table(
+                      return Table(
                         border: TableBorder(
                           horizontalInside: BorderSide(
                             color: Colors.grey.shade300,
@@ -1365,31 +1365,31 @@ class _Bill_Generation_direct_deductionState
                     if(billGenerationDirectController.saveButton.value == RequestConstant.SUBMIT)
 
                       Expanded(
-                      child: InkWell(
-                        child: Container(
-                          margin: const EdgeInsets.only(left: 20, right: 20),
-                          height: BaseUtitiles.getheightofPercentage(context, 4),
-                          decoration: BoxDecoration(
-                              borderRadius: const BorderRadius.all(Radius.circular(10)),
-                              color:  Colors.white
-                          ),
-                          alignment: Alignment.center,
-                          child: Text(
-                            "Reset",
-                            style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: RequestConstant.Lable_Font_SIZE,
-                                color:  Theme.of(context).primaryColor
+                        child: InkWell(
+                          child: Container(
+                            margin: const EdgeInsets.only(left: 20, right: 20),
+                            height: BaseUtitiles.getheightofPercentage(context, 4),
+                            decoration: BoxDecoration(
+                                borderRadius: const BorderRadius.all(Radius.circular(10)),
+                                color:  Colors.white
+                            ),
+                            alignment: Alignment.center,
+                            child: Text(
+                              "Reset",
+                              style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: RequestConstant.Lable_Font_SIZE,
+                                  color:  Theme.of(context).primaryColor
+                              ),
                             ),
                           ),
+                          onTap: () {
+                            setState(() {
+                              ResetAlert(context);
+                            });
+                          },
                         ),
-                        onTap: () {
-                          setState(() {
-                            ResetAlert(context);
-                          });
-                        },
                       ),
-                    ),
                     Expanded(
                       child: InkWell(
                         child: Container(
@@ -1497,7 +1497,7 @@ class _Bill_Generation_direct_deductionState
       builder: (context) => AlertDialog(
         title: const Text('Alert!'),
         content: Text(
-               'Are you sure to ${billGenerationDirectController.saveButton.value}?',
+          'Are you sure to ${billGenerationDirectController.saveButton.value}?',
         ),
         actions: [
           Container(
@@ -1533,27 +1533,27 @@ class _Bill_Generation_direct_deductionState
                       builder: (context, setState) => TextButton(
                         onPressed:  () async {
 
-                                if (_formKey.currentState!.validate()) {
-                                  if (await BaseUtitiles.checkNetworkAndShowLoader(context)) {
-                                    await billGenerationDirectController
-                                        .SaveButton_DeductionScreen(
-                                        context,
-                                        billGenerationDirectController
-                                            .workid,subcontractorController.selectedWorkOrderId.value);
-                                  }
-                                } else if (double.parse(billGenerationDirectController.netpayamt.text) < 0) {
-                                  BaseUtitiles.showToast(
-                                      "Net pay amount must be greater than 0");
-                                } else {
-                                  BaseUtitiles.showToast(
-                                      "Please check all details once again");
-                                }
-                              },
+                          if (_formKey.currentState!.validate()) {
+                            if (await BaseUtitiles.checkNetworkAndShowLoader(context)) {
+                              await billGenerationDirectController
+                                  .SaveButton_DeductionScreen(
+                                  context,
+                                  billGenerationDirectController
+                                      .workid,subcontractorController.selectedWorkOrderId.value);
+                            }
+                          } else if (double.parse(billGenerationDirectController.netpayamt.text) < 0) {
+                            BaseUtitiles.showToast(
+                                "Net pay amount must be greater than 0");
+                          } else {
+                            BaseUtitiles.showToast(
+                                "Please check all details once again");
+                          }
+                        },
                         child: Text(
                           billGenerationDirectController.saveButton.value,
                           style: TextStyle(
                             color:
-                                 Theme.of(context).primaryColor,
+                            Theme.of(context).primaryColor,
                             // Change color when disabled
                             fontWeight: FontWeight.bold,
                             fontSize: RequestConstant.Lable_Font_SIZE,

@@ -1209,15 +1209,22 @@ class BaseUtitiles {
   static companyPopupAlert(String value, List list) {
     dummyListData.clear();
 
-    if (value.trim().isEmpty) {
+    final search = value.trim().toLowerCase();
+
+    if (search.isEmpty) {
       return list;
     }
 
-    final search = value.toLowerCase();
-
     for (var item in list) {
-      if (item.companyName.toString().toLowerCase().contains(search) ||
-          item.companyName.toString().toLowerCase().contains(search)) {
+      String companyName = "";
+
+      if (item is Map) {
+        companyName = (item["companyName"] ?? "").toString();
+      } else {
+        companyName = (item.companyName ?? "").toString();
+      }
+
+      if (companyName.toLowerCase().contains(search)) {
         dummyListData.add(item);
       }
     }

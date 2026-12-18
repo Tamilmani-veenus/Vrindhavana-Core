@@ -9,6 +9,7 @@ import '../../../../controller/dailyentries_controller.dart';
 import '../../../../controller/logincontroller.dart';
 import '../../../../controller/nmrweeklybill_controller.dart';
 import '../../../../controller/projectcontroller.dart';
+import '../../../../controller/reports_controller.dart';
 import '../../../../controller/sitecontroller.dart';
 import '../../../../controller/subcontcontroller.dart';
 import '../../../../utilities/apiconstant.dart';
@@ -37,6 +38,7 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Subcont_Nmr_EntryScreen_S
   DailyEntriesController dailyEntriesController = Get.put(DailyEntriesController());
   BottomsheetControllers bottomsheetControllers = Get.put(BottomsheetControllers());
   LoginController loginController = Get.put(LoginController());
+  ReportsController reportsController = Get.put(ReportsController());
 
 
   @override
@@ -51,6 +53,8 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Subcont_Nmr_EntryScreen_S
         siteController.selectedsiteId.value=0;
         subcontractorController.Subcontractorname.text="--SELECT--";
         subcontractorController.selectedSubcontId.value=0;
+        reportsController.companyName.text = "--SELECT--";
+        reportsController.selectedCompanyId.value = 0;
         subcontractorController.InvoiceNo.text = "";
         nmrWklyController.createdById.value = 0;
         nmrWklyController.RemarksController.text = "";
@@ -79,6 +83,9 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Subcont_Nmr_EntryScreen_S
           nmrWklyController.TodateController.text=element.toDate!;
           nmrWklyController.RemarksController.text=element.remarks!;
           nmrWklyController.createdById.value = element.createdBy;
+          reportsController.companyName.text = element.companyName;
+          reportsController.selectedCompanyId.value = element.companyId;
+
         });
       }
       if (!mounted) return;
@@ -118,14 +125,14 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Subcont_Nmr_EntryScreen_S
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                             Expanded(
-                               child: Text(
-                                 widget.heading,
+                            Expanded(
+                              child: Text(
+                                widget.heading,
                                 style: TextStyle(
                                     fontSize: nmrWklyController.saveButton.value == RequestConstant.VERIFY || nmrWklyController.saveButton.value == RequestConstant.APPROVAL ? 16 : RequestConstant.Heading_Font_SIZE,
                                     fontWeight: FontWeight.bold),
-                                                           ),
-                             ),
+                              ),
+                            ),
                             TextButton(
                                 onPressed: () {
                                   Navigator.pop(context);
@@ -385,6 +392,56 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Subcont_Nmr_EntryScreen_S
                         ),
                       ),
 
+                      if(AppClient.isVrindhavana) Container(
+                        margin: EdgeInsets.only(top: 5, left: 10, right: 10),
+                        child: Card(
+                          shape: RoundedRectangleBorder(
+                            side: BorderSide(color: Colors.white70, width: 1),
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+                          elevation: 3,
+                          child: Padding(
+                            padding:
+                            const EdgeInsets.only(top: 3, left: 10, bottom: 5),
+                            child: TextFormField(
+                              autovalidateMode: AutovalidateMode.always,
+                              readOnly: true,
+                              controller: reportsController.companyName,
+                              cursorColor: Colors.black,
+                              style: const TextStyle(color: Colors.black),
+                              decoration: const InputDecoration(
+                                contentPadding: EdgeInsets.zero,
+                                border: InputBorder.none,
+                                labelText: "Company Name",
+                                labelStyle: TextStyle(
+                                    color: Colors.grey,
+                                    fontSize: RequestConstant.Lable_Font_SIZE),
+                                prefixIconConstraints:
+                                BoxConstraints(minWidth: 0, minHeight: 0),
+                                prefixIcon: Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 8, horizontal: 8),
+                                    child: ConstIcons.billType
+
+                                ),
+                              ),
+                              validator: (value) {
+                                if (value!.isEmpty ||
+                                    value == "--Select--" ||
+                                    value == "--SELECT--") {
+                                  return '\u26A0 ${RequestConstant.VALIDATE}';
+                                }
+                                return null;
+                              },
+                              onTap: () async {
+                                await reportsController.getCompanyReportList(type: "WorkOrder");
+                                bottomsheetControllers.CompanyName(context, reportsController.getCompanyDropDownvalue.value,type: "cashbook");
+                              },
+                            ),
+                          ),
+                        ),
+                      ),
+
                       Container(
                         alignment: Alignment.center,
                         margin: const EdgeInsets.only(top: 10,bottom: 10,right: 10,left: 10),
@@ -491,31 +548,31 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Subcont_Nmr_EntryScreen_S
                           child: Text(RequestConstant.SUBMIT,style: TextStyle(color: Colors.white)),
                           onPressed: () async {
                             if(_formkey.currentState!.validate())
-                              {
-                                _formkey.currentState!.save();
-                                if(nmrWklyController.saveButton.value == RequestConstant.RESUBMIT){
-                                }
-                                else{
-                                  if(projectController.selectedProjectId.value!=0
-                                      && siteController.selectedsiteId.value !=0
-                                      &&  subcontractorController.selectedSubcontId.value!=0){
-                                    // await nmrWklyController.getNmrcheckstatusCount(
-                                    //     projectController.selectedProjectId.value,
-                                    //     subcontractorController.selectedSubcontId.value.toString(),
-                                    //     siteController.selectedsiteId.value,
-                                    //     nmrWklyController.FromdateController.text,
-                                    //     nmrWklyController.TodateController.text);
-                                    // await nmrWklyController.getNmrcheckstatus(
-                                    //     projectController.selectedProjectId.value,
-                                    //     subcontractorController.selectedSubcontId.value.toString(),
-                                    //     siteController.selectedsiteId.value,
-                                    //     nmrWklyController.FromdateController.text,
-                                    //     nmrWklyController.TodateController.text,context);
-                                    await nmrWklyController.submit_getNmrItemList_Site();
+                            {
+                              _formkey.currentState!.save();
+                              if(nmrWklyController.saveButton.value == RequestConstant.RESUBMIT){
+                              }
+                              else{
+                                if(projectController.selectedProjectId.value!=0
+                                    && siteController.selectedsiteId.value !=0
+                                    &&  subcontractorController.selectedSubcontId.value!=0){
+                                  // await nmrWklyController.getNmrcheckstatusCount(
+                                  //     projectController.selectedProjectId.value,
+                                  //     subcontractorController.selectedSubcontId.value.toString(),
+                                  //     siteController.selectedsiteId.value,
+                                  //     nmrWklyController.FromdateController.text,
+                                  //     nmrWklyController.TodateController.text);
+                                  // await nmrWklyController.getNmrcheckstatus(
+                                  //     projectController.selectedProjectId.value,
+                                  //     subcontractorController.selectedSubcontId.value.toString(),
+                                  //     siteController.selectedsiteId.value,
+                                  //     nmrWklyController.FromdateController.text,
+                                  //     nmrWklyController.TodateController.text,context);
+                                  await nmrWklyController.submit_getNmrItemList_Site();
 
-                                  }
                                 }
                               }
+                            }
 
 
                           },
@@ -654,7 +711,7 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Subcont_Nmr_EntryScreen_S
                         if(_formkey.currentState!.validate()) {
                           _formkey.currentState!.save();
                           if(nmrWklyController.NmritemList.isEmpty)
-                            {}
+                          {}
                           else {
                             nmrWklyController.tobededadv.addListener(() {
                               nmrWklyController.updateAdvanceReadOnly();
@@ -711,22 +768,22 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Subcont_Nmr_EntryScreen_S
                   Expanded(
                     child: TextButton(
                         onPressed: () async {
-                        Future.delayed(Duration(seconds: 0),(){
-                          nmrWklyController.NmritemList.value=[];
-                          projectController.projectname.text="--SELECT--";
-                          projectController.selectedProjectId.value=0;
-                          siteController.Sitename.text="--SELECT--";
-                          siteController.selectedsiteId.value=0;
-                          subcontractorController.Subcontractorname.text="--SELECT--";
-                          subcontractorController.selectedSubcontId.value=0;
-                          subcontractorController.InvoiceNo.text = "";
-                          nmrWklyController.RemarksController.text = "";
-                          nmrWklyController.NmrentryDateController.text = BaseUtitiles.initiateCurrentDateFormat();
-                          nmrWklyController.FromdateController.text=BaseUtitiles.initiateCurrentDateFormat();
-                          nmrWklyController.TodateController.text=BaseUtitiles.initiateCurrentDateFormat();
-                          nmrWklyController.autoYearWiseNoController.text=autoYearWiseNoController.NMR_autoYrsWise.value;
+                          Future.delayed(Duration(seconds: 0),(){
+                            nmrWklyController.NmritemList.value=[];
+                            projectController.projectname.text="--SELECT--";
+                            projectController.selectedProjectId.value=0;
+                            siteController.Sitename.text="--SELECT--";
+                            siteController.selectedsiteId.value=0;
+                            subcontractorController.Subcontractorname.text="--SELECT--";
+                            subcontractorController.selectedSubcontId.value=0;
+                            subcontractorController.InvoiceNo.text = "";
+                            nmrWklyController.RemarksController.text = "";
+                            nmrWklyController.NmrentryDateController.text = BaseUtitiles.initiateCurrentDateFormat();
+                            nmrWklyController.FromdateController.text=BaseUtitiles.initiateCurrentDateFormat();
+                            nmrWklyController.TodateController.text=BaseUtitiles.initiateCurrentDateFormat();
+                            nmrWklyController.autoYearWiseNoController.text=autoYearWiseNoController.NMR_autoYrsWise.value;
                           });
-                        Navigator.pop(context);
+                          Navigator.pop(context);
                         },
                         child: Text("Reset",
                             style: TextStyle(
@@ -1087,9 +1144,9 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Subcont_Nmr_EntryScreen_S
                 readOnly: true,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  color: Colors.black,
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w500
+                    color: Colors.black,
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w500
                 ),
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: true,

@@ -33,6 +33,7 @@ class NmrSaveRequest {
   // double? balanceAmount;
   String? remarks;
   int? createdBy;
+  int? companyId;
   // String? createdDt;
   String? verifyStatus;
   String? approveStatus;
@@ -60,6 +61,7 @@ class NmrSaveRequest {
     this.actualAdvanceAmount,
     this.roundOff,
     this.netPayAmount,
+    this.companyId,
     this.netBillAmount,
     // this.balanceAmount,
     this.remarks,
@@ -88,6 +90,7 @@ class NmrSaveRequest {
     debitRemarks: json["debitRemarks"],
     creditAmount: json["creditAmount"],
     creditRemarks: json["creditRemarks"],
+    companyId: json["companyId"],
     advanceAmount: json["advanceAmount"],
     actualAdvanceAmount: json["actualAdvanceAmount"],
     roundOff: json["roundOff"],
@@ -103,37 +106,43 @@ class NmrSaveRequest {
     subContractorNmrBillAddLessSetupS: List<SubContractorNmrBillAddLessSetup>.from(json["subContractorNMRBillAddLessSetupS"].map((x) => SubContractorNmrBillAddLessSetup.fromJson(x))),
   );
 
-  Map<String, dynamic> toJson() => {
-    "id": id,
-    "workNo": workNo,
-    "entryDate": entryDate,
-    "projectId": projectId,
-    "siteId": siteId,
-    "subContractorId": subContractorId,
-    "fromDate": fromDate,
-    "toDate": toDate,
-    "billNo": billNo,
-    "billAmount": billAmount,
-    "foodAmount": foodAmount,
-    "bankCharges": bankCharges,
-    "debitAmount": debitAmount,
-    "debitRemarks": debitRemarks,
-    "creditAmount": creditAmount,
-    "creditRemarks": creditRemarks,
-    "advanceAmount": advanceAmount,
-    "actualAdvanceAmount": actualAdvanceAmount,
-    "roundOff": roundOff,
-    "netPayAmount": netPayAmount,
-    "netBillAmount": netBillAmount,
-    // "balanceAmount": balanceAmount,
-    "remarks": remarks,
-    "createdBy": createdBy,
-    // "createdDt": createdDt,
-    "verifyStatus": verifyStatus,
-    "approveStatus": approveStatus,
-    "subContractorNMRBillDetS": List<dynamic>.from(subContractorNmrBillDetS!.map((x) => x.toJson())),
-    "subContractorNMRBillAddLessSetupS": List<dynamic>.from(subContractorNmrBillAddLessSetupS!.map((x) => x.toJson())),
-  };
+  Map<String, dynamic> toJson() {
+    final data = {
+      "id": id,
+      "workNo": workNo,
+      "entryDate": entryDate,
+      "projectId": projectId,
+      "siteId": siteId,
+      "subContractorId": subContractorId,
+      "fromDate": fromDate,
+      "toDate": toDate,
+      "billNo": billNo,
+      "billAmount": billAmount,
+      "foodAmount": foodAmount,
+      "bankCharges": bankCharges,
+      "debitAmount": debitAmount,
+      "debitRemarks": debitRemarks,
+      "creditAmount": creditAmount,
+      "creditRemarks": creditRemarks,
+      "advanceAmount": advanceAmount,
+      "actualAdvanceAmount": actualAdvanceAmount,
+      "roundOff": roundOff,
+      "netPayAmount": netPayAmount,
+      "netBillAmount": netBillAmount,
+      "companyId": companyId,
+      // "balanceAmount": balanceAmount,
+      "remarks": remarks,
+      "createdBy": createdBy,
+      // "createdDt": createdDt,
+      "verifyStatus": verifyStatus,
+      "approveStatus": approveStatus,
+      "subContractorNMRBillDetS": List<dynamic>.from(subContractorNmrBillDetS!.map((x) => x.toJson())),
+      "subContractorNMRBillAddLessSetupS": List<dynamic>.from(subContractorNmrBillAddLessSetupS!.map((x) => x.toJson())),
+    };
+    data.removeWhere((key, value) => value == null);
+    return data;
+
+  }
 }
 
 class SubContractorNmrBillAddLessSetup {

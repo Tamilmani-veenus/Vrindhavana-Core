@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:vrindhavanacore/controller/pendinglistcontroller.dart';
+import 'package:vrindhavanacore/controller/reports_controller.dart';
 import '../controller/logincontroller.dart';
 import '../controller/projectcontroller.dart';
 import '../controller/sitecontroller.dart';
@@ -103,6 +104,7 @@ class NMRWklyController extends GetxController {
   List<TextEditingController> percentControllers = [];
   PendingListController pendingListController = Get.put(
       PendingListController());
+  ReportsController reportsController = Get.put(ReportsController());
 
 
   Future getNmrEntryList() async {
@@ -305,6 +307,7 @@ class NMRWklyController extends GetxController {
       actualAdvanceAmount: double.tryParse(tobededadv.text) ?? 0.0,
       roundOff: double.tryParse(Roundoff.text) ?? 0.0,
       netPayAmount: double.tryParse(netpayamt.text) ?? 0.0,
+      companyId: AppClient.isVrindhavana? reportsController.selectedCompanyId.value : null,
       // balanceAmount: 0,
       remarks: RemarksController.text,
       createdBy: saveButton.value == RequestConstant.SUBMIT ? int.tryParse(
@@ -317,7 +320,6 @@ class NMRWklyController extends GetxController {
       subContractorNmrBillAddLessSetupS: getNmrBillAddLess(id),
     ));
     final decodedJson = jsonDecode(body);
-
     const JsonEncoder encoder = JsonEncoder.withIndent('  ');
     final prettyJson = encoder.convert(decodedJson);
 

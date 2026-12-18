@@ -27,6 +27,7 @@ class BillDirectGenSaveApiReq {
     this.debitRemarks,
     this.creditRemarks,
     this.remarks,
+    this.companyId,
     this.workOrderId,
     this.billno,
     this.createdBy,
@@ -68,6 +69,7 @@ class BillDirectGenSaveApiReq {
   int? workOrderId;
   String? billno;
   int? createdBy;
+  int? companyId;
   // String? createdDt;
   double? materialDebitAmount;
   String? materialDebitRemarks;
@@ -105,6 +107,7 @@ class BillDirectGenSaveApiReq {
     creditRemarks: json["creditRemarks"],
     remarks: json["remarks"],
     workOrderId: json["workOrderId"],
+    companyId: json["companyId"],
     billno: json["billNo"],
     createdBy: json["createdBy"],
     // createdDt: json["createdDt"],
@@ -121,44 +124,49 @@ class BillDirectGenSaveApiReq {
 
   );
 
-  Map<String, dynamic> toJson() => {
-    "id": workId,
-    "workNo": workNo,
-    "workDate": workDate,
-    "projectId": projectId,
-    "siteId": siteId,
-    "subContractorId": subContId,
-    "entryType": entryType,
-    "billType": billType,
-    // "refWorkId": refWorkId,
-    "fromWorkDate": fromDate,
-    "toWorkDate": toDate,
-    "roundOff": rndOff,
-    "netBillAmount": netBillAmount,
-    "billAmount": billAmount,
-    "actualAdvanceAmount": actAdvAmt,
-    "advanceAmount": advAmt,
-    "netPayAmount": netPayAmt,
-    "debitAmount": debitAmt,
-    "creditAmount": creditAmt,
-    "debitRemarks": debitRemarks,
-    "creditRemarks": creditRemarks,
-    "remarks": remarks,
-    "workOrderId": workOrderId,
-    "billNo": billno,
-    "createdBy": createdBy,
-    // "createdDt": createdDt,
-    "finalBillAmount": finalBillAmount,
-    "penaltyAmount": penaltyAmount,
-    "paymentDate": paymentDate,
-    "partRateStatus": partRateStatus,
-    "materialDebitRemarks": materialDebitRemarks,
-    "materialDebitAmount": materialDebitAmount,
-    "verifyStatus": verifyStatus,
-    "approveStatus": approveStatus,
-    "subContractorWorkQtyDetS": List<dynamic>.from(subContractorWorkQtyDetS!.map((x) => x.toJson())),
-    "subContractorBillAddLessSetupS": List<dynamic>.from(subContractorBillAddLessSetupS!.map((x) => x.toJson())),
-  };
+  Map<String, dynamic> toJson()  {
+    final data = {
+      "id": workId,
+      "workNo": workNo,
+      "workDate": workDate,
+      "projectId": projectId,
+      "siteId": siteId,
+      "subContractorId": subContId,
+      "entryType": entryType,
+      "billType": billType,
+      // "refWorkId": refWorkId,
+      "fromWorkDate": fromDate,
+      "toWorkDate": toDate,
+      "roundOff": rndOff,
+      "netBillAmount": netBillAmount,
+      "billAmount": billAmount,
+      "actualAdvanceAmount": actAdvAmt,
+      "advanceAmount": advAmt,
+      "netPayAmount": netPayAmt,
+      "debitAmount": debitAmt,
+      "creditAmount": creditAmt,
+      "debitRemarks": debitRemarks,
+      "creditRemarks": creditRemarks,
+      "remarks": remarks,
+      "workOrderId": workOrderId,
+      "billNo": billno,
+      "companyId": companyId,
+      "createdBy": createdBy,
+      // "createdDt": createdDt,
+      "finalBillAmount": finalBillAmount,
+      "penaltyAmount": penaltyAmount,
+      "paymentDate": paymentDate,
+      "partRateStatus": partRateStatus,
+      "materialDebitRemarks": materialDebitRemarks,
+      "materialDebitAmount": materialDebitAmount,
+      "verifyStatus": verifyStatus,
+      "approveStatus": approveStatus,
+      "subContractorWorkQtyDetS": List<dynamic>.from(subContractorWorkQtyDetS!.map((x) => x.toJson())),
+      "subContractorBillAddLessSetupS": List<dynamic>.from(subContractorBillAddLessSetupS!.map((x) => x.toJson())),
+    };
+    data.removeWhere((key, value) => value == null);
+    return data;
+  }
 }
 
 class SubContractorBillAddLessSetup {
@@ -266,7 +274,7 @@ class SubContractorWorkQtyDet {
         amount: json["amount"],
         flatNo: json["flatNo"],
         itemDes: json["itemDescription"],
-        workType: json["workType"],
+        // workType: json["workType"],
         actualQty: json["actualQty"],
         actualAmount: json["actualAmount"],
         totalQty: json["totalQty"],
@@ -294,7 +302,7 @@ class SubContractorWorkQtyDet {
         "amount": amount,
         "flatNo": flatNo,
         "itemDescription": itemDes,
-        "workType": workType,
+        // "workType": workType,
         "actualQty": actualQty,
         "actualAmount": actualAmount,
         "totalQty": totalQty,

@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
 import '../../../../../login/animation_signinpage/signin_page.dart';
+import '../../utilities/apiconstant.dart';
 import 'Animations/FadeAnimation.dart';
 
 
@@ -167,7 +168,7 @@ class _WelcomePageState extends State<WelcomePage> with TickerProviderStateMixin
                       FadeAnimation(1.3, const Text("Welcome to Vrindhavana Properties",
                         style: TextStyle(color: Colors.black, fontSize: 30),)),
 
-                      FadeAnimation(1.3, const Text("\n We extend a warm welcome to our exceptional organization, which began its journey in 2011.",
+                      FadeAnimation(1.3, Text(AppClient.isVrindhavana?"\n We extend a warm welcome to our exceptional organization, which began its journey in 2021.":"\n We are delighted to welcome you to our esteemed organization.",
                         textAlign: TextAlign.justify,
                         style: TextStyle(color: Colors.indigo, height: 1.4, fontSize: 20),)),
 

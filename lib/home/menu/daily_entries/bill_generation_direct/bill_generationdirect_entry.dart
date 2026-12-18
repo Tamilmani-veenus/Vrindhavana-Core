@@ -9,8 +9,10 @@ import '../../../../controller/bottomsheet_Controllers.dart';
 import '../../../../controller/dailywrk_done_dpr_controller.dart';
 import '../../../../controller/logincontroller.dart';
 import '../../../../controller/projectcontroller.dart';
+import '../../../../controller/reports_controller.dart';
 import '../../../../controller/sitecontroller.dart';
 import '../../../../controller/subcontcontroller.dart';
+import '../../../../utilities/apiconstant.dart';
 import '../../../../utilities/baseutitiles.dart';
 import '../../../../utilities/common_date_fields.dart';
 import '../../../../utilities/requestconstant.dart';
@@ -32,19 +34,20 @@ class _Subcont_Nmr_EntryScreenState_Site
     extends State<Bill_Generation_EntryScreen> {
   ProjectController projectController = Get.put(ProjectController());
   SubcontractorController subcontractorController =
-      Get.put(SubcontractorController());
+  Get.put(SubcontractorController());
   SiteController siteController = Get.put(SiteController());
   AutoYearWiseNoController autoYearWiseNoController =
-      Get.put(AutoYearWiseNoController());
+  Get.put(AutoYearWiseNoController());
   BillGenerationDirectController billGenerationDirectController =
-      Get.put(BillGenerationDirectController());
+  Get.put(BillGenerationDirectController());
   BottomsheetControllers bottomsheetControllers =
-      Get.put(BottomsheetControllers());
+  Get.put(BottomsheetControllers());
   DailyWrkDone_DPR_Controller dailyWrkDone_DPR_Controller =
-      Get.put(DailyWrkDone_DPR_Controller());
+  Get.put(DailyWrkDone_DPR_Controller());
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final ImagePicker picker = ImagePicker();
   LoginController loginController = Get.put(LoginController());
+  ReportsController reportsController = Get.put(ReportsController());
 
   @override
   void initState() {
@@ -79,6 +82,8 @@ class _Subcont_Nmr_EntryScreenState_Site
           billGenerationDirectController.RemarksController.text =
               element.remarks.toString();
           billGenerationDirectController.createdById.value=element.createdBy;
+          reportsController.companyName.text = element.companyName;
+          reportsController.selectedCompanyId.value = element.companyId;
         });
       }
       await billGenerationDirectController.DirectBill_CalculationList();
@@ -97,6 +102,9 @@ class _Subcont_Nmr_EntryScreenState_Site
         subcontractorController.selectedSubcontId.value=0;
         billGenerationDirectController.DirectBillTypeText.text = "--SELECT--";
         billGenerationDirectController.directBillTypeID.value = "0";
+        reportsController.companyName.text = "--SELECT--";
+        reportsController.selectedCompanyId.value = 0;
+
         subcontractorController.WorkOrderNo.text = "--SELECT--";
         billGenerationDirectController.billInvoiceDateController.text = BaseUtitiles.initiateCurrentDateFormat();
         subcontractorController.InvoiceNo.text="";
@@ -200,7 +208,7 @@ class _Subcont_Nmr_EntryScreenState_Site
                                   color: Colors.grey,
                                   fontSize: RequestConstant.Lable_Font_SIZE),
                               prefixIconConstraints:
-                                  BoxConstraints(minWidth: 0, minHeight: 0),
+                              BoxConstraints(minWidth: 0, minHeight: 0),
                               prefixIcon: Padding(
                                   padding: EdgeInsets.symmetric(
                                       vertical: 8, horizontal: 8),
@@ -308,7 +316,7 @@ class _Subcont_Nmr_EntryScreenState_Site
                                 color: Colors.grey,
                                 fontSize: RequestConstant.Lable_Font_SIZE),
                             prefixIconConstraints:
-                                BoxConstraints(minWidth: 0, minHeight: 0),
+                            BoxConstraints(minWidth: 0, minHeight: 0),
                             prefixIcon: Padding(
                                 padding: EdgeInsets.symmetric(
                                     vertical: 8, horizontal: 8),
@@ -319,11 +327,11 @@ class _Subcont_Nmr_EntryScreenState_Site
                             {}
                             else{
                               await projectController.getProjectList();
-                            if(mounted) {
-                              bottomsheetControllers.ProjectName(context,
-                                  projectController.getdropDownvalue.value);
-                            }}
-                            },
+                              if(mounted) {
+                                bottomsheetControllers.ProjectName(context,
+                                    projectController.getdropDownvalue.value);
+                              }}
+                          },
                           validator: (value) {
                             if (value!.isEmpty || value == "--Select--" || value == "--SELECT--") {
                               return '\u26A0 ${RequestConstant.VALIDATE}';
@@ -358,7 +366,7 @@ class _Subcont_Nmr_EntryScreenState_Site
                                 color: Colors.grey,
                                 fontSize: RequestConstant.Lable_Font_SIZE),
                             prefixIconConstraints:
-                                BoxConstraints(minWidth: 0, minHeight: 0),
+                            BoxConstraints(minWidth: 0, minHeight: 0),
                             prefixIcon: Padding(
                                 padding: EdgeInsets.symmetric(
                                     vertical: 8, horizontal: 8),
@@ -368,10 +376,10 @@ class _Subcont_Nmr_EntryScreenState_Site
                             if(billGenerationDirectController.saveButton.value == RequestConstant.RESUBMIT || billGenerationDirectController.saveButton.value == RequestConstant.VERIFY || billGenerationDirectController.saveButton.value == RequestConstant.APPROVAL)
                             {}
                             else{
-                            setState(() {
-                              bottomsheetControllers.SiteName(context,
-                                  siteController.getSiteDropdownvalue.value);
-                            });}
+                              setState(() {
+                                bottomsheetControllers.SiteName(context,
+                                    siteController.getSiteDropdownvalue.value);
+                              });}
                           },
                           validator: (value) {
                             if (value!.isEmpty || value == "--Select--" || value == "--SELECT--") {
@@ -407,7 +415,7 @@ class _Subcont_Nmr_EntryScreenState_Site
                                 color: Colors.grey,
                                 fontSize: RequestConstant.Lable_Font_SIZE),
                             prefixIconConstraints:
-                                BoxConstraints(minWidth: 0, minHeight: 0),
+                            BoxConstraints(minWidth: 0, minHeight: 0),
                             prefixIcon: Padding(
                                 padding: EdgeInsets.symmetric(
                                     vertical: 8, horizontal: 8),
@@ -419,8 +427,8 @@ class _Subcont_Nmr_EntryScreenState_Site
                             else{
                               await subcontractorController.getSubcontList(context, projectController.selectedProjectId.value, siteController.selectedsiteId.value,"billdirect");
                               bottomsheetControllers.SubcontractorName(context, subcontractorController.getdropDownvalue.value);
-                          }
-                            },
+                            }
+                          },
                           validator: (value) {
                             if (value!.isEmpty || value == "--Select--" || value == "--SELECT--") {
                               return '\u26A0 ${RequestConstant.VALIDATE}';
@@ -465,18 +473,73 @@ class _Subcont_Nmr_EntryScreenState_Site
                             if(billGenerationDirectController.saveButton.value == RequestConstant.RESUBMIT || billGenerationDirectController.saveButton.value == RequestConstant.VERIFY || billGenerationDirectController.saveButton.value == RequestConstant.APPROVAL)
                             {}
                             else{
-                            await subcontractorController.getWorkOrderNoList("BILL DIRECT",
-                                projectController.selectedProjectId.value,
-                                siteController.selectedsiteId.value,
-                                subcontractorController.selectedSubcontId.value);
-                            bottomsheetControllers.WorkOrderName(context,
-                                subcontractorController.getdpDnWrkOrderValue.value,type: "BILL DIRECT");
-                          }},
+                              await subcontractorController.getWorkOrderNoList("BILL DIRECT",
+                                  projectController.selectedProjectId.value,
+                                  siteController.selectedsiteId.value,
+                                  subcontractorController.selectedSubcontId.value);
+                              bottomsheetControllers.WorkOrderName(context,
+                                  subcontractorController.getdpDnWrkOrderValue.value,type: "BILL DIRECT");
+                            }},
 
                         ),
                       ),
                     ),
                   ),
+                  if(AppClient.isVrindhavana) Container(
+                    margin: EdgeInsets.only(top: 5, left: 10, right: 10),
+                    child: Card(
+                      shape: RoundedRectangleBorder(
+                        side: BorderSide(color: Colors.white70, width: 1),
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      elevation: 3,
+                      child: Padding(
+                        padding:
+                        const EdgeInsets.only(top: 3, left: 10, bottom: 5),
+                        child: TextFormField(
+                          autovalidateMode: AutovalidateMode.always,
+                          readOnly: true,
+                          controller: reportsController.companyName,
+                          cursorColor: Colors.black,
+                          style: const TextStyle(color: Colors.black),
+                          decoration: const InputDecoration(
+                            contentPadding: EdgeInsets.zero,
+                            border: InputBorder.none,
+                            labelText: "Company Name",
+                            labelStyle: TextStyle(
+                                color: Colors.grey,
+                                fontSize: RequestConstant.Lable_Font_SIZE),
+                            prefixIconConstraints:
+                            BoxConstraints(minWidth: 0, minHeight: 0),
+                            prefixIcon: Padding(
+                                padding: EdgeInsets.symmetric(
+                                    vertical: 8, horizontal: 8),
+                                child: ConstIcons.billType
+
+                            ),
+                          ),
+                          validator: (value) {
+                            if (value!.isEmpty ||
+                                value == "--Select--" ||
+                                value == "--SELECT--") {
+                              return '\u26A0 ${RequestConstant.VALIDATE}';
+                            }
+                            return null;
+                          },
+                          onTap: () async {
+                            if(subcontractorController.selectedWorkOrderId.value==0) {
+                              await reportsController.getCompanyReportList(
+                                  type: "WorkOrder");
+                              bottomsheetControllers.CompanyName(context,
+                                  reportsController.getCompanyDropDownvalue
+                                      .value, type: "cashbook");
+                            }
+                          },
+                        ),
+                      ),
+                    ),
+                  ),
+
                   CommonDateFields(
                     date1: CommonDateFieldConfig(
                       title: "Invoice Date",
@@ -590,8 +653,8 @@ class _Subcont_Nmr_EntryScreenState_Site
                       width: BaseUtitiles.getWidthtofPercentage(context, 25),
                       height: BaseUtitiles.getheightofPercentage(context, 4),
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.all(Radius.circular(10)),
-                        color: Theme.of(context).primaryColor
+                          borderRadius: BorderRadius.all(Radius.circular(10)),
+                          color: Theme.of(context).primaryColor
 
                       ),
                       alignment: Alignment.center,
@@ -601,20 +664,20 @@ class _Subcont_Nmr_EntryScreenState_Site
                             fontWeight: FontWeight.bold,
                             fontSize: RequestConstant.Lable_Font_SIZE,
                             color: Colors.white
-                                ),
+                        ),
                       ),
                     ),
                     onTap: () {
-                        if(_formKey.currentState!.validate()){
-                          _formKey.currentState!.save();
-                          billGenerationDirectController.tobededadv.addListener(() {
-                            billGenerationDirectController.updateAdvanceReadOnly();
-                          });
-                          Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => Bill_Generation_Itemlist()));
-                        }
+                      if(_formKey.currentState!.validate()){
+                        _formKey.currentState!.save();
+                        billGenerationDirectController.tobededadv.addListener(() {
+                          billGenerationDirectController.updateAdvanceReadOnly();
+                        });
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => Bill_Generation_Itemlist()));
+                      }
                     },
                   ),
                 ],

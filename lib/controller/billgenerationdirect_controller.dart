@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:vrindhavanacore/controller/pendinglistcontroller.dart';
+import 'package:vrindhavanacore/controller/reports_controller.dart';
 import '../controller/logincontroller.dart';
 import '../controller/projectcontroller.dart';
 import '../controller/sitecontroller.dart';
@@ -10,6 +11,7 @@ import '../db_services/direct_bill_itemlist_service.dart';
 import '../home/menu/daily_entries/bill_generation_direct/bill_generationdirect_entry.dart';
 import '../models/directbill_gener_saveapireq_model.dart';
 import '../provider/directbill_generat_provider.dart';
+import '../utilities/apiconstant.dart';
 import '../utilities/baseutitiles.dart';
 import '../utilities/requestconstant.dart';
 import 'package:flutter/cupertino.dart';
@@ -77,11 +79,12 @@ class BillGenerationDirectController extends GetxController {
   ProjectController projectController = Get.put(ProjectController());
   SiteController siteController = Get.put(SiteController());
   SubcontractorController subcontractorController =
-      Get.put(SubcontractorController());
+  Get.put(SubcontractorController());
   PendingListController pendingListController =
-      Get.put(PendingListController());
+  Get.put(PendingListController());
   DailyWrkDone_DPR_Controller dailyWrkDone_DPR_Controller =
-      Get.put(DailyWrkDone_DPR_Controller());
+  Get.put(DailyWrkDone_DPR_Controller());
+  ReportsController reportsController = Get.put(ReportsController());
 
   String to_be_dection_advance = "0";
 
@@ -93,21 +96,21 @@ class BillGenerationDirectController extends GetxController {
 
   var ItemListTableModel = DirectBillGenItemListTableModel();
   late List<DirectBillGenItemListTableModel> ItemListTableModelList =
-      <DirectBillGenItemListTableModel>[];
+  <DirectBillGenItemListTableModel>[];
   List ItemListTableModelReadList = <DirectBillGenItemListTableModel>[];
   RxList ItemGetTableListdata = [].obs;
   late List<DirectBillGenItemListTableModel> itemListUpdateModelList =
-      <DirectBillGenItemListTableModel>[];
+  <DirectBillGenItemListTableModel>[];
   late List<DirectBillGenItemListTableModel> deleteitemListModelList =
-      <DirectBillGenItemListTableModel>[];
+  <DirectBillGenItemListTableModel>[];
 
   var directBillTable = DirectBillGSTCalTable();
   late List<DirectBillGSTCalTable> directBillTableModelList =
-      <DirectBillGSTCalTable>[];
+  <DirectBillGSTCalTable>[];
   RxList<DirectBillGSTCalTable> directBillGen_ItemReadList =
       <DirectBillGSTCalTable>[].obs;
   late List<DirectBillGSTCalTable> updateBillGen_ItemReadList =
-      <DirectBillGSTCalTable>[];
+  <DirectBillGSTCalTable>[];
   List<TextEditingController> percentControllers = [];
 
   RxList<SubContractorWorkQtyDet> getDetList = <SubContractorWorkQtyDet>[].obs;
@@ -144,7 +147,7 @@ class BillGenerationDirectController extends GetxController {
       siteId:siteController.selectedsiteId.value,
       subId:subcontractorController.selectedSubcontId.value,
       wrkOrdId:subcontractorController.selectedWorkOrderId.value,
-        type: type,
+      type: type,
     );
     if (value != null) {
       if (value.success == true) {
@@ -289,8 +292,8 @@ class BillGenerationDirectController extends GetxController {
         (ItemListTableModel.qty!) * (ItemListTableModel.rate!);
     ItemListTableModelList.add(ItemListTableModel);
     var savedatas =
-        await directBillGen_ItemlistService.DirectBillGen_ItemlistTable_Save(
-            ItemListTableModelList);
+    await directBillGen_ItemlistService.DirectBillGen_ItemlistTable_Save(
+        ItemListTableModelList);
     return savedatas;
   }
 
@@ -445,6 +448,7 @@ class BillGenerationDirectController extends GetxController {
       // refWorkId: 0,
       fromDate: BaseUtitiles.initiateCurrentDateFormat(),
       toDate: BaseUtitiles.initiateCurrentDateFormat(),
+      companyId: AppClient.isVrindhavana? reportsController.selectedCompanyId.value : null,
       billno: subcontractorController.InvoiceNo.text,
       remarks: RemarksController.text,
       rndOff: double.tryParse(Roundoff.text) ?? 0.0,
@@ -466,13 +470,13 @@ class BillGenerationDirectController extends GetxController {
       createdBy:  saveButton.value == RequestConstant.SUBMIT?int.parse(loginController.EmpId()):createdById.value,
       // createdDt: BaseUtitiles().convertToUtcIso(billentryDateController.text),
       verifyStatus: saveButton.value == RequestConstant.VERIFY ||
-              saveButton.value == RequestConstant.APPROVAL
+          saveButton.value == RequestConstant.APPROVAL
           ? "Y"
           : "N",
       approveStatus: saveButton.value == RequestConstant.APPROVAL ? "Y" : "N",
       subContractorWorkQtyDetS: getNmrBillDet(id),
       subContractorBillAddLessSetupS:
-          getNmrBillDetAddLess(id, autoYearWiseNoController.text),
+      getNmrBillDetAddLess(id, autoYearWiseNoController.text),
     ));
     final decodedJson = jsonDecode(body);
 
@@ -530,7 +534,7 @@ class BillGenerationDirectController extends GetxController {
         partRateStatus: 0,
         qtysClosed: "0",
         totalQty: 0,
-        workType: "D",
+        // workType: "D",
         workOrderDetId: element.workOrderDetId,
         siteId: siteController.selectedsiteId.value,
         boqCode: "0",
@@ -653,11 +657,11 @@ class BillGenerationDirectController extends GetxController {
   // ADD THIS
 
   bool calculateAndUpdate(
-    int addLessId,
-    double percent,
-  ) {
+      int addLessId,
+      double percent,
+      ) {
     final item = directBillGen_ItemReadList.firstWhereOrNull(
-      (e) => e.addLessId == addLessId,
+          (e) => e.addLessId == addLessId,
     );
 
     if (item == null) return false;
@@ -723,8 +727,8 @@ class BillGenerationDirectController extends GetxController {
     if (netAmount < 0) {
       BaseUtitiles.showToast(
         "Net Pay Amount cannot be negative. "
-        "Please reduce the deductions "
-        "or add-less percentages.",
+            "Please reduce the deductions "
+            "or add-less percentages.",
       );
 
       // RESTORE OLD VALUES
@@ -793,7 +797,7 @@ class BillGenerationDirectController extends GetxController {
   double get totalAddLess {
     return directBillGen_ItemReadList.fold(
       0.0,
-      (sum, item) => sum + (item.amount ?? 0.0),
+          (sum, item) => sum + (item.amount ?? 0.0),
     );
   }
 
@@ -864,7 +868,7 @@ class BillGenerationDirectController extends GetxController {
     // Update local rows with edit API values
     for (var editItem in editAddLessList) {
       int index = directBillGen_ItemReadList.indexWhere(
-        (e) => e.addLessId == editItem.addLessId,
+            (e) => e.addLessId == editItem.addLessId,
       );
 
       if (index != -1) {
@@ -906,36 +910,36 @@ class BillGenerationDirectController extends GetxController {
   Future directBillEntryList_EditApi(int workid, String MenuName, BuildContext context, Url,bool checksts) async {
     bill_editListApiDatas.value = [];
     await ClickUtils.run(() async {
-    final value =
-        await DirectBillGenerateProvider.directBill_entryList_editAPI(workid,checksts);
-    if (value != null) {
-      if (value.success == true) {
-        bill_editListApiDatas.value = [value.result];
-        if (bill_editListApiDatas.isNotEmpty) {
-          if (Url == "Verify") {
-            saveButton.value = RequestConstant.VERIFY;
-          } else if (Url == "Approve") {
-            saveButton.value = RequestConstant.APPROVAL;
+      final value =
+      await DirectBillGenerateProvider.directBill_entryList_editAPI(workid,checksts);
+      if (value != null) {
+        if (value.success == true) {
+          bill_editListApiDatas.value = [value.result];
+          if (bill_editListApiDatas.isNotEmpty) {
+            if (Url == "Verify") {
+              saveButton.value = RequestConstant.VERIFY;
+            } else if (Url == "Approve") {
+              saveButton.value = RequestConstant.APPROVAL;
+            } else {
+              saveButton.value = RequestConstant.RESUBMIT;
+            }
+            await billgen_DeleteApiRows();
+            await billgen_EditTable_SaveTable("");
+            await getItemlistTablesDatas();
+            await Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => Bill_Generation_EntryScreen(heading: MenuName,)),
+            );
           } else {
-            saveButton.value = RequestConstant.RESUBMIT;
+            BaseUtitiles.showToast(RequestConstant.NORECORD_FOUND);
           }
-          await billgen_DeleteApiRows();
-          await billgen_EditTable_SaveTable("");
-          await getItemlistTablesDatas();
-          await Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-                builder: (context) => Bill_Generation_EntryScreen(heading: MenuName,)),
-          );
         } else {
-          BaseUtitiles.showToast(RequestConstant.NORECORD_FOUND);
+          BaseUtitiles.showToast(value.message ?? 'Something went wrong..');
         }
       } else {
-        BaseUtitiles.showToast(value.message ?? 'Something went wrong..');
+        BaseUtitiles.showToast("Something Went Wrong...");
       }
-    } else {
-      BaseUtitiles.showToast("Something Went Wrong...");
-    }
     });
   }
 
@@ -975,8 +979,8 @@ class BillGenerationDirectController extends GetxController {
     });
 
     var savedatas =
-        await directBillGen_ItemlistService.DirectBillGen_ItemlistTable_Save(
-            ItemListTableModelList);
+    await directBillGen_ItemlistService.DirectBillGen_ItemlistTable_Save(
+        ItemListTableModelList);
     return savedatas;
   }
 
